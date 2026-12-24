@@ -1,0 +1,42 @@
+<view wx:if="{{ready}}" class="export-page">
+  <view class="export-hero">
+    <view class="export-kicker">鹤鸣盐城 · 端到端行程</view>
+    <view class="export-title">{{ui.exportTitle}}</view>
+    <view class="export-sub">AI 规划 → 高德坐标与静态车程 → 可复制文本 / 可保存长图</view>
+  </view>
+
+  <view class="export-card">
+    <view class="export-label">行程概述</view>
+    <view class="export-summary">{{plan.summary}}</view>
+    <view class="export-meta"><text wx:if="{{plan.constraints.days}}">{{plan.constraints.days}} 天</text><text wx:if="{{plan.cityLabel}}">{{plan.cityLabel}}</text><text wx:if="{{plan.constraints.budget}}">预算 {{plan.constraints.budget}}</text></view>
+    <view class="export-actions">
+      <button class="export-primary" bindtap="copyAll">{{ui.exportCopy}}</button>
+      <button class="export-secondary" bindtap="savePoster">{{ui.exportPoster}}</button>
+      <button class="export-ghost" bindtap="previewPoster">预览长图</button>
+    </view>
+    <view class="export-hint">{{ui.exportHint}}</view>
+  </view>
+
+  <view class="export-day" wx:for="{{days}}" wx:key="date" wx:for-item="day">
+    <view class="export-day-head"><text>{{day.date}}</text><text>{{day.items.length}} 站</text></view>
+    <view wx:if="{{day.theme}}" class="export-day-theme">{{day.theme}}</view>
+    <view class="export-stop" wx:for="{{day.items}}" wx:key="name" wx:for-item="it">
+      <view class="export-stop-head"><text class="export-time">{{it.time}}</text><text class="export-name">{{it.name}}</text><text class="export-type">{{it.typeLabel}}</text></view>
+      <view wx:if="{{it.reason}}" class="export-reason">{{it.reason}}</view>
+      <view wx:if="{{it.duration}}" class="export-duration">停留：{{it.duration}}</view>
+      <view wx:if="{{it.amap}}" class="export-amap" data-lat="{{it.amap.latitude}}" data-lng="{{it.amap.longitude}}" data-name="{{it.amap.short}}" data-uri="{{it.amap.uri}}" catchtap="openAmap"><text>◎ {{it.amap.short}}</text><text>{{ui.amapTitle}} {{it.amap.latitude}},{{it.amap.longitude}}</text><text>距盐城站约 {{it.amap.fromStation.distanceKm}} km / {{it.amap.fromStation.durationMin}} 分钟（静态）</text><text class="export-amap-link">{{ui.amapOpen}} →</text></view>
+      <view wx:if="{{it.credit}}" class="export-credit">图源：{{it.credit}}</view>
+    </view>
+  </view>
+
+  <view class="export-card export-note-card"><view class="export-label">出发前请确认</view><view class="export-note">{{ui.exportNote}}</view><view wx:if="{{credits.length}}" class="export-credits"><view class="export-credit-title">实景图源清单</view><view class="export-credit-line" wx:for="{{credits}}" wx:key="*this">{{item}}</view></view></view>
+  <button class="export-ghost export-back" bindtap="goBack">返回行程修改</button>
+
+  <canvas canvas-id="tripPoster" class="poster-canvas" style="width:750px;height:{{posterHeight}}px"></canvas>
+</view>
+
+<view wx:elif="{{error}}" class="export-error">
+  <view class="export-error-title">暂时没有可导出的行程</view>
+  <view class="export-error-copy">{{error}}</view>
+  <button class="export-primary" bindtap="goBack">返回</button>
+</view>

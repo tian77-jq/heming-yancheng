@@ -1,0 +1,64 @@
+.culture-page{min-height:100vh;padding:24rpx 24rpx 72rpx;box-sizing:border-box;background:linear-gradient(180deg,#f0e7da 0%,#f8f3ea 42%,#f2ede3 100%);color:#17343c}
+.culture-hero{position:relative;height:520rpx;border-radius:34rpx;overflow:hidden;background:#0d3b47;box-shadow:0 18rpx 38rpx rgba(15,62,72,.2)}
+.culture-hero-image{width:100%;height:100%}
+.culture-hero-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.16) 0%,rgba(4,30,38,.46) 44%,rgba(4,30,38,.94) 100%)}
+.culture-hero-copy{position:absolute;left:30rpx;right:30rpx;bottom:30rpx;color:#fff9ee;z-index:2}
+.culture-kicker{font-size:19rpx;letter-spacing:4rpx;color:#f1cf9d;font-weight:700}
+.culture-title{margin:12rpx 0 10rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:54rpx;font-weight:900;line-height:1.25;text-shadow:0 4rpx 16rpx rgba(0,20,25,.35)}
+.culture-sub{max-width:540rpx;font-size:24rpx;line-height:1.7;color:rgba(255,249,238,.86)}
+.culture-hero-credit{margin-top:14rpx;font-size:17rpx;color:rgba(255,249,238,.66)}
+.culture-hero-mark{position:absolute;right:6rpx;top:6rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:180rpx;font-weight:900;line-height:1;color:rgba(255,247,230,.08);transform:rotate(8deg)}
+.culture-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12rpx;margin-top:-34rpx;margin-left:20rpx;margin-right:20rpx;position:relative;z-index:3;padding:18rpx 10rpx;border-radius:26rpx;background:rgba(255,252,247,.97);border:1rpx solid rgba(255,255,255,.9);box-shadow:0 12rpx 26rpx rgba(28,57,59,.12);text-align:center}
+.culture-stats view{position:relative}
+.culture-stats view+view:before{content:"";position:absolute;left:0;top:12rpx;bottom:12rpx;width:1rpx;background:rgba(17,70,80,.1)}
+.culture-stats text{display:block;font-family:"Songti SC","STSong","SimSun",serif;font-size:34rpx;font-weight:900;color:#155c6b;line-height:1.2}
+.culture-stats small{display:block;margin-top:4rpx;font-size:18rpx;color:#8a7b6a}
+.culture-section-head{display:flex;justify-content:space-between;align-items:flex-end;margin:38rpx 4rpx 18rpx}
+.culture-section-kicker{font-size:17rpx;letter-spacing:2.5rpx;color:#9b6f42;font-weight:800}
+.culture-section-title{margin-top:8rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:38rpx;font-weight:900;color:#123b47;line-height:1.35}
+.culture-section-note{margin-top:8rpx;font-size:20rpx;line-height:1.5;color:#7d7e76}
+.culture-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16rpx}
+.culture-card{display:flex;flex-direction:column;min-width:0;border-radius:28rpx;overflow:hidden;background:#fffdf8;border:1rpx solid rgba(139,105,69,.11);box-shadow:0 10rpx 24rpx rgba(55,48,39,.07)}
+.culture-card-media{position:relative;height:230rpx;overflow:hidden;background:#0d3b47}
+.culture-card-image{display:block;width:100%;height:100%}
+.culture-card-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,25,30,.04) 30%,rgba(5,25,30,.68) 100%)}
+.culture-card-kicker{position:absolute;left:16rpx;bottom:14rpx;padding:5rpx 12rpx;border-radius:999rpx;background:rgba(255,248,235,.16);border:1rpx solid rgba(255,248,235,.35);color:#fff8e9;font-size:18rpx;font-weight:700;letter-spacing:1rpx;backdrop-filter:blur(6px)}
+.culture-credit-chip{position:absolute;right:10rpx;top:10rpx;max-width:72%;padding:4rpx 8rpx;border-radius:8rpx;background:rgba(5,25,30,.46);color:rgba(255,248,235,.8);font-size:14rpx;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.culture-card-main{display:flex;flex-direction:column;flex:1;padding:18rpx 16rpx 16rpx;min-width:0}
+.culture-card-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:31rpx;font-weight:900;color:#133c47;line-height:1.3}
+.culture-card-anchor{margin-top:5rpx;font-size:18rpx;color:#9c7246;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.culture-card-copy{margin-top:10rpx;font-size:20rpx;line-height:1.58;color:#5e6a64;min-height:96rpx}
+.culture-page button{height:auto;line-height:1.3;border-radius:999rpx;margin:0;box-sizing:border-box}
+.culture-page button:after{border:0}
+.culture-card-actions{display:flex;gap:8rpx;margin-top:16rpx}
+.culture-card-actions button{flex:1;min-width:0;min-height:60rpx;padding:10rpx 8rpx;font-size:20rpx;font-weight:800;white-space:nowrap}
+.culture-ask{background:#155e75;color:#fff8ec}
+.culture-route{background:linear-gradient(135deg,#155e75,#2c6d6c);color:#fff8ec}
+.culture-card-salt .culture-ask{background:#175668}.culture-card-wetland .culture-ask{background:#3f7059}.culture-card-red .culture-ask{background:#9b4438}.culture-card-ocean .culture-ask{background:#1b5a70}
+.culture-plan-card{position:relative;margin-top:26rpx;padding:32rpx 28rpx;border-radius:34rpx;overflow:hidden;background:linear-gradient(135deg,#0a3440 0%,#155765 58%,#3f766f 100%);color:#fff8ec;box-shadow:0 18rpx 34rpx rgba(10,52,62,.22)}
+.culture-plan-card:after{content:"→";position:absolute;right:20rpx;bottom:-30rpx;font-size:210rpx;color:rgba(255,255,255,.055);font-weight:900}
+.culture-plan-kicker{font-size:17rpx;letter-spacing:3rpx;color:#f0ca93;font-weight:700}
+.culture-plan-title{margin-top:12rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:43rpx;font-weight:900;line-height:1.35}
+.culture-plan-copy{margin-top:14rpx;max-width:540rpx;font-size:22rpx;line-height:1.72;color:rgba(255,248,236,.82)}
+.culture-plan-btn{display:inline-flex;align-items:center;gap:10rpx;margin-top:22rpx !important;padding:18rpx 28rpx;background:#f3d7a6;color:#103c47;font-size:25rpx;font-weight:900}
+.culture-plan-btn text{font-size:28rpx}
+.culture-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16rpx}
+.culture-gallery-card{min-width:0;border-radius:26rpx;overflow:hidden;background:#fffdf8;border:1rpx solid rgba(139,105,69,.1);box-shadow:0 8rpx 20rpx rgba(55,48,39,.06)}
+.culture-gallery-media{position:relative;height:210rpx;background:#e7eee9}
+.culture-gallery-media image{display:block;width:100%;height:100%}
+.culture-gallery-type{position:absolute;left:12rpx;top:12rpx;padding:4rpx 12rpx;border-radius:999rpx;background:rgba(7,42,50,.62);color:#fff6e6;font-size:17rpx;font-weight:700}
+.culture-gallery-main{padding:16rpx 16rpx 18rpx}
+.culture-gallery-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:28rpx;font-weight:900;color:#133c47;line-height:1.35}
+.culture-gallery-intro{margin-top:6rpx;font-size:19rpx;line-height:1.55;color:#5e6d69;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.culture-gallery-credit{margin-top:8rpx;font-size:16rpx;line-height:1.4;color:#958a7c;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.culture-question-card{margin-top:30rpx;padding:26rpx 22rpx;border-radius:30rpx;background:rgba(255,253,248,.92);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 8rpx 22rpx rgba(55,48,39,.05)}
+.culture-question-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:30rpx;font-weight:900;color:#133c47;margin-bottom:8rpx}
+.culture-question{display:flex;align-items:center;gap:12rpx;margin-top:12rpx;padding:15rpx 16rpx;border-radius:18rpx;background:#f3efe5;color:#2b535d;font-size:22rpx;line-height:1.5}
+.question-dot{color:#b57d45;font-size:21rpx}
+.question-text{flex:1;min-width:0}
+.question-arrow{font-weight:800;color:#9a6e42}
+.culture-note{margin:28rpx 10rpx 0;font-size:18rpx;line-height:1.7;color:#8e8679;text-align:center}
+.culture-page.rtl{text-align:right}
+.culture-page.rtl .culture-hero-copy,.culture-page.rtl .culture-card-main{direction:rtl}
+.culture-page.rtl .question-arrow{margin-left:0}
+@media (max-width:360px){.culture-card-media{height:200rpx}.culture-card-copy{min-height:110rpx}.culture-card-actions{flex-direction:column}.culture-gallery-media{height:176rpx}.culture-title{font-size:48rpx}}

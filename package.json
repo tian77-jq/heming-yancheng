@@ -1,0 +1,12 @@
+{
+  "name": "heming-yancheng-miniprogram",
+  "description": "鹤鸣盐城 · 盐城文旅 AI 智能体小程序（非商业竞赛作品）",
+  "version": "0.10.0",
+  "private": true,
+  "scripts": {
+    "verify:release": "node scripts/verify-release.js",
+    "verify:audit": "node scripts/verify-release.js --code-only"
+  }
+}
+
+

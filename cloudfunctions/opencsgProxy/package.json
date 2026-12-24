@@ -1,0 +1,8 @@
+{
+  "name": "opencsg-proxy",
+  "version": "0.1.0",
+  "description": "鹤鸣盐城 · 开放盐城 OPC 社区平台模型代理（只读转发，不落盘密钥）",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {}
+}

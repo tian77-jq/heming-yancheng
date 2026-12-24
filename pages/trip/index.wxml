@@ -1,0 +1,176 @@
+<view class="trip-page mountain-scene workspace-{{workspace.activePanel}} {{workspacePulse?'workspace-pulse':''}} {{isRtl?'rtl':''}} {{isEnglish?'en':''}}" dir="{{isRtl?'rtl':'ltr'}}" data-motion="{{motionToken}}" data-motion-mode="{{motionMode}}">
+  <view class="trip-topbar">
+    <view class="trip-brand"><text class="brand-seal">鹤</text><view><view class="trip-brand-name">鹤鸣盐城</view><view class="trip-brand-sub">AI TRAVEL COMPANION</view></view></view>
+    <view class="trip-top-tag">盐城 · AI 旅行伙伴</view>
+  </view>
+
+  <view class="trip-tabs">
+    <view class="trip-tab {{workspace.activePanel==='trip'?'active':''}}" data-panel="trip" bindtap="switchWorkspacePanel"><text class="tab-no">01</text><text class="tab-label">{{localeText.route}}</text></view>
+    <view class="trip-tab {{workspace.activePanel==='create'?'active':''}}" data-panel="create" bindtap="switchWorkspacePanel"><text class="tab-no">02</text><text class="tab-label">{{localeText.createPanel}}</text></view>
+  </view>
+
+  <view class="workspace-task" style="order:3" hidden="{{workspace.activePanel==='create'}}">
+    <view class="trip-hero">
+      <image class="trip-hero-bg" src="/assets/thumbs/scenic-collab/yancheng_tiaozini.jpg" mode="aspectFill"></image>
+      <view class="trip-hero-mask"></view>
+      <view class="trip-hero-inner">
+        <view class="trip-kicker">{{isGuideMode?'AI 讲解 · ASK YANCHENG':'AI 行程 · PLAN YANCHENG'}}</view>
+        <view class="trip-title">{{isGuideMode?'先问一个问题，再走进盐城。':'把几天时间，交给盐城。'}}</view>
+        <view class="trip-sub">{{isGuideMode?'海盐、湿地、铁军、海洋——像当地人一样，听 AI 把这座城讲明白。':'说清天数、同行人和想去的地方，AI 会结合高德坐标，把吃、行、停留排成一条能出发的路线。'}}</view>
+      </view>
+      <view class="trip-hero-credit">图源：新华社记者 季春鹏 摄（实景图）</view>
+    </view>
+
+    <view class="locale-row">
+      <text class="locale-chip {{locale===item.id?'active':''}}" wx:for="{{locales}}" wx:key="id" data-locale="{{item.id}}" bindtap="changeLocale">{{item.label}}</text>
+    </view>
+
+    <view class="composer-card">
+      <view class="composer-head"><view class="composer-title">{{isGuideMode?'想问什么？':'想去几天？和谁一起？'}}</view><view class="composer-hint">{{isGuideMode?'自由问，AI 直接答':'例如：两天，带父母，不想太累'}}</view></view>
+      <textarea class="composer-input {{isRtl?'rtl-text':''}}" value="{{prompt}}" maxlength="240" auto-height placeholder="{{isGuideMode?localeText.askPlaceholder:localeText.placeholder}}" bindinput="inputPrompt"></textarea>
+      <view class="composer-foot"><button class="generate-btn" data-prompt="{{prompt}}" loading="{{loading}}" disabled="{{loading}}" bindtap="generate"><text>{{isGuideMode?'让 AI 讲解':'生成我的行程'}}</text><text class="generate-arrow">→</text></button></view>
+    </view>
+
+    <view wx:if="{{addedItems.length && workspace.activePanel==='trip' && !loading}}" class="trip-cart-card">
+      <view class="trip-cart-head"><text class="trip-cart-title">{{localeText.selectedTitle}} · {{addedItems.length}}</text><text class="trip-cart-clear" bindtap="clearAddedItems">{{localeText.selectedClear}}</text></view>
+      <scroll-view scroll-x="true" class="trip-cart-scroll"><view class="trip-cart-chip" wx:for="{{addedItems}}" wx:key="id"><text>{{item.name}}</text><text class="trip-cart-x" data-id="{{item.id}}" data-type="{{item.type}}" catchtap="removeAddedItem">×</text></view></scroll-view>
+      <view class="trip-cart-foot"><text class="trip-cart-hint">{{localeText.selectedHint}}</text><button class="trip-cart-plan" bindtap="planSelected">{{localeText.selectedPlan}} →</button></view>
+    </view>
+
+    <view wx:if="{{!hasPlan && !loading && !petAnswer && locale==='zh-CN'}}" class="route-gallery">
+      <view class="route-gallery-head">
+        <view><view class="route-gallery-kicker">CURATED ROUTES · 盐城主题路线</view><view class="route-gallery-title">不用做攻略，选一条直接出发</view></view>
+        <view class="route-gallery-note">6 条文化线 · 点一下 AI 排全程</view>
+      </view>
+      <scroll-view scroll-x class="route-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="route-card route-card-{{item.id}}" wx:for="{{routeTemplates}}" wx:key="id" data-id="{{item.id}}" bindtap="useRouteTemplate">
+          <view class="route-card-media">
+            <image src="{{item.image}}" mode="aspectFill" lazy-load></image>
+            <view class="route-card-mask"></view>
+            <view class="route-card-tag">{{item.tag}}</view>
+            <view class="route-card-days">{{item.days}}</view>
+            <view class="route-card-credit">{{item.credit}}</view>
+          </view>
+          <view class="route-card-body">
+            <view class="route-card-mark">{{item.mark}}</view>
+            <view class="route-card-no">{{item.no}}</view>
+            <view class="route-card-title">{{item.title}}</view>
+            <view class="route-card-copy">{{item.copy}}</view>
+            <view class="route-card-cta">让 AI 排这条线 <text>→</text></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:if="{{!hasPlan && !loading && !petAnswer}}" class="starter-section">
+      <view class="starter-head"><view class="starter-title">{{isGuideMode?'试试这样问':'把想法直接丢给 AI'}}</view><view class="starter-note">{{isGuideMode?'点一个问题，看 AI 怎么讲':'点一句示例，自动生成行程'}}</view></view>
+      <view class="task-card" wx:for="{{quickTasks}}" wx:key="*this" data-prompt="{{item}}" bindtap="useQuick"><text class="task-mark">✦</text><view class="task-text">{{item}}</view><text class="task-arrow">→</text></view>
+      <view wx:if="{{isGuideMode}}" class="guide-block"><view class="starter-title guide-title">{{localeText.guideStart}}</view><scroll-view wx:if="{{isGuideMode}}" scroll-x class="guide-scroll"><view class="guide-card" wx:for="{{guideTopics}}" wx:key="id" data-id="{{item.id}}" bindtap="guideTopic"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="guide-name">{{item.displayName}}</view></view></scroll-view></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="state-card"><view class="loading-ring"><text>鸣</text></view><view class="state-title">{{loadingText}}</view><view class="state-copy">{{isGuideMode?'正在为你整理盐城的故事…':'正在排路线、算车程、挑停留点…'}}</view></view>
+    <view wx:if="{{durationOptions.length && !loading}}" class="option-card"><view class="option-title">{{localeText.durationTitle}}</view><view class="option-copy">{{localeText.durationCopy}}</view><view class="option-row"><text wx:for="{{durationOptions}}" wx:key="*this" data-duration="{{item}}" bindtap="chooseDuration">{{item}}</text></view></view>
+    <view wx:if="{{baseCityOptions.length && !loading}}" class="option-card"><view class="option-title">{{localeText.cityTitle}}</view><view class="option-copy">{{localeText.durationCopy}}</view><view class="option-row"><text wx:for="{{baseCityOptions}}" wx:key="*this" data-city="{{item}}" bindtap="chooseBaseCity">{{item}}</text></view></view>
+    <view wx:if="{{tripDiscoveryOptions.length && !loading}}" class="option-card"><view class="option-title">{{localeText.stepTitle}}</view><view class="option-row"><text wx:for="{{tripDiscoveryOptions}}" wx:key="*this" data-prompt="{{item}}" bindtap="chooseDiscovery">{{item}}</text></view></view>
+    <view wx:if="{{regionalOptions.length && !loading}}" class="option-card"><view class="option-title">{{localeText.regionTitle}}</view><view class="option-copy">{{localeText.verifiedOnly}}</view><view class="option-row"><text wx:for="{{regionalOptions}}" wx:key="id" data-prompt="{{item.prompt}}" bindtap="chooseRegional">{{item.label}}</text></view></view>
+
+    <view wx:if="{{petAnswer && !loading}}" id="petAnswerCard" class="pet-answer-card">
+      <view class="answer-head"><view class="source-badge">{{petAnswer.source==='cloud'?localeText.sourceHunyuan:localeText.sourceKnowledge}}</view><view class="answer-ai-mark">AI 讲解</view></view>
+      <view wx:if="{{petAnswer.characterProfile}}" class="avatar-hero state-{{petAnswer.avatarState||'IDLE'}}"><image src="{{petAnswer.characterProfile.image}}" mode="aspectFill"></image><view class="avatar-identity"><view class="pet-answer-title">{{petAnswer.characterProfile.name}} · {{petAnswer.characterProfile.role}}</view><view class="avatar-status-chip">◉ 字幕讲解模式</view></view></view>
+      <view wx:if="{{petAnswer.speakText}}" class="speak-heading">{{petAnswer.characterProfile.name}}说</view>
+      <view wx:if="{{petAnswer.speakText}}" class="speak-copy">{{petAnswer.speakText}}</view>
+      <button class="full-answer-toggle" bindtap="toggleFullAnswer">{{showFullAnswer?'收起全文 ↑':'展开完整讲解 ↓'}}</button>
+      <view wx:if="{{showFullAnswer}}" class="pet-answer-copy">{{petAnswer.answerText || petAnswer.answer}}</view>
+      <view wx:if="{{petAnswer.sources && petAnswer.sources.length}}" class="answer-sources"><view class="answer-sources-title">可核对来源</view><view wx:for="{{petAnswer.sources}}" wx:key="url" class="answer-source-item">{{item.publisher}}{{item.date?' · '+item.date:''}}｜{{item.title}}</view></view>
+      <view class="avatar-actions"><button bindtap="speakAnswer">{{petAnswer.avatarState==='SPEAKING'?'■ 停止':'▶ 听讲解'}}</button></view>
+      <view class="ai-label">{{localeText.aiContent}}</view>
+      <image wx:if="{{petAnswer.visual && petAnswer.visual.image}}" class="answer-visual" src="{{petAnswer.visual.image}}" mode="aspectFill"></image>
+      <view wx:if="{{petAnswer.visual}}" class="vision-source {{petAnswer.visual.source}}">{{petAnswer.visual.label}}</view>
+      <view wx:if="{{petAnswer.visual && petAnswer.visual.placeholder}}" class="vision-placeholder">{{localeText.generationUnavailable}}</view>
+      <view class="safety-card">{{localeText.latestNotice}}</view>
+    </view>
+    <view wx:if="{{error}}" id="tripErrorCard" class="error-card"><view class="state-title">{{error}}</view><button bindtap="retry">{{localeText.retry}}</button><button class="ghost" bindtap="goHome">{{localeText.home}}</button></view>
+
+    <view wx:if="{{workspace.activePanel==='trip' && hasPlan && !loading}}" class="result-area">
+      <view wx:if="{{plan.memory}}" id="routeMemoryCard" class="memory-card">
+        <view class="memory-top">
+          <view class="memory-heading">
+            <view class="memory-kicker">SALT CITY IN 3 SECONDS</view>
+            <view class="memory-title">三秒记住这条线</view>
+          </view>
+          <view class="memory-count">{{plan.memory.stops.length}} 个画面</view>
+        </view>
+        <view class="memory-chant">{{plan.memory.chant}}</view>
+        <view class="memory-colors">
+          <text class="memory-color-chip mem-{{item.color}}" wx:for="{{plan.memory.colors}}" wx:key="color"><text class="memory-color-dot"></text>{{item.tag}}</text>
+        </view>
+        <scroll-view scroll-x class="memory-reel" enhanced show-scrollbar="{{false}}">
+          <view class="memory-capsule mem-{{item.color}}" wx:for="{{plan.memory.stops}}" wx:key="id">
+            <view class="memory-capsule-top"><text class="memory-order">NO.{{item.order}}</text><text class="memory-tag">{{item.tag}}</text></view>
+            <view class="memory-keyword">{{item.keyword}}</view>
+            <view class="memory-capsule-name">{{item.name}}</view>
+            <view class="memory-hook">{{item.hook}}</view>
+          </view>
+        </scroll-view>
+        <view wx:if="{{plan.memory.stops.length > 3}}" class="memory-reel-tip">共 {{plan.memory.stops.length}} 个画面 · 左右滑动查看</view>
+        <view class="memory-sub">{{plan.memory.subtitle}}</view>
+        <view wx:if="{{plan.memory.aiStory}}" class="memory-ai-story"><view class="memory-ai-head">AI 记忆讲解 · 整条线串成一个故事</view><view class="memory-ai-text">{{plan.memory.aiStory}}</view></view>
+        <button class="memory-ai-btn" bindtap="explainRouteMemory" loading="{{plan.memory.aiStoryLoading}}" disabled="{{plan.memory.aiStoryLoading}}"><text class="memory-ai-icon">✦</text><text>{{plan.memory.aiStory?'查看已生成的 AI 记忆故事':'让 AI 把整条线串成一个记忆故事'}}</text><text class="memory-ai-arrow">→</text></button>
+      </view>
+
+      <view class="summary-card">
+        <view class="summary-label">{{localeText.itinerary}}</view>
+        <view class="summary-title">{{plan.summary}}</view>
+        <view class="summary-badges"><view class="source-badge">{{plan.aiSource==='cloud'?localeText.sourceHunyuan:plan.aiSourceLabel}}</view><button class="avatar-plan-btn" bindtap="speakPlan"><text>♪</text><text>{{localeText.listenPlan}}</text></button></view>
+        <view class="constraint-row"><text>{{plan.constraints.days}} {{localeText.day}}</text><text>{{plan.cityLabel}}</text><text>{{plan.constraints.pace==='relaxed'?localeText.relaxedPace:localeText.balancedPace}}</text><text wx:if="{{plan.constraints.budget}}">{{localeText.budget}} {{plan.constraints.budget}}</text></view>
+        <view class="plan-export-row"><button class="export-btn" bindtap="openExport">{{localeText.exportPlan}} <text>→</text></button><text class="export-hint">{{localeText.exportHint}}</text></view>
+        <view wx:if="{{planAvatar}}" class="plan-avatar-caption"><image src="{{planAvatar.characterProfile.image}}" mode="aspectFill"></image><view>{{planAvatar.speakText}}<view class="avatar-status">{{localeText.aiContent}}</view></view><button class="ghost" bindtap="stopPlan">{{localeText.stop}}</button></view>
+      </view>
+
+      <view wx:if="{{plan.amapContext && plan.amapContext.legs.length}}" class="amap-context-card"><view class="amap-title"><text>◎</text><text>{{plan.amapContext.title}}</text></view><view class="amap-context-note">{{plan.amapContext.note}}</view><view class="amap-leg-row" wx:for="{{plan.amapContext.legs}}" wx:key="key">◆ {{item.label}}</view></view>
+
+      <view class="adjust-panel"><view class="adjust-label">{{localeText.modify}}</view><scroll-view scroll-x><view class="adjust-row"><text wx:for="{{adjustments}}" wx:key="key" data-instruction="{{item.key}}" bindtap="adjust">{{item.label}}</text></view></scroll-view></view>
+
+      <view class="day-block" wx:for="{{plan.days}}" wx:key="date" wx:for-item="day">
+        <view class="day-heading"><view class="day-date">{{day.date}}</view><text>{{day.items.length}} {{localeText.scheduledItems}}</text></view>
+        <view wx:if="{{day.theme}}" class="day-theme">{{day.theme}}</view>
+        <view wx:if="{{day.memoryLine}}" class="day-memory"><text class="day-memory-label">今天只记</text><text class="day-memory-text">{{day.memoryLine}}</text></view>
+        <view class="timeline-item" wx:for="{{day.items}}" wx:key="time" wx:for-item="planItem">
+          <view class="timeline-time">{{planItem.time}}</view>
+          <view class="timeline-rail"><view class="timeline-dot {{planItem.type}}"></view></view>
+          <view class="itinerary-card" data-id="{{planItem.id}}" bindtap="explain">
+            <image wx:if="{{planItem.image}}" src="{{planItem.image}}" mode="aspectFill" lazy-load></image>
+            <view wx:elif="{{planItem.visual && planItem.visual.placeholder}}" class="vision-placeholder">{{localeText.imageUnavailable}}</view>
+            <view class="item-main">
+              <view class="item-type">{{planItem.type==='food'?localeText.food:planItem.type==='rest'?localeText.rest:planItem.type==='transit'?localeText.transit:localeText.destination}}</view>
+              <view class="item-name">{{planItem.name}}</view>
+              <view wx:if="{{planItem.memory}}" class="item-memory mem-{{planItem.memory.color}}">
+                <text class="item-memory-key">{{planItem.memory.keyword}}</text>
+                <view class="item-memory-body"><text class="item-memory-hook">{{planItem.memory.hook}}</text><text class="item-memory-line">{{planItem.memory.line}}</text></view>
+              </view>
+              <view class="item-reason">{{planItem.reason}}</view>
+              <view class="item-meta"><text>{{planItem.duration}}</text><text wx:if="{{planItem.memory}}" class="item-memory-btn" data-id="{{planItem.id}}" data-memory="1" catchtap="explainMemory">✦ 三句话记住</text><text class="item-tap">点开听 AI 讲解 →</text></view>
+              <view wx:if="{{planItem.amap}}" class="item-amap" data-lat="{{planItem.amap.latitude}}" data-lng="{{planItem.amap.longitude}}" data-name="{{planItem.amap.short}}" data-uri="{{planItem.amap.uri}}" catchtap="openAmapLocation"><view class="item-amap-main"><text class="item-amap-pin">◎ {{planItem.amap.short}}</text><text class="item-amap-meta">距盐城站约 {{planItem.amap.fromStation.distanceKm}} km / {{planItem.amap.fromStation.durationMin}} 分钟（静态参考）</text></view><text class="item-amap-link">{{localeText.amapOpen}} →</text></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="safety-card"><view class="safety-title">{{localeText.beforeGo}}</view><view wx:for="{{plan.tips}}" wx:key="*this">· {{item}}</view></view>
+      <button class="journal-btn" bindtap="openJournal"><text>✎</text><view><view class="journal-btn-title">把这段旅程写成 AI 旅记</view><view class="journal-btn-sub">选一张路上的照片，收下一段盐城祝福</view></view><text class="journal-btn-arrow">→</text></button>
+      <button class="share-btn" open-type="share">{{localeText.share}}</button>
+    </view>
+  </view>
+
+  <view hidden="{{workspace.activePanel!=='create'}}" class="workspace-creation">
+    <view class="journal-create-card">
+      <view class="journal-create-kicker">AI TRAVEL JOURNAL</view>
+      <view class="journal-create-title"><view>旅程结束前，</view><view>把盐城写成一段文字。</view></view>
+      <view class="journal-create-copy">选几张照片，写下此刻的心情与同行的人。AI 会替你总结这趟旅程的心得，再送你一段祝福。</view>
+      <button class="generate-btn journal-create-btn" bindtap="openJournal"><text>开始写 AI 旅记</text><text class="generate-arrow">→</text></button>
+    </view>
+    <view class="journal-create-tips"><view><text>01</text><view>选照片、地点与心情</view></view><view><text>02</text><view>AI 生成旅记与祝福</view></view><view><text>03</text><view>保存到我的旅行手账</view></view></view>
+  </view>
+
+  <view wx:if="{{voiceSheetVisible}}" class="voice-sheet-mask" catchtap="closeVoiceSheet"><view class="voice-sheet" catchtap="noop"><view class="voice-sheet-orb">🕊️</view><view class="voice-sheet-title">{{voiceSheetTitle}}</view><view class="voice-sheet-body">{{voiceSheetBody}}</view><button class="btn btn-full" bindtap="continueVoiceChat">{{localeText.continueChat}}</button><button class="voice-sheet-secondary" bindtap="closeVoiceSheet">{{localeText.viewSubtitles}}</button><button class="voice-sheet-quiet" bindtap="closeVoiceSheet">{{localeText.gotIt}}</button></view></view>
+</view>

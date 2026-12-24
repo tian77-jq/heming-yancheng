@@ -1,0 +1,6 @@
+{
+  "version": "multilingual-v1",
+  "status": "TEMPLATE_NOT_TESTED",
+  "locales": ["zh-CN","en-US","ar"],
+  "entities": ["中国海盐博物馆","丹顶鹤湿地","串场河","地方物产","阜宁大糕","盐城美食"]
+}

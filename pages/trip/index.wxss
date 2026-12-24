@@ -1,0 +1,293 @@
+/* 鹤鸣盐城 · AI 讲解 / AI 行程 / AI 旅记 */
+.trip-page{min-height:100vh;padding:24rpx 24rpx 80rpx;box-sizing:border-box;background:linear-gradient(180deg,#efe6d9 0%,#f8f4ec 36%,#f3eee4 100%);color:#17343c;display:flex;flex-direction:column}
+.trip-page.rtl{direction:rtl}
+.trip-topbar{display:flex;justify-content:space-between;align-items:center;padding:4rpx 4rpx 18rpx}
+.trip-brand{display:flex;align-items:center;gap:12rpx}
+.brand-seal{display:inline-flex;align-items:center;justify-content:center;width:46rpx;height:46rpx;border-radius:12rpx;background:#b84836;color:#fff4e2;font-family:"Songti SC","STSong","SimSun",serif;font-size:28rpx;font-weight:900;box-shadow:0 4rpx 12rpx rgba(80,20,10,.25)}
+.trip-brand-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:28rpx;font-weight:900;letter-spacing:2rpx;line-height:1.2}
+.trip-brand-sub{margin-top:3rpx;font-size:14rpx;letter-spacing:2rpx;color:#8d7e6c}
+.trip-top-tag{padding:7rpx 14rpx;border-radius:999rpx;background:rgba(255,253,248,.78);border:1rpx solid rgba(145,110,72,.14);font-size:18rpx;color:#7c6040}
+
+.trip-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10rpx;margin-bottom:16rpx;padding:8rpx;border-radius:24rpx;background:rgba(255,252,247,.8);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 6rpx 18rpx rgba(55,48,39,.05)}
+.trip-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5rpx;min-height:86rpx;border-radius:18rpx;color:#766a5c;transition:all .25s ease}
+.trip-tab .tab-no{font-size:16rpx;letter-spacing:2rpx;color:#aa8a65;font-weight:700}
+.trip-tab .tab-label{font-family:"Songti SC","STSong","SimSun",serif;font-size:25rpx;font-weight:900}
+.trip-tab.active{background:linear-gradient(135deg,#0e3c47,#1b606c);color:#fff8ec;box-shadow:0 8rpx 18rpx rgba(12,55,64,.2);transform:translateY(-2rpx)}
+.trip-tab.active .tab-no{color:#f0ca93}
+
+.trip-hero{position:relative;height:390rpx;border-radius:32rpx;overflow:hidden;background:#0d3b47;color:#fff8ec;box-shadow:0 16rpx 34rpx rgba(10,52,62,.2)}
+.trip-hero-bg{position:absolute;inset:0;width:100%;height:100%}
+.trip-hero-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,28,36,.18) 0%,rgba(4,28,36,.48) 46%,rgba(4,28,36,.93) 100%)}
+.trip-hero-inner{position:absolute;left:28rpx;right:28rpx;bottom:46rpx;z-index:2}
+.trip-kicker{font-size:17rpx;letter-spacing:3rpx;color:#f0ca93;font-weight:700}
+.trip-title{margin-top:10rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:45rpx;font-weight:900;line-height:1.3;text-shadow:0 4rpx 16rpx rgba(0,18,23,.35)}
+.trip-sub{margin-top:12rpx;max-width:580rpx;font-size:22rpx;line-height:1.65;color:rgba(255,248,236,.84)}
+.trip-hero-credit{position:absolute;right:22rpx;top:18rpx;padding:5rpx 10rpx;border-radius:8rpx;background:rgba(4,27,33,.48);color:rgba(255,248,232,.76);font-size:15rpx;z-index:2}
+
+.locale-row{display:flex;gap:10rpx;margin-top:14rpx;overflow-x:auto}
+.locale-chip{padding:8rpx 16rpx;border-radius:999rpx;background:rgba(255,253,248,.78);border:1rpx solid rgba(139,105,69,.12);color:#776a5c;font-size:19rpx;white-space:nowrap}
+.locale-chip.active{background:#155c6b;border-color:#155c6b;color:#fff8ec;font-weight:700}
+
+.composer-card{margin-top:16rpx;padding:22rpx;border-radius:30rpx;background:rgba(255,253,248,.97);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 12rpx 28rpx rgba(55,48,39,.08)}
+.composer-head{display:flex;justify-content:space-between;align-items:center;gap:12rpx;padding:0 2rpx 10rpx}
+.composer-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:29rpx;font-weight:900;color:#123b47}
+.composer-hint{font-size:18rpx;color:#948470}
+.composer-input{width:100%;min-height:126rpx;padding:18rpx;box-sizing:border-box;border-radius:20rpx;background:#f4efe4;border:1rpx solid rgba(139,105,69,.1);font-size:25rpx;line-height:1.65;color:#2f4145}
+.composer-foot{display:flex;justify-content:flex-end;margin-top:14rpx}
+.trip-page button{height:auto;min-height:72rpx;box-sizing:border-box;line-height:1.3;margin:0;border-radius:999rpx;font-size:24rpx;padding:12rpx 20rpx;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.trip-page button:after{border:0}
+.generate-btn{display:flex;align-items:center;justify-content:center;gap:12rpx;width:100%;min-height:84rpx;background:linear-gradient(135deg,#0d3d49,#1a626e);color:#fff8ec;font-family:"Songti SC","STSong","SimSun",serif;font-size:28rpx;font-weight:900;box-shadow:0 8rpx 20rpx rgba(12,55,64,.2)}
+.generate-btn .generate-arrow{font-family:-apple-system,"PingFang SC",sans-serif;font-size:30rpx;color:#f3d7a6}
+.generate-btn[disabled]{opacity:.62}
+
+.trip-cart-card{margin-top:16rpx;padding:18rpx 20rpx;border-radius:24rpx;background:linear-gradient(145deg,#fffaf0,#f4ead8);border:1rpx solid rgba(180,132,68,.26)}
+.trip-cart-head{display:flex;justify-content:space-between;align-items:center;gap:16rpx}
+.trip-cart-title{font-size:26rpx;font-weight:900;color:#2f5c57}
+.trip-cart-clear{font-size:21rpx;color:#9a6a38;padding:4rpx 10rpx}
+.trip-cart-scroll{white-space:nowrap;margin-top:12rpx}
+.trip-cart-chip{display:inline-flex;align-items:center;gap:8rpx;margin-right:10rpx;padding:9rpx 15rpx;border-radius:999rpx;background:#fff;border:1rpx solid rgba(47,92,87,.2);font-size:22rpx;color:#3d352d}
+.trip-cart-x{width:32rpx;height:32rpx;line-height:30rpx;text-align:center;border-radius:50%;background:rgba(154,106,56,.14);color:#8a5a2a;font-size:24rpx}
+.trip-cart-foot{display:flex;align-items:center;gap:12rpx;margin-top:12rpx}
+.trip-cart-hint{flex:1;font-size:19rpx;line-height:1.45;color:#7b6b57}
+.trip-cart-plan{flex:none;min-height:64rpx !important;padding:10rpx 20rpx !important;background:#1b5e69;color:#fff7e3;font-size:22rpx;font-weight:800}
+
+/* 示例与选项 */
+.starter-section{margin-top:26rpx}
+.starter-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12rpx;margin:0 4rpx 14rpx}
+.starter-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:32rpx;font-weight:900;color:#123b47}
+.starter-note{font-size:19rpx;color:#8f806e}
+.task-card{display:flex;align-items:center;gap:14rpx;margin-bottom:12rpx;padding:22rpx 20rpx;border-radius:22rpx;background:rgba(255,253,248,.9);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 6rpx 16rpx rgba(55,48,39,.05);font-size:24rpx;line-height:1.55;color:#344a4e}
+.task-mark{flex:none;color:#b27a43;font-size:21rpx}
+.task-text{flex:1;min-width:0}
+.task-arrow{flex:none;color:#155e75;font-weight:900}
+.guide-block{margin-top:26rpx}
+.guide-title{margin-bottom:14rpx}
+.guide-scroll{white-space:nowrap}
+.guide-card{display:inline-block;width:214rpx;margin-right:14rpx;overflow:hidden;border-radius:22rpx;background:#fffdf8;border:1rpx solid rgba(139,105,69,.1);vertical-align:top}
+.guide-card image{display:block;width:214rpx;height:136rpx}
+.guide-name{padding:12rpx 14rpx;font-size:22rpx;font-weight:800;color:#173f49;white-space:normal;line-height:1.4}
+.option-card{margin-top:16rpx;padding:22rpx;border-radius:26rpx;background:rgba(255,253,248,.94);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 8rpx 20rpx rgba(55,48,39,.05)}
+.option-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:28rpx;font-weight:900;color:#123b47}
+.option-copy{margin-top:6rpx;color:#81766a;font-size:21rpx;line-height:1.55}
+.option-row{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:14rpx}
+.option-row text{padding:12rpx 18rpx;border-radius:999rpx;background:#f1e8d8;color:#6e4f2e;font-size:22rpx;line-height:1.35}
+
+/* 加载/错误 */
+.state-card,.error-card{margin-top:22rpx;padding:54rpx 28rpx;border-radius:30rpx;background:rgba(255,253,248,.96);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 10rpx 26rpx rgba(55,48,39,.07);text-align:center}
+.loading-ring{display:flex;align-items:center;justify-content:center;width:92rpx;height:92rpx;margin:0 auto;border-radius:50%;border:4rpx solid #e6d5b8;border-top-color:#1b5d6b;animation:spin 1.1s linear infinite;color:#1b5d6b;font-family:"Songti SC","STSong","SimSun",serif;font-size:32rpx;font-weight:900}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state-title{margin-top:16rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:30rpx;font-weight:900;color:#123b47}
+.state-copy{margin-top:9rpx;color:#81776b;font-size:22rpx;line-height:1.55}
+.error-card button{width:100%;margin-top:14rpx !important;background:#155e75;color:#fff}
+.error-card .ghost{background:#f1e8d8;color:#72502e}
+
+/* 讲解回答 */
+.pet-answer-card{margin-top:22rpx;padding:26rpx 22rpx;border-radius:30rpx;background:rgba(255,253,248,.97);border:1rpx solid rgba(139,105,69,.1);box-shadow:0 12rpx 28rpx rgba(55,48,39,.08)}
+.answer-head{display:flex;justify-content:space-between;align-items:center;gap:10rpx}
+.source-badge{display:inline-block;padding:6rpx 12rpx;border-radius:999rpx;background:#e8f1ed;color:#24655e;font-size:18rpx;font-weight:700;line-height:1.35}
+.answer-ai-mark{font-size:18rpx;letter-spacing:2rpx;color:#9b7145;font-weight:800}
+.avatar-hero{display:flex;align-items:center;gap:18rpx;margin-top:18rpx}
+.avatar-hero image{width:112rpx;height:112rpx;flex:none;border-radius:50%;background:#e3ebe3;border:4rpx solid #fff;box-shadow:0 6rpx 16rpx rgba(55,48,39,.12)}
+.avatar-identity{flex:1;min-width:0}
+.pet-answer-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:29rpx;font-weight:900;color:#123b47;line-height:1.35}
+.avatar-status-chip{display:inline-block;margin-top:8rpx;padding:5rpx 12rpx;border-radius:999rpx;background:#f2e8d8;color:#7c5c3c;font-size:18rpx}
+.speak-heading{margin-top:20rpx;font-size:20rpx;color:#9a7046;font-weight:700}
+.speak-copy{margin-top:10rpx;padding:20rpx;border-radius:22rpx;background:#f5efe2;border-left:6rpx solid #c9985b;color:#2f4145;font-size:27rpx;line-height:1.8}
+.full-answer-toggle{margin-top:12rpx !important;padding:6rpx 0 !important;background:transparent;color:#8c633b;font-size:22rpx;text-align:left}
+.pet-answer-copy{margin-top:8rpx;padding:20rpx;border-radius:22rpx;background:#fbf7ef;border:1rpx solid rgba(139,105,69,.1);color:#354a4d;font-size:25rpx;line-height:1.85;white-space:pre-wrap}
+.answer-sources{margin-top:16rpx;padding:16rpx;border-radius:18rpx;background:#f5f0e4}
+.answer-sources-title{font-size:20rpx;font-weight:800;color:#8a5c31}
+.answer-source-item{margin-top:6rpx;font-size:19rpx;line-height:1.55;color:#6d5a48}
+.avatar-actions{display:flex;gap:10rpx;margin-top:16rpx}
+.avatar-actions button{flex:1;background:#155e75;color:#fff8ec;font-size:23rpx;font-weight:800}
+.ai-label{margin-top:14rpx;text-align:center;font-size:19rpx;color:#9a8a76}
+.answer-visual{display:block;width:100%;height:360rpx;margin-top:16rpx;border-radius:22rpx;background:#e9e4d8}
+.vision-source{display:inline-block;margin-top:10rpx;padding:6rpx 11rpx;border-radius:999rpx;background:#e4f0ea;color:#2b7362;font-size:19rpx}
+.vision-placeholder{display:flex;align-items:center;justify-content:center;height:150rpx;background:linear-gradient(135deg,#f2e6d1,#e7f0e8);color:#776653;font-size:23rpx}
+.safety-card{margin-top:18rpx;padding:18rpx 18rpx;border-left:6rpx solid #c49152;border-radius:16rpx;background:#fbf1df;color:#7e6040;font-size:21rpx;line-height:1.7}
+.safety-title{margin-bottom:6rpx;font-size:24rpx;font-weight:900;color:#604326}
+
+/* 行程结果 */
+.result-area{margin-top:22rpx}
+.summary-card{position:relative;padding:28rpx 24rpx 24rpx;border-radius:32rpx;overflow:hidden;background:linear-gradient(160deg,#fffdf8 0%,#f7eedf 100%);border:1rpx solid rgba(166,126,78,.16);box-shadow:0 14rpx 32rpx rgba(61,50,38,.1)}
+.summary-card:before{content:"";position:absolute;left:0;top:0;right:0;height:8rpx;background:linear-gradient(90deg,#155c6b,#c9975b,#a94738)}
+.summary-label{margin-top:6rpx;font-size:18rpx;letter-spacing:2.5rpx;color:#9b6b3a;font-weight:800}
+.summary-title{margin-top:12rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:35rpx;font-weight:900;line-height:1.5;color:#123b47}
+.summary-badges{display:flex;align-items:center;gap:12rpx;margin-top:14rpx;flex-wrap:wrap}
+.avatar-plan-btn{display:inline-flex;align-items:center;gap:6rpx;min-height:54rpx !important;padding:8rpx 14rpx !important;background:#f0e5d3;color:#755a3d;font-size:21rpx}
+.constraint-row{display:flex;flex-wrap:wrap;gap:9rpx;margin-top:16rpx}
+.constraint-row text{padding:7rpx 13rpx;border-radius:999rpx;background:rgba(21,92,107,.08);color:#2d6169;font-size:20rpx}
+.plan-export-row{display:flex;flex-direction:column;gap:9rpx;margin-top:18rpx;padding-top:16rpx;border-top:1rpx dashed rgba(37,90,120,.2)}
+.export-btn{display:flex;align-items:center;justify-content:center;gap:10rpx;width:100%;min-height:80rpx;background:linear-gradient(135deg,#155c6b,#2a7e83);color:#fff8ec;font-size:26rpx;font-weight:900}
+.export-btn text{font-size:29rpx;color:#f3d7a6}
+.export-hint{font-size:19rpx;line-height:1.55;color:#85776a}
+.plan-avatar-caption{display:flex;align-items:center;gap:12rpx;margin-top:14rpx;padding:12rpx;border-radius:18rpx;background:#f5eddf;font-size:22rpx;line-height:1.55}
+.plan-avatar-caption image{width:72rpx;height:72rpx;flex:none;border-radius:50%}
+.plan-avatar-caption button{margin-left:auto;min-height:54rpx !important;padding:8rpx 14rpx !important;font-size:20rpx}
+.ghost{background:#efe5d4;color:#71523a}
+.avatar-status{font-size:18rpx;color:#958570}
+
+.amap-context-card{margin-top:16rpx;padding:18rpx 20rpx;border-radius:24rpx;background:rgba(255,253,248,.9);border:1rpx solid rgba(21,92,107,.12)}
+.amap-title{display:flex;align-items:center;gap:8rpx;font-size:23rpx;font-weight:900;color:#155c6b}
+.amap-context-note{margin:7rpx 0;font-size:20rpx;line-height:1.55;color:#7d7c73}
+.amap-leg-row{padding-top:7rpx;margin-top:7rpx;border-top:1rpx solid rgba(21,92,107,.08);font-size:22rpx;line-height:1.55;color:#354c51}
+.adjust-panel{margin:20rpx 0 4rpx}
+.adjust-label{margin-bottom:10rpx;font-size:21rpx;font-weight:800;color:#7d5c3c}
+.adjust-row{display:inline-flex;gap:10rpx;white-space:nowrap}
+.adjust-row text{padding:12rpx 20rpx;border-radius:999rpx;background:#fffdf8;border:1rpx solid rgba(150,111,68,.2);color:#72502e;font-size:22rpx}
+
+.day-block{margin-top:26rpx}
+.day-heading{display:flex;justify-content:space-between;align-items:center;gap:12rpx}
+.day-date{font-family:"Songti SC","STSong","SimSun",serif;font-size:39rpx;font-weight:900;color:#123b47}
+.day-heading text{font-size:20rpx;color:#8c8072}
+.day-theme{margin-top:8rpx;margin-bottom:16rpx;padding:10rpx 16rpx;border-left:6rpx solid #1a606b;border-radius:0 14rpx 14rpx 0;background:rgba(255,253,248,.72);color:#2c6269;font-family:"Songti SC","STSong","SimSun",serif;font-size:25rpx;font-weight:900;line-height:1.45}
+.timeline-item{display:grid;grid-template-columns:66rpx 20rpx minmax(0,1fr);gap:10rpx;align-items:start;margin-bottom:16rpx}
+.timeline-time{padding-top:16rpx;text-align:right;font-size:21rpx;color:#6e6255;font-weight:700;direction:ltr}
+.timeline-rail{position:relative;min-height:100%;display:flex;justify-content:center}
+.timeline-rail:after{content:"";position:absolute;top:28rpx;bottom:-22rpx;width:2rpx;background:linear-gradient(#b9cfc7,#e4d2b6);z-index:0}
+.timeline-item:last-child .timeline-rail:after{display:none}
+.timeline-dot{position:relative;z-index:1;width:14rpx;height:14rpx;margin-top:24rpx;border:4rpx solid #f8f3e9;border-radius:50%;background:#1a606b;box-shadow:0 0 0 2rpx #1a606b}
+.timeline-dot.food{background:#b77739;box-shadow:0 0 0 2rpx #b77739}
+.timeline-dot.rest{background:#79906b;box-shadow:0 0 0 2rpx #79906b}
+.timeline-dot.transit{background:#8e7e9d;box-shadow:0 0 0 2rpx #8e7e9d}
+.itinerary-card{min-width:0;overflow:hidden;border-radius:24rpx;background:#fffdf8;border:1rpx solid rgba(139,105,69,.1);box-shadow:0 8rpx 22rpx rgba(55,48,39,.07)}
+.itinerary-card>image{display:block;width:100%;height:250rpx;background:#eef0e9}
+.item-main{padding:20rpx 20rpx 22rpx}
+.item-type{display:inline-block;padding:4rpx 12rpx;border-radius:999rpx;background:#e9f1ed;color:#2d655f;font-size:18rpx;font-weight:700;letter-spacing:1rpx}
+.item-name{margin-top:10rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:31rpx;font-weight:900;color:#123b47;line-height:1.4}
+.item-reason{margin-top:9rpx;font-size:23rpx;line-height:1.68;color:#59685f}
+.item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10rpx;margin-top:12rpx}
+.item-meta text{padding:6rpx 11rpx;border-radius:999rpx;background:#f2eadc;color:#765a3b;font-size:19rpx}
+.item-meta .item-tap{margin-left:auto;background:transparent;color:#1a606b;font-weight:700;padding:6rpx 0}
+.item-amap{display:flex;align-items:center;justify-content:space-between;gap:12rpx;margin-top:12rpx;padding:13rpx 16rpx;border-radius:18rpx;background:linear-gradient(135deg,#e7f3ee,#f4faf6);border:1rpx solid rgba(13,90,82,.16)}
+.item-amap-main{display:flex;flex-direction:column;gap:3rpx;min-width:0}
+.item-amap-pin{color:#0d5a52;font-size:22rpx;font-weight:900}
+.item-amap-meta{color:#5f7774;font-size:18rpx;line-height:1.45}
+.item-amap-link{flex:none;margin-left:auto;padding:9rpx 15rpx;border-radius:999rpx;background:#0d5a52;color:#fffdf6;font-size:20rpx;font-weight:900;box-shadow:0 6rpx 14rpx rgba(13,90,82,.2)}
+
+.journal-btn{display:flex;align-items:center;gap:14rpx;width:100%;margin-top:18rpx !important;padding:22rpx 20rpx !important;border-radius:26rpx !important;background:linear-gradient(135deg,#0e3c47,#1a5b65 62%,#4a756c);color:#fff8ec;text-align:left;box-shadow:0 12rpx 24rpx rgba(10,52,62,.18)}
+.journal-btn>text:first-child{flex:none;font-size:34rpx;color:#f1d0a0}
+.journal-btn view{flex:1;min-width:0}
+.journal-btn-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:27rpx;font-weight:900;line-height:1.4}
+.journal-btn-sub{margin-top:4rpx;font-size:18rpx;color:rgba(255,248,236,.72);line-height:1.45}
+.journal-btn-arrow{flex:none;font-size:28rpx;color:#f1d0a0}
+.share-btn{margin-top:12rpx !important;width:100%;background:#f1e7d6;color:#715238;font-size:24rpx;font-weight:800}
+
+/* 旅记入口面板 */
+.workspace-creation{padding:0;order:5}
+.journal-create-card{position:relative;padding:34rpx 28rpx 30rpx;border-radius:34rpx;overflow:hidden;background:linear-gradient(135deg,#0b3541 0%,#175c68 56%,#557d6e 100%);color:#fff8ec;box-shadow:0 16rpx 34rpx rgba(11,52,62,.22)}
+.journal-create-card:after{content:"记";position:absolute;right:10rpx;bottom:-50rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:220rpx;font-weight:900;color:rgba(255,255,255,.055);line-height:1}
+.journal-create-kicker{font-size:17rpx;letter-spacing:3rpx;color:#f0ca93;font-weight:700}
+.journal-create-title{margin-top:14rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:44rpx;font-weight:900;line-height:1.4}
+.journal-create-copy{margin-top:16rpx;max-width:560rpx;font-size:23rpx;line-height:1.75;color:rgba(255,248,236,.82)}
+.journal-create-btn{margin-top:24rpx;background:#f3d7a6;color:#103c47;box-shadow:none}
+.journal-create-btn .generate-arrow{color:#1a5b65}
+.journal-create-tips{margin-top:16rpx;padding:8rpx 22rpx;border-radius:26rpx;background:rgba(255,253,248,.94);border:1rpx solid rgba(139,105,69,.1)}
+.journal-create-tips view{display:flex;align-items:center;gap:14rpx;padding:18rpx 0;border-bottom:1rpx dashed rgba(139,105,69,.15);font-size:23rpx;color:#3f5558}
+.journal-create-tips view:last-child{border-bottom:0}
+.journal-create-tips text{font-family:"Songti SC","STSong","SimSun",serif;font-size:23rpx;font-weight:900;color:#a77642}
+
+/* 语音弹层保留 */
+.voice-sheet-mask{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(13,40,45,.42);z-index:99;display:flex;align-items:flex-end}
+.voice-sheet{width:100%;box-sizing:border-box;padding:34rpx 30rpx 42rpx;background:#fffaf2;border-radius:32rpx 32rpx 0 0}
+.voice-sheet-orb{width:74rpx;height:74rpx;line-height:74rpx;text-align:center;border-radius:50%;background:#e9dcc6;font-size:36rpx}
+.voice-sheet-title{margin-top:16rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:32rpx;font-weight:900;color:#123b47}
+.voice-sheet-body{margin:12rpx 0 20rpx;color:#6d665c;font-size:24rpx;line-height:1.7}
+.voice-sheet-secondary,.voice-sheet-quiet{width:100%;margin-top:10rpx !important;background:transparent;color:#155e75}
+
+/* RTL / EN */
+.trip-page.rtl .timeline-item{direction:rtl}
+.trip-page.rtl .timeline-time{direction:ltr;text-align:left}
+.trip-page.rtl .day-theme{border-left:0;border-right:6rpx solid #1a606b;border-radius:14rpx 0 0 14rpx;padding-left:14rpx;padding-right:16rpx}
+.trip-page.rtl .pet-answer-card,.trip-page.rtl .summary-card{direction:rtl;text-align:right}
+.en .trip-title,.en .summary-title,.en .item-name,.en .day-date{line-height:1.3;overflow-wrap:anywhere}
+.en .task-card{font-size:22rpx}
+.en .trip-sub{font-size:21rpx}
+.en .composer-hint{display:none}
+@media (max-width:360px){.trip-hero{height:360rpx}.trip-title{font-size:40rpx}.summary-title{font-size:31rpx}.timeline-item{grid-template-columns:58rpx 18rpx minmax(0,1fr);gap:8rpx}.itinerary-card>image{height:216rpx}.journal-create-title{font-size:38rpx}}
+
+/* 盐城主题路线 · 文化卡片 */
+.route-gallery{margin-top:26rpx}
+.route-gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14rpx;margin:0 4rpx 14rpx}
+.route-gallery-kicker{font-size:16rpx;letter-spacing:2.2rpx;color:#9b6f42;font-weight:800}
+.route-gallery-title{margin-top:7rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:31rpx;font-weight:900;color:#123b47;line-height:1.35}
+.route-gallery-note{flex:none;max-width:200rpx;text-align:right;font-size:18rpx;line-height:1.45;color:#8a7b69}
+.route-scroll{width:100%;white-space:nowrap;padding-bottom:12rpx}
+.route-card{display:inline-block;vertical-align:top;width:430rpx;margin-right:16rpx;border-radius:28rpx;overflow:hidden;background:#fffdf8;border:1rpx solid rgba(139,105,69,.13);box-shadow:0 10rpx 24rpx rgba(55,48,39,.09);white-space:normal}
+.route-card-media{position:relative;height:230rpx;overflow:hidden;background:#0d3b47}
+.route-card-media image{width:100%;height:100%;display:block}
+.route-card-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,32,.08) 0%,rgba(4,26,32,.62) 100%)}
+.route-card-tag{position:absolute;left:18rpx;top:18rpx;padding:7rpx 14rpx;border-radius:999rpx;background:rgba(6,38,46,.72);color:#f5d6a4;font-size:18rpx;font-weight:800;letter-spacing:1rpx;backdrop-filter:blur(6px)}
+.route-card-days{position:absolute;right:18rpx;top:18rpx;padding:7rpx 14rpx;border-radius:999rpx;background:#f3d7a6;color:#103c47;font-size:18rpx;font-weight:900}
+.route-card-credit{position:absolute;left:16rpx;right:16rpx;bottom:12rpx;color:rgba(255,248,232,.82);font-size:15rpx;line-height:1.35;text-shadow:0 2rpx 8rpx rgba(0,0,0,.4)}
+.route-card-body{position:relative;padding:20rpx 20rpx 22rpx;min-height:188rpx;box-sizing:border-box;overflow:hidden}
+.route-card-mark{position:absolute;right:10rpx;bottom:-28rpx;width:112rpx;height:112rpx;border-radius:18rpx;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","SimSun",serif;font-size:74rpx;font-weight:900;color:rgba(15,58,68,.085);border:2rpx solid rgba(15,58,68,.06);transform:rotate(-8deg);line-height:1}
+.route-card-no{position:relative;z-index:1;font-size:16rpx;letter-spacing:2rpx;font-weight:800;color:#b27a43}
+.route-card-title{position:relative;z-index:1;margin-top:5rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:34rpx;font-weight:900;color:#123b47;line-height:1.3}
+.route-card-copy{position:relative;z-index:1;margin-top:8rpx;min-height:66rpx;font-size:21rpx;line-height:1.55;color:#5d665f}
+.route-card-cta{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:12rpx;padding-top:12rpx;border-top:1rpx dashed rgba(139,105,69,.22);font-size:21rpx;font-weight:800;color:#155e75}
+.route-card-cta text{font-size:25rpx;color:#b84836}
+.route-card-red .route-card-mark{color:rgba(155,68,56,.14);border-color:rgba(155,68,56,.1)}
+.route-card-red .route-card-cta text{color:#9b4438}
+.route-card-salt .route-card-mark{color:rgba(176,127,67,.16);border-color:rgba(176,127,67,.12)}
+.route-card-family .route-card-mark{color:rgba(63,112,89,.15);border-color:rgba(63,112,89,.11)}
+.route-card-lake .route-card-mark{color:rgba(58,105,105,.14);border-color:rgba(58,105,105,.1)}
+/* ===== v0.10.0 行程文化记忆层 ===== */
+.memory-card{position:relative;margin-bottom:20rpx;padding:28rpx 24rpx 24rpx;border-radius:32rpx;overflow:hidden;background:linear-gradient(155deg,#073f3c 0%,#0d5a52 56%,#174c46 100%);color:#fff8ec;box-shadow:0 16rpx 36rpx rgba(7,63,60,.24)}
+.memory-card:before{content:"";position:absolute;right:-90rpx;top:-110rpx;width:300rpx;height:300rpx;border-radius:50%;background:radial-gradient(circle,rgba(226,176,84,.32),transparent 68%)}
+.memory-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:14rpx}
+.memory-kicker{font-size:17rpx;letter-spacing:3rpx;color:#f0ca93;font-weight:800}
+.memory-title{margin-top:6rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:36rpx;font-weight:900;line-height:1.35;color:#fff8ec}
+.memory-count{flex:none;padding:8rpx 16rpx;border-radius:999rpx;background:rgba(200,85,61,.86);color:#fff6df;font-size:22rpx;font-weight:800}
+.memory-chant{position:relative;z-index:1;margin-top:18rpx;padding:12rpx 0 12rpx 18rpx;border-left:6rpx solid #e2b054;font-family:"Songti SC","STSong","SimSun",serif;font-size:38rpx;font-weight:900;line-height:1.52;color:#fff8ec;letter-spacing:1rpx;text-shadow:0 2rpx 12rpx rgba(0,18,23,.35)}
+.memory-colors{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10rpx;margin-top:16rpx}
+.memory-color-chip{display:inline-flex;align-items:center;padding:7rpx 14rpx;border-radius:999rpx;background:rgba(255,248,236,.12);border:1rpx solid rgba(255,248,236,.22);font-size:21rpx;color:#fff8ec}
+.memory-color-dot{width:14rpx;height:14rpx;border-radius:50%;margin-right:8rpx;background:#e2b054}
+.memory-color-chip.mem-salt .memory-color-dot{background:#efe3c4}
+.memory-color-chip.mem-wetland .memory-color-dot{background:#6fcf9f}
+.memory-color-chip.mem-red .memory-color-dot{background:#e16b54}
+.memory-color-chip.mem-ocean .memory-color-dot{background:#62bcd4}
+.memory-color-chip.mem-flower .memory-color-dot{background:#f2a94b}
+.memory-color-chip.mem-night .memory-color-dot{background:#9aa8e0}
+.memory-color-chip.mem-all .memory-color-dot{background:linear-gradient(135deg,#efe3c4 0%,#6fcf9f 35%,#e16b54 68%,#62bcd4 100%)}
+.memory-reel{position:relative;z-index:1;white-space:nowrap;margin:18rpx -24rpx 0;padding:2rpx 24rpx 6rpx}
+.memory-capsule{display:inline-block;vertical-align:top;width:288rpx;margin-right:16rpx;padding:18rpx 18rpx 20rpx;border-radius:22rpx;background:#fffaf0;color:#16383c;border-top:6rpx solid #c9b98f;box-shadow:0 8rpx 18rpx rgba(0,18,23,.16);white-space:normal;box-sizing:border-box}
+.memory-capsule.mem-wetland{border-top-color:#2f7d5d}
+.memory-capsule.mem-red{border-top-color:#b84836}
+.memory-capsule.mem-ocean{border-top-color:#247d91}
+.memory-capsule.mem-flower{border-top-color:#d48a2f}
+.memory-capsule.mem-night{border-top-color:#334a7a}
+.memory-capsule.mem-all{border-top-color:#b84836;background:linear-gradient(160deg,#fffaf0 0%,#f5ead5 100%)}
+.memory-capsule-top{display:flex;justify-content:space-between;align-items:center;gap:8rpx}
+.memory-order{font-size:18rpx;letter-spacing:1rpx;color:#9a8a73;font-weight:800}
+.memory-tag{font-size:18rpx;color:#7a684d;background:#f2eadc;padding:4rpx 8rpx;border-radius:8rpx;white-space:nowrap}
+.memory-keyword{margin-top:10rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:46rpx;font-weight:900;line-height:1.2;color:#0d3d49}
+.memory-capsule-name{margin-top:6rpx;font-size:22rpx;color:#6f7f77;line-height:1.35}
+.memory-hook{margin-top:10rpx;font-size:25rpx;font-weight:800;line-height:1.52;color:#2f4145}
+.memory-reel-tip{position:relative;z-index:1;margin-top:2rpx;padding:0 4rpx;font-size:20rpx;font-weight:700;color:#f0ca93;letter-spacing:.5rpx}
+.memory-sub{position:relative;z-index:1;margin-top:10rpx;padding:0 4rpx;font-size:21rpx;line-height:1.65;color:rgba(255,248,236,.72)}
+.memory-ai-story{position:relative;z-index:1;margin-top:16rpx;padding:18rpx 18rpx 16rpx;border-radius:20rpx;background:rgba(255,248,236,.1);border:1rpx solid rgba(240,202,147,.38)}
+.memory-ai-head{font-size:21rpx;font-weight:800;letter-spacing:1rpx;color:#f0ca93}
+.memory-ai-text{margin-top:8rpx;font-size:26rpx;line-height:1.75;color:#fff8ec;white-space:pre-wrap}
+.trip-page .memory-ai-btn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10rpx;width:100%;margin-top:18rpx;min-height:86rpx;padding:16rpx 18rpx;border-radius:999rpx;background:linear-gradient(135deg,#e2b054,#f1d08c);color:#083f3b;font-family:"Songti SC","STSong","SimSun",serif;font-size:27rpx;font-weight:900;box-shadow:0 8rpx 18rpx rgba(0,18,23,.22)}
+.trip-page .memory-ai-btn[disabled]{opacity:.7}
+.memory-ai-icon{font-size:22rpx;color:#9a4b26}
+.memory-ai-arrow{margin-left:4rpx;font-family:-apple-system,"PingFang SC",sans-serif;font-size:26rpx}
+
+.day-memory{display:flex;align-items:center;gap:12rpx;margin:-4rpx 0 16rpx;padding:10rpx 14rpx;border-radius:16rpx;background:rgba(7,63,60,.06);border:1rpx dashed rgba(13,90,82,.24)}
+.day-memory-label{flex:none;padding:4rpx 10rpx;border-radius:8rpx;background:#0d5a52;color:#fff8ec;font-size:20rpx;font-weight:800}
+.day-memory-text{flex:1;min-width:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:26rpx;font-weight:900;color:#174c46;line-height:1.45}
+
+.item-memory{display:flex;align-items:flex-start;gap:12rpx;margin-top:12rpx;padding:13rpx 14rpx 13rpx 12rpx;border-radius:18rpx;background:#f7f0e2;border-left:6rpx solid #c9b98f}
+.item-memory.mem-wetland{background:#edf5ef;border-left-color:#2f7d5d}
+.item-memory.mem-red{background:#fbeeea;border-left-color:#b84836}
+.item-memory.mem-ocean{background:#eaf4f6;border-left-color:#247d91}
+.item-memory.mem-flower{background:#fdf3e3;border-left-color:#d48a2f}
+.item-memory.mem-night{background:#eef0f8;border-left-color:#334a7a}
+.item-memory.mem-all{background:linear-gradient(120deg,#fbf3e3,#eef6ef 52%,#fbeeea 76%,#eaf4f6);border-left-color:#b84836}
+.item-memory-key{flex:none;padding:6rpx 10rpx;border-radius:10rpx;background:#fffdf8;border:1rpx solid rgba(13,90,82,.12);font-family:"Songti SC","STSong","SimSun",serif;font-size:26rpx;font-weight:900;color:#0d5a52;line-height:1.3;white-space:nowrap}
+.item-memory-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4rpx}
+.item-memory-hook{font-size:25rpx;font-weight:800;line-height:1.5;color:#17343c}
+.item-memory-line{font-size:23rpx;line-height:1.62;color:#5d6b63}
+.item-meta .item-memory-btn{background:rgba(184,72,54,.1);color:#a23d2c;font-weight:800}
+

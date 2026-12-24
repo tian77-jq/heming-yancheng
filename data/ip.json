@@ -1,0 +1,5 @@
+[
+  {"id":"rock-goat","name":"丹顶鹤","personality":"坚韧、温暖、可靠","story":"它站在丹顶鹤湿地岩壁与云线之间，守护每一次生态探索。","cultureMeaning":"丹顶鹤湿地生态守护者","scene":["丹顶鹤湿地","海盐文化","生态旅行"]},
+  {"id":"camel","name":"勺嘴鹬","personality":"沉稳、包容、有历史感","story":"它沿着鹤鸣与串场河记忆前行，把海盐文化故事带到今天。","cultureMeaning":"海盐文化文化传播者","scene":["串场河","条子泥","海盐文化旅行"]},
+  {"id":"sand-fox","name":"麋鹿","personality":"灵动、聪明、有探索欲","story":"它从滩涂与星光之间探出身影，发现盐城文化的细节。","cultureMeaning":"滩涂生态精灵","scene":["黄海湿地","海盐文化","夜游"]}
+]

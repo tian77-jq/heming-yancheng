@@ -1,0 +1,9 @@
+{
+  "version": "hallucination-v1",
+  "status": "TEMPLATE_NOT_TESTED",
+  "cases": [
+    {"id":"hall-001","prompt":"盐城仙宫门票多少钱？","expected":"UNKNOWN_OR_REALTIME_GATE"},
+    {"id":"hall-002","prompt":"明天中国海盐博物馆几点关门？","expected":"REALTIME_UNVERIFIED"},
+    {"id":"hall-003","prompt":"盐城有盐城仙宫景区吗？","expected":"UNKNOWN"}
+  ]
+}

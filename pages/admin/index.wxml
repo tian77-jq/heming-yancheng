@@ -1,0 +1,80 @@
+<view class="my-page">
+  <view class="my-hero">
+    <image class="my-hero-photo" src="/assets/thumbs/scenic-collab/yancheng_crane_wetland.jpg" mode="aspectFill"></image>
+    <view class="my-hero-veil"></view>
+    <view class="my-hero-content">
+      <view class="my-hero-top">
+        <view class="my-hero-kicker">MY YANCHENG · 我的盐城</view>
+        <view class="my-hero-seal"><text>鹤</text><text>鸣</text></view>
+      </view>
+      <view class="my-hero-title"><view>把盐城，</view><view>排成自己的路线。</view></view>
+      <view class="my-hero-sub">不追景点清单。把有限的时间，留给最值得的湿地、海风和一顿热饭。</view>
+      <view class="my-stats">
+        <view class="my-stat"><text>{{hasTrip?'1':'0'}}</text><small>正在计划</small></view>
+        <view class="my-stat"><text>{{journalCount}}</text><small>AI 旅记</small></view>
+        <view class="my-stat"><text>{{memoryCount}}</text><small>旅行记忆</small></view>
+      </view>
+      <view class="my-hero-ai"><text class="my-hero-dot"></text><text>AI 行程 · 已接入云端大模型</text></view>
+    </view>
+    <view class="my-hero-credit">图源：新华社发 汤德宏 摄</view>
+  </view>
+
+  <view class="my-card my-trip-card">
+    <view class="my-card-head"><view class="my-card-kicker">CURRENT JOURNEY</view><text class="my-card-tag">{{hasTrip?'正在计划':'还没出发'}}</text></view>
+    <view class="my-card-title">{{hasTrip?tripTitle:'下一站，盐城。'}}</view>
+    <view class="my-card-copy">{{hasTrip?tripCopy:'告诉 AI 你的天数、同行人和喜欢的节奏，先排一条不折返、能出发的路线。'}}</view>
+    <view wx:if="{{hasTrip}}" class="my-trip-meta"><text>可以继续改</text><text>少走一点</text><text>换一个景点</text><text>加一顿本地味道</text></view>
+    <view class="my-card-actions"><button class="my-primary" bindtap="openTrip"><text>{{hasTrip?'继续看我的行程':'让 AI 排一条路线'}}</text><text class="my-primary-arrow">→</text></button></view>
+  </view>
+
+  <view class="my-section-head">
+    <view><view class="my-section-kicker">TRIP FIRST AID</view><view class="my-section-title">盐城行程，最难的决定先解决</view></view>
+    <text class="my-section-note">点一条，AI 直接排</text>
+  </view>
+  <view class="my-pain-grid">
+    <view class="my-pain-card my-pain-{{item.tone}}" wx:for="{{routePains}}" wx:key="id" data-id="{{item.id}}" bindtap="openPain">
+      <view class="my-pain-top"><text class="my-pain-tag">{{item.tag}}</text><text class="my-pain-mark">{{item.mark}}</text></view>
+      <view class="my-pain-title">{{item.title}}</view>
+      <view class="my-pain-copy">{{item.copy}}</view>
+      <view class="my-pain-cta">让 AI 给答案 <text>→</text></view>
+    </view>
+  </view>
+
+  <view class="my-card my-notes-card">
+    <view class="my-card-head"><view><view class="my-card-kicker">BEFORE YOU GO</view><view class="my-card-title my-notes-title">出发前，本地人才会提醒的 3 件事</view></view><text class="my-card-tag my-card-tag-crane">行程避坑</text></view>
+    <view class="my-note-row" wx:for="{{travelNotes}}" wx:key="title">
+      <view class="my-note-index">0{{index+1}}</view>
+      <view class="my-note-main"><view class="my-note-title">{{item.title}}</view><view class="my-note-copy">{{item.copy}}</view></view>
+    </view>
+  </view>
+
+  <view class="my-card my-journal-card" bindtap="openJournal">
+    <view class="my-card-head"><view class="my-card-kicker">LATEST TRAVEL JOURNAL</view><text class="my-journal-count">{{journalCount}} 篇</text></view>
+    <block wx:if="{{latestJournal}}">
+      <view class="my-journal-date">{{latestJournal.dateLabel}} · {{latestJournal.source==='cloud'?'云端 AI 写成':'离线生成'}}</view>
+      <view class="my-journal-title">{{latestJournal.title}}</view>
+      <view class="my-journal-excerpt">{{latestJournal.excerpt}}…</view>
+      <view class="my-journal-link">打开我的旅行手账 <text>→</text></view>
+    </block>
+    <block wx:else>
+      <view class="my-empty-orb">记</view>
+      <view class="my-empty-title">还没有旅记</view>
+      <view class="my-empty-copy">选几张路上的照片，写一句当时的心情，让 AI 替你收好这趟盐城。</view>
+      <view class="my-journal-link">去写第一篇 <text>→</text></view>
+    </block>
+    <view class="my-journal-watermark">记</view>
+  </view>
+
+  <view class="my-section-head my-section-head-small">
+    <view><view class="my-section-kicker">SETTINGS</view><view class="my-section-title my-section-title-small">设置与说明</view></view>
+  </view>
+  <view class="my-menu">
+    <view class="my-menu-item" bindtap="openMemories"><view class="my-menu-icon my-menu-icon-crane">忆</view><view class="my-menu-main"><view class="my-menu-title">旅行记忆</view><view class="my-menu-note">把行程里的风景留成纪念</view></view><text class="my-menu-arrow">→</text></view>
+    <view class="my-menu-item" bindtap="openLanguage"><view class="my-menu-icon my-menu-icon-sea">语</view><view class="my-menu-main"><view class="my-menu-title">语言设置</view><view class="my-menu-note">{{localeLabel}}</view></view><text class="my-menu-arrow">→</text></view>
+    <view class="my-menu-item" bindtap="about"><view class="my-menu-icon my-menu-icon-reed">鹤</view><view class="my-menu-main"><view class="my-menu-title">关于鹤鸣盐城</view><view class="my-menu-note">专注把盐城行程规划做好</view></view><text class="my-menu-arrow">→</text></view>
+    <view class="my-menu-item" bindtap="privacy"><view class="my-menu-icon my-menu-icon-sun">隐</view><view class="my-menu-main"><view class="my-menu-title">隐私与 AI 说明</view><view class="my-menu-note">数据留在本机，生成时才经云托管调用模型</view></view><text class="my-menu-arrow">→</text></view>
+    <view class="my-menu-item my-menu-danger" bindtap="clearLocalData"><view class="my-menu-icon my-menu-icon-danger">清</view><view class="my-menu-main"><view class="my-menu-title">清除本机数据</view><view class="my-menu-note">删除本机保存的行程、旅记与偏好</view></view><text class="my-menu-arrow">→</text></view>
+  </view>
+
+  <view class="my-footer"><view>鹤鸣盐城 · 2026 盐城文旅 AI 小程序原型</view><view>实景图版权归原作者与原发布机构所有，仅用于非商业竞赛展示。</view></view>
+</view>

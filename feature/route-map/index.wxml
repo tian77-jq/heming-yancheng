@@ -1,0 +1,56 @@
+<view class="page {{isRtl ? 'rtl' : ''}}">
+  <view class="topbar" style="padding-top:{{statusBarHeight}}px">
+    <view class="back-btn" bindtap="goBack">‹</view>
+    <view class="topbar-copy">
+      <text class="topbar-kicker">{{copy.kicker}}</text>
+      <text class="topbar-title">{{copy.title}}</text>
+    </view>
+  </view>
+
+  <view class="hero">
+    <text class="hero-desc">{{copy.desc}}</text>
+  </view>
+
+  <view class="map-card">
+    <view class="map-field">
+      <view class="glow glow-a"></view>
+      <view class="glow glow-b"></view>
+      <view class="grid-line h1"></view>
+      <view class="grid-line h2"></view>
+      <view class="grid-line v1"></view>
+      <view class="grid-line v2"></view>
+      <view class="river"></view>
+      <view wx:for="{{points}}" wx:key="id" class="map-point {{item.id === focus ? 'focus' : ''}} {{item.id === 'yancheng-station' ? 'station' : ''}}" style="left:{{item.x}}%;top:{{item.y}}%;" data-id="{{item.id}}" bindtap="selectSpot">
+        <view class="point-halo"></view>
+        <view class="point-dot"></view>
+        <text class="point-name">{{item.id === 'yancheng-station' ? item.name : item.short}}</text>
+        <text wx:if="{{item.id === 'yancheng-station'}}" class="point-tag">{{copy.origin}}</text>
+      </view>
+    </view>
+    <view class="map-foot">
+      <text class="map-foot-main">{{copy.dataNote}}</text>
+      <text class="map-foot-sub">{{copy.boundary}}</text>
+    </view>
+  </view>
+
+  <view class="spot-list">
+    <view wx:for="{{spots}}" wx:key="id" class="spot-card {{item.id === focus ? 'focus' : ''}}" data-id="{{item.id}}" bindtap="selectSpot">
+      <view class="spot-head">
+        <view class="spot-title-wrap">
+          <text class="spot-index">0{{index + 1}}</text>
+          <text class="spot-name">{{item.name}}</text>
+        </view>
+        <text class="spot-dist">{{item.distanceKm}} km</text>
+      </view>
+      <view class="spot-meta-row">
+        <text class="spot-meta">{{item.durationMin}} {{copy.minUnit}} · {{copy.fromStation}}</text>
+        <text class="spot-coord">{{item.latitude}}°N · {{item.longitude}}°E</text>
+      </view>
+      <view class="spot-actions">
+        <button class="spot-btn primary" catchtap="openLocation" data-id="{{item.id}}">{{copy.openNav}}</button>
+        <button class="spot-btn" catchtap="copyAmap" data-id="{{item.id}}">{{copy.copyAmap}}</button>
+      </view>
+      <view class="guide-link" catchtap="openGuide" data-id="{{item.id}}">{{copy.guide}}</view>
+    </view>
+  </view>
+</view>

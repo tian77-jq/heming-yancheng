@@ -1,0 +1,66 @@
+<view class="page" wx:if="{{item}}">
+  <view class="hero">
+    <image class="cover" src="{{item.image}}" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-copy">
+      <view class="hero-kicker">YANCHENG · DESTINATION</view>
+      <view class="title">{{item.name['zh-CN']}}</view>
+      <view class="pill-row"><text class="tag light">{{item.city}}</text><text class="tag light" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text></view>
+    </view>
+  </view>
+  <view class="photo-credit">图源：{{item.imageCredit}} · 仅用于非商业竞赛展示</view>
+
+  <view class="content">
+    <view wx:if="{{guide}}" class="checkin-card">
+      <view class="checkin-kicker"><text class="dot"></text>到了现场 · 拍照打卡</view>
+      <view class="checkin-title">拍一张，让 AI 讲讲你眼前的{{guide.shortName || item.name['zh-CN']}}</view>
+      <view class="checkin-hook">{{guide.hook}}</view>
+      <view class="checkin-actions">
+        <button class="btn-checkin" bindtap="openCheckin">
+          <text class="btn-icon">◉</text>
+          <text>拍照打卡 · AI 讲解</text>
+        </button>
+        <button class="btn-immersive" wx:if="{{scene}}" bindtap="openImmersive">沉浸式漫游</button>
+      </view>
+      <view class="checkin-note">照片只用于本次识别讲解；AI 依据场馆公开资料回答，票价与开放时间以官方公告为准。</view>
+    </view>
+
+    <view wx:if="{{guide && guide.spots && guide.spots.length}}" class="card section">
+      <view class="section-kicker">INSIDE THE SCENE</view>
+      <view class="section-title">到了先看这几处</view>
+      <block wx:for="{{guide.spots}}" wx:key="name">
+        <view class="spot-item" wx:if="{{index < 3}}">
+          <text class="spot-num">{{index + 1}}</text>
+          <view class="spot-copy">
+            <view class="spot-name">{{item.name}}</view>
+            <view class="spot-look">{{item.look}}</view>
+          </view>
+        </view>
+      </block>
+      <view class="more-link" bindtap="openCheckin">进入打卡页看完整讲解与拍照机位 →</view>
+    </view>
+
+    <view wx:if="{{guide}}" class="practical"><text class="practical-tag">到场前先看</text><text class="practical-text">{{guide.practical}}</text></view>
+
+    <view class="card section">
+      <view class="section-title">目的地介绍</view>
+      <view class="muted">{{item.intro}}</view>
+      <view class="label">为什么值得去</view>
+      <view class="muted">{{item.suitableText}}</view>
+      <view class="label">行程提示</view>
+      <view class="muted">{{item.tips}}</view>
+    </view>
+
+    <view class="card agent-card">
+      <view class="agent-avatar">{{agent.avatar}}</view>
+      <view class="agent-copy">
+        <view class="section-title">{{agent.name}} · {{agent.role}}</view>
+        <view class="muted">我可以继续为你讲解这个目的地的故事、看点和行程建议。</view>
+      </view>
+    </view>
+
+    <button class="btn btn-full" bindtap="ask">把这里排进 AI 行程</button>
+    <button class="btn btn-secondary btn-full" bindtap="add">加入当前行程</button>
+    <button class="btn btn-secondary btn-full" bindtap="goHome">返回首页</button>
+  </view>
+</view>

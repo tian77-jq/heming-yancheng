@@ -1,0 +1,9 @@
+{
+  "name": "heming-yancheng-ai-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "鹤鸣盐城 · 微信云托管 OpenCSG 模型代理",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=18" }
+}

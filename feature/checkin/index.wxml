@@ -1,0 +1,161 @@
+<view class="checkin-page" wx:if="{{guide}}">
+  <view class="hero">
+    <image class="hero-img" src="{{guide.image}}" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-top">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="hero-kicker">YANCHENG · CHECK-IN</view>
+      <view class="hero-count" wx:if="{{checkinCount}}">已打卡 {{checkinCount}} 次</view>
+    </view>
+    <view class="hero-copy">
+      <view class="hero-badge">{{guide.badge}}</view>
+      <view class="hero-title">{{guide.name}}</view>
+      <view class="hero-credit">图源：{{guide.imageCredit}} · 仅用于非商业竞赛展示</view>
+    </view>
+  </view>
+
+  <view class="page-body">
+    <view class="intro-card">
+      <view class="intro-label"><text class="pulse-dot"></text>AI 打卡讲解员</view>
+      <view class="intro-text">{{guide.hook}}</view>
+      <view class="intro-meta">DeepSeek V4.1 Flash 视觉理解 · 拍照识别 · 结合本地资料讲解</view>
+    </view>
+
+    <view wx:if="{{status === 'idle'}}" class="shoot-card">
+      <view class="shoot-title">拍一张，让 AI 讲讲你眼前的盐城</view>
+      <view class="shoot-desc">对着建筑、展项、动物或标牌拍一张。照片只用于本次识别讲解，不会保存到小程序，也不做公开分享。</view>
+      <button class="shoot-btn" bindtap="choosePhoto">
+        <text class="shoot-icon">◉</text>
+        <view class="shoot-btn-copy">
+          <text class="shoot-btn-main">拍照 / 选图打卡</text>
+          <text class="shoot-btn-sub">识别景点 · 生成讲解 · 接着追问</text>
+        </view>
+        <text class="shoot-arrow">→</text>
+      </button>
+      <view class="sample-row" wx:if="{{samples.length}}">
+        <text class="sample-label">没有实景？点一张示例图先体验</text>
+        <view class="sample-list">
+          <view class="sample-item" wx:for="{{samples}}" wx:key="id" data-path="{{item.path}}" bindtap="tapSample">
+            <image class="sample-img" src="{{item.path}}" mode="aspectFill"></image>
+            <text class="sample-name">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="guide-actions">
+        <button class="ghost-btn" wx:if="{{scene}}" bindtap="openImmersive">先沉浸式逛逛</button>
+        <button class="ghost-btn" bindtap="openMap">高德导航到这里</button>
+      </view>
+    </view>
+
+    <view wx:if="{{status === 'recognizing'}}" class="loading-card">
+      <image class="loading-photo" src="{{photoPath}}" mode="aspectFill"></image>
+      <view class="loading-cover">
+        <view class="scan-line"></view>
+        <view class="loading-title">AI 正在看这张照片…</view>
+        <view class="loading-sub">识别建筑与展项、翻讲解资料，通常需要 3–10 秒</view>
+      </view>
+    </view>
+
+    <block wx:if="{{status === 'done' && result}}">
+      <view id="checkinResult" class="result-card">
+        <view class="result-head">
+          <image class="result-thumb" src="{{photoPath}}" mode="aspectFill"></image>
+          <view class="result-head-copy">
+            <view class="result-tags">
+              <text class="recognized {{result.recognized ? 'ok' : 'warn'}}">{{result.recognized ? 'AI 识别完成' : '按当前景点讲解'}}</text>
+              <text class="confidence">{{result.confidence === 'high' ? '高置信' : (result.confidence === 'low' ? '低置信' : '中置信')}}</text>
+            </view>
+            <view class="result-name">{{result.attractionName}}</view>
+            <view class="result-sub">第 {{checkinCount}} 次打卡 · {{lastSource === 'cloud' ? '云端模型生成' : '本地资料兜底'}}</view>
+          </view>
+        </view>
+        <view class="seen-block">
+          <text class="seen-label">照片里看到了</text>
+          <view class="seen-chips">
+            <text class="seen-chip" wx:for="{{result.seen}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+        <view class="result-intro">{{result.intro}}</view>
+        <view class="hl-block" wx:if="{{result.highlights && result.highlights.length}}">
+          <view class="block-label">接着看这几处</view>
+          <view class="hl-item" wx:for="{{result.highlights}}" wx:key="*this">
+            <text class="hl-num">{{index + 1}}</text>
+            <text class="hl-text">{{item}}</text>
+          </view>
+        </view>
+        <view class="tip-block" wx:if="{{result.photoTip}}">
+          <text class="tip-icon">◈</text>
+          <text class="tip-text">{{result.photoTip}}</text>
+        </view>
+        <view class="result-actions">
+          <button class="mini-btn" bindtap="retryPhoto">再拍一张</button>
+          <button class="mini-btn primary" wx:if="{{scene}}" bindtap="openImmersive">沉浸式漫游</button>
+          <button class="mini-btn" bindtap="openMap">高德导航</button>
+        </view>
+      </view>
+
+      <view class="chat-card" id="chatBox">
+        <view class="chat-head">
+          <view class="chat-avatar">{{agent.avatar}}</view>
+          <view class="chat-head-copy">
+            <view class="chat-title">接着问讲解员</view>
+            <view class="chat-sub">{{agent.name}} · {{agent.role}} · 只讲{{guide.shortName || guide.name}}</view>
+          </view>
+        </view>
+        <view class="chat-list">
+          <view class="bubble-row {{item.role}}" wx:for="{{chatMessages}}" wx:key="index">
+            <view class="bubble {{item.role}}">{{item.text}}</view>
+          </view>
+          <view wx:if="{{chatLoading}}" class="bubble-row assistant">
+            <view class="bubble assistant typing">正在翻资料…</view>
+          </view>
+          <view id="chatTail" class="chat-tail"></view>
+        </view>
+        <view class="suggestions" wx:if="{{suggestions.length}}">
+          <text class="sug-title">可以接着问</text>
+          <view class="sug-list">
+            <text class="sug" wx:for="{{suggestions}}" wx:key="*this" data-text="{{item}}" bindtap="tapSuggestion">{{item}}</text>
+          </view>
+        </view>
+        <view class="composer">
+          <input class="composer-input" placeholder="问问这里的故事、看点或拍照机位" value="{{chatInput}}" bindinput="onInput" bindconfirm="onConfirm" confirm-type="send" cursor-spacing="18" />
+          <button class="composer-send" bindtap="sendChat" disabled="{{chatLoading || !chatInput}}">发送</button>
+        </view>
+        <view class="chat-foot">讲解依据景点公开资料；票价、开放、演出与潮汐等实时信息，以官方当日公告为准。</view>
+      </view>
+    </block>
+
+    <view wx:if="{{status === 'done'}}" class="retry-row">
+      <button class="ghost-btn" bindtap="retryPhoto">换一张照片再认一次</button>
+      <button class="ghost-btn" bindtap="goPlan">把{{guide.shortName || guide.name}}排进行程</button>
+    </view>
+
+    <view class="inside-head">
+      <text class="inside-kicker">INSIDE THE SCENE</text>
+      <text class="inside-title">馆内 / 园内看点</text>
+      <text class="inside-desc">到了现场对着这些细节看，拍照和听讲解都更有底。</text>
+    </view>
+
+    <view class="spot-card" wx:for="{{guide.spots}}" wx:key="name">
+      <view class="spot-head">
+        <text class="spot-index">{{index + 1}}</text>
+        <text class="spot-name">{{item.name}}</text>
+      </view>
+      <view class="spot-look">{{item.look}}</view>
+      <view class="spot-story">{{item.story}}</view>
+      <view class="spot-photo">
+        <text class="photo-tag">拍照</text>
+        <text class="photo-tip">{{item.photoTip}}</text>
+      </view>
+    </view>
+
+    <view class="practical-card">
+      <view class="practical-title">到场前先看</view>
+      <view class="practical-text">{{guide.practical}}</view>
+      <view class="source-title">资料依据</view>
+      <view class="source-item" wx:for="{{guide.sources}}" wx:key="*this">· {{item}}</view>
+    </view>
+
+    <view class="bottom-note">代码负责景点资料与安全提示；AI 负责识别与讲解。照片只用于本次识别，不上传公开内容，也不作为人脸库。</view>
+  </view>
+</view>

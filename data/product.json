@@ -1,0 +1,18 @@
+[
+  {
+    "id": "product-goat-postcard",
+    "name": "丹顶鹤生态明信片",
+    "type": "IP商品",
+    "price": 29,
+    "image": "/assets/thumbs/scenic-collab/yancheng_crane_wetland.jpg",
+    "description": "丹顶鹤湿地生态主题旅行纪念卡。"
+  },
+  {
+    "id": "product-ai-memory",
+    "name": "AI盐城纪念作品",
+    "type": "数字纪念品",
+    "price": 0,
+    "image": "",
+    "description": "未来接入混元后保存用户生成作品。"
+  }
+]

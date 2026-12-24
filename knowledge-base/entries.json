@@ -1,0 +1,7 @@
+[
+  {"id":"heritage-helan-ecology","name":"丹顶鹤湿地生态","description":"丹顶鹤湿地滩涂生态与候鸟栖息环境。","source":"项目盐城生态资料","authority":"待专家/官方复核","category":"scenic","tags":["生态","丹顶鹤"],"relatedIP":["rock-goat"]},
+  {"id":"heritage-xixia","name":"海盐文化","description":"中国海盐博物馆、海盐文化与地方历史记忆。","source":"项目盐城文化资料","authority":"待文化专家复核","category":"history","tags":["中国海盐博物馆","海盐文化"],"relatedIP":["camel","rock-goat"]},
+  {"id":"heritage-yellow-river","name":"串场河文化","description":"串场河贯通盐场与城镇，是理解盐城海盐运输与城市发展的重要线索。","source":"项目盐城文化资料","authority":"待官方资料复核","category":"culture","tags":["串场河","海盐运输"],"relatedIP":["camel"]},
+  {"id":"heritage-food","name":"盐城美食","description":"盐城八大碗、东台鱼汤面、建湖藕粉圆和阜宁大糕。","source":"项目盐城美食资料","authority":"待餐饮专家复核","category":"food","tags":["河鲜","甜品","面食"],"relatedIP":["camel","sand-fox"]},
+  {"id":"heritage-intangible","name":"盐城非遗","description":"淮剧、建湖杂技、东台发绣等传统技艺。","source":"项目盐城非遗资料","authority":"待非遗专家复核","category":"culture","tags":["非遗","传统技艺"],"relatedIP":["sand-fox"]}
+]

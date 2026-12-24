@@ -1,0 +1,5 @@
+[
+  {"id":"kb-helan-mountain","name":"丹顶鹤湿地","description":"丹顶鹤湿地滩涂生态与候鸟栖息环境。","source":"项目盐城景区资料","category":"scenic","tags":["生态","湿地"],"related_ip":["rock-goat"]},
+  {"id":"kb-xixia","name":"海盐文化","description":"通过中国海盐博物馆与海盐文化认识盐城历史。","source":"项目盐城文化资料","category":"history","tags":["中国海盐博物馆","海盐文化"],"related_ip":["camel","rock-goat"]},
+  {"id":"kb-eight-tea","name":"建湖藕粉圆","description":"盐城待客甜品，软糯清甜、有层次。","source":"项目盐城美食资料","category":"food","tags":["甜品","伴手礼"],"related_ip":["camel"]}
+]

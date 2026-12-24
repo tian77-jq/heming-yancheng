@@ -1,0 +1,93 @@
+/* 我的盐城 · 湿地松绿 / 海盐白 / 丹顶鹤朱红 / 黄海日出金 */
+.my-page{min-height:100vh;padding:24rpx 24rpx 96rpx;box-sizing:border-box;background:radial-gradient(circle at 8% 4%,rgba(126,190,184,.16),transparent 28%),linear-gradient(180deg,#eef6f1 0%,#e7f1eb 42%,#dfece6 100%);color:#16383c}
+.my-hero{position:relative;overflow:hidden;border-radius:38rpx;min-height:560rpx;background:#073f3c;box-shadow:0 22rpx 46rpx rgba(7,56,52,.24)}
+.my-hero-photo{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.02)}
+.my-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,35,33,.58) 0%,rgba(5,43,40,.32) 38%,rgba(4,38,35,.86) 100%),radial-gradient(circle at 84% 12%,rgba(232,180,84,.25),transparent 36%)}
+.my-hero-content{position:relative;z-index:2;padding:34rpx 28rpx 28rpx;box-sizing:border-box}
+.my-hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16rpx}
+.my-hero-kicker{font-size:17rpx;letter-spacing:3.4rpx;color:#f2d38e;font-weight:800;padding-top:8rpx}
+.my-hero-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60rpx;height:66rpx;flex:none;border-radius:14rpx;border:2rpx solid rgba(255,247,227,.78);background:rgba(200,85,61,.9);color:#fff8e8;font-family:"Songti SC","STSong","SimSun",serif;font-size:22rpx;font-weight:900;line-height:1.12;box-shadow:0 8rpx 18rpx rgba(80,24,15,.26)}
+.my-hero-title{position:relative;margin-top:22rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:56rpx;font-weight:900;line-height:1.24;color:#fffdf6;letter-spacing:1rpx;text-shadow:0 6rpx 18rpx rgba(2,25,23,.35)}
+.my-hero-sub{position:relative;max-width:570rpx;margin-top:16rpx;font-size:22rpx;line-height:1.75;color:rgba(247,252,246,.84)}
+.my-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10rpx;margin-top:28rpx;padding:16rpx 8rpx;border-radius:24rpx;background:rgba(4,34,32,.46);border:1rpx solid rgba(255,248,230,.18);text-align:center}
+.my-stat text{display:block;font-family:"Songti SC","STSong","SimSun",serif;font-size:38rpx;font-weight:900;line-height:1.15;color:#f6d392}
+.my-stat small{display:block;margin-top:5rpx;font-size:18rpx;color:rgba(248,252,246,.76)}
+.my-hero-ai{position:relative;display:flex;align-items:center;gap:10rpx;margin-top:20rpx;font-size:19rpx;color:rgba(248,252,246,.78);letter-spacing:1rpx}
+.my-hero-dot{width:12rpx;height:12rpx;border-radius:50%;background:#79d2b8;box-shadow:0 0 0 6rpx rgba(121,210,184,.18)}
+.my-hero-credit{position:absolute;z-index:2;right:18rpx;bottom:14rpx;font-size:15rpx;color:rgba(255,255,255,.5)}
+.my-page button{height:auto;min-height:76rpx;margin:0;box-sizing:border-box;line-height:1.3;border-radius:999rpx;font-size:25rpx;white-space:normal}
+.my-page button:after{border:0}
+.my-trip-card{position:relative;z-index:3;margin-top:-24rpx;padding:26rpx 24rpx 24rpx;border-top:6rpx solid #e4b356}
+.my-card{margin-top:18rpx;padding:24rpx 22rpx;border-radius:30rpx;background:rgba(255,253,247,.98);border:1rpx solid rgba(13,90,82,.1);box-shadow:0 12rpx 28rpx rgba(15,71,64,.08)}
+.my-card-head{display:flex;justify-content:space-between;align-items:center;gap:12rpx}
+.my-card-kicker{font-size:16rpx;letter-spacing:2.4rpx;color:#a25b42;font-weight:900}
+.my-card-tag{flex:none;font-size:18rpx;color:#0e5c55;padding:6rpx 13rpx;border-radius:999rpx;background:#e4f1eb;border:1rpx solid rgba(13,90,82,.08);font-weight:700}
+.my-card-tag-crane{color:#9c412e;background:#fbe8e0;border-color:rgba(200,85,61,.12)}
+.my-card-title{margin-top:12rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:32rpx;font-weight:900;line-height:1.45;color:#0b3c3a}
+.my-card-copy{margin-top:9rpx;font-size:22rpx;line-height:1.68;color:#5f7472}
+.my-trip-meta{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:16rpx}
+.my-trip-meta text{font-size:19rpx;color:#0e5c55;background:#edf6f1;border:1rpx solid rgba(13,90,82,.08);border-radius:999rpx;padding:6rpx 13rpx}
+.my-card-actions{margin-top:18rpx}
+.my-primary{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 28rpx !important;background:linear-gradient(135deg,#0c574f 0%,#177370 58%,#2c8c86 100%);color:#fffdf4;font-weight:900;box-shadow:0 10rpx 22rpx rgba(12,87,79,.2)}
+.my-primary-arrow{font-size:30rpx;color:#f4d38e;margin-left:16rpx}
+.my-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14rpx;margin:32rpx 6rpx 16rpx}
+.my-section-kicker{font-size:16rpx;letter-spacing:2.6rpx;color:#aa6047;font-weight:900}
+.my-section-title{margin-top:7rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:33rpx;font-weight:900;line-height:1.35;color:#0b3c3a}
+.my-section-note{flex:none;padding-bottom:5rpx;font-size:19rpx;color:#5d7c77}
+.my-pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:16rpx}
+.my-pain-card{position:relative;display:flex;flex-direction:column;min-height:266rpx;padding:20rpx 18rpx 18rpx;box-sizing:border-box;border-radius:26rpx;overflow:hidden;background:linear-gradient(160deg,#fffdf7 0%,#eff7f2 100%);border:1rpx solid rgba(13,90,82,.11);box-shadow:0 8rpx 20rpx rgba(18,80,72,.06)}
+.my-pain-card:after{content:"";position:absolute;left:0;right:0;top:0;height:5rpx;background:#2a8378;opacity:.8}
+.my-pain-crane:after{background:#c8553d}
+.my-pain-sea:after{background:#247d91}
+.my-pain-sun:after{background:#dfa641}
+.my-pain-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:8rpx}
+.my-pain-tag{display:inline-block;font-size:17rpx;font-weight:900;color:#0d5a52;background:#e3f1eb;border-radius:999rpx;padding:6rpx 12rpx}
+.my-pain-crane .my-pain-tag{color:#9f432f;background:#fae8e0}
+.my-pain-sea .my-pain-tag{color:#145e70;background:#e4f2f4}
+.my-pain-sun .my-pain-tag{color:#8c5b12;background:#fbefd8}
+.my-pain-mark{position:absolute;right:-6rpx;top:-16rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:84rpx;font-weight:900;line-height:1;color:rgba(13,90,82,.1)}
+.my-pain-crane .my-pain-mark{color:rgba(200,85,61,.11)}
+.my-pain-sea .my-pain-mark{color:rgba(36,125,145,.11)}
+.my-pain-sun .my-pain-mark{color:rgba(223,166,65,.15)}
+.my-pain-title{position:relative;z-index:2;margin-top:16rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:27rpx;font-weight:900;line-height:1.42;color:#0b3c3a}
+.my-pain-copy{position:relative;z-index:2;margin-top:9rpx;font-size:20rpx;line-height:1.55;color:#627877}
+.my-pain-cta{position:relative;z-index:2;margin-top:auto;padding-top:14rpx;font-size:20rpx;font-weight:900;color:#0d5a52;display:flex;align-items:center;gap:6rpx}
+.my-pain-cta text{font-size:24rpx}
+.my-notes-card{padding-bottom:10rpx}
+.my-notes-title{font-size:30rpx}
+.my-note-row{display:flex;gap:14rpx;padding:19rpx 0;border-bottom:1rpx dashed rgba(13,90,82,.15)}
+.my-note-row:last-child{border-bottom:0}
+.my-note-index{display:flex;align-items:center;justify-content:center;width:46rpx;height:46rpx;flex:none;border-radius:14rpx;background:#e5f1ec;color:#0d5a52;font-family:"Songti SC","STSong","SimSun",serif;font-size:20rpx;font-weight:900}
+.my-note-main{flex:1;min-width:0}
+.my-note-title{font-size:24rpx;font-weight:900;line-height:1.45;color:#123f3d}
+.my-note-copy{margin-top:5rpx;font-size:21rpx;line-height:1.62;color:#5f7472}
+.my-journal-card{position:relative;overflow:hidden;border:0;background:linear-gradient(145deg,#0a4350 0%,#156878 58%,#3e9593 100%);color:#f8fcf7;box-shadow:0 16rpx 32rpx rgba(9,65,75,.22)}
+.my-journal-card:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-46rpx;height:110rpx;border-radius:50%;border-top:3rpx solid rgba(242,211,142,.35);transform:rotate(-3deg);pointer-events:none}
+.my-journal-card .my-card-kicker{color:#f2d38e}
+.my-journal-count{font-size:18rpx;color:#f8f1df;background:rgba(255,248,230,.14);border:1rpx solid rgba(255,248,230,.2);border-radius:999rpx;padding:6rpx 13rpx}
+.my-journal-date{margin-top:12rpx;font-size:18rpx;color:#f2d38e;letter-spacing:.5rpx}
+.my-journal-title{position:relative;z-index:2;margin-top:8rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:33rpx;font-weight:900;line-height:1.4;color:#fffdf6}
+.my-journal-excerpt{position:relative;z-index:2;margin-top:10rpx;font-size:22rpx;line-height:1.7;color:rgba(248,252,247,.82);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.my-journal-link{position:relative;z-index:2;display:flex;align-items:center;gap:8rpx;margin-top:18rpx;font-size:22rpx;font-weight:900;color:#f6d58e}
+.my-journal-link text{font-size:26rpx}
+.my-empty-orb{display:flex;align-items:center;justify-content:center;width:76rpx;height:76rpx;margin-top:18rpx;border-radius:24rpx;background:rgba(255,248,230,.14);border:1rpx solid rgba(255,248,230,.22);color:#f6d58e;font-family:"Songti SC","STSong","SimSun",serif;font-size:36rpx;font-weight:900}
+.my-empty-title{margin-top:12rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:29rpx;font-weight:900;color:#fffdf6}
+.my-empty-copy{position:relative;z-index:2;margin-top:7rpx;font-size:22rpx;line-height:1.68;color:rgba(248,252,247,.8)}
+.my-journal-watermark{position:absolute;right:8rpx;bottom:-32rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:190rpx;font-weight:900;line-height:1;color:rgba(255,248,230,.07);pointer-events:none}
+.my-section-head-small{margin-top:30rpx}
+.my-section-title-small{font-size:30rpx}
+.my-menu{margin-top:2rpx;padding:4rpx 20rpx;border-radius:30rpx;background:rgba(255,253,247,.96);border:1rpx solid rgba(13,90,82,.1);box-shadow:0 10rpx 24rpx rgba(15,71,64,.06)}
+.my-menu-item{display:flex;align-items:center;gap:14rpx;padding:20rpx 0;border-bottom:1rpx dashed rgba(13,90,82,.16)}
+.my-menu-item:last-child{border-bottom:0}
+.my-menu-icon{display:flex;align-items:center;justify-content:center;width:58rpx;height:58rpx;flex:none;border-radius:18rpx;background:#e6f2ec;color:#0d5a52;font-family:"Songti SC","STSong","SimSun",serif;font-size:25rpx;font-weight:900}
+.my-menu-icon-crane{background:#fae8e0;color:#a0432f}
+.my-menu-icon-sea{background:#e3f1f4;color:#156273}
+.my-menu-icon-reed{background:#e5f1ea;color:#0d5a52}
+.my-menu-icon-sun{background:#fbf0da;color:#8d5d15}
+.my-menu-icon-danger{background:#f9e8e2;color:#a24b3b}
+.my-menu-main{flex:1;min-width:0}
+.my-menu-title{font-size:25rpx;font-weight:800;color:#173f3d;line-height:1.4}
+.my-menu-note{margin-top:4rpx;font-size:19rpx;line-height:1.45;color:#748987}
+.my-menu-arrow{flex:none;color:#87a09a;font-size:26rpx}
+.my-footer{margin:30rpx 10rpx 0;text-align:center;font-size:17rpx;line-height:1.7;color:#7e9590}
+@media (max-width:360px){.my-hero-title{font-size:49rpx}.my-pain-title{font-size:25rpx}.my-pain-card{min-height:282rpx}.my-journal-title,.my-card-title{font-size:29rpx}}

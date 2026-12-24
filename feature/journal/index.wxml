@@ -1,0 +1,53 @@
+<view class="journal-page">
+  <view class="journal-hero">
+    <view class="journal-hero-mark">记</view>
+    <view class="journal-kicker">AI TRAVEL JOURNAL · 盐城旅记</view>
+    <view class="journal-title"><view>把盐城，</view><view>写成一段旅记。</view></view>
+    <view class="journal-sub">选几张路上的照片，写下当时的心情与同行的人。AI 会替你总结这趟旅程的心得，再送上一段盐城给你的祝福。</view>
+    <view class="journal-hero-meta"><text>{{today}}</text><text>鹤鸣盐城 · AI 旅行手账</text></view>
+  </view>
+
+  <view class="journal-card">
+    <view class="journal-card-head"><view class="journal-step">01</view><view><view class="journal-card-title">放入这趟旅行的照片</view><view class="journal-card-note">最多 3 张 · 照片只在本机用于记录与排版</view></view></view>
+    <view class="photo-grid">
+      <view class="photo-tile" wx:for="{{imagePaths}}" wx:key="*this" data-index="{{index}}" bindtap="removePhoto">
+        <image src="{{item}}" mode="aspectFill"></image>
+        <view class="photo-remove">×</view>
+      </view>
+      <view wx:if="{{imagePaths.length<3}}" class="photo-add" bindtap="choosePhotos"><text>＋</text><view>添加照片</view><small>{{imagePaths.length}} / 3</small></view>
+    </view>
+  </view>
+
+  <view class="journal-card">
+    <view class="journal-card-head"><view class="journal-step">02</view><view><view class="journal-card-title">这趟盐城，你去了哪里？</view><view class="journal-card-note">可多选，最多 4 个 · 没选也可以直接生成</view></view></view>
+    <view class="journal-chip-grid">
+      <view wx:for="{{placeViews}}" wx:key="name" class="journal-chip {{item.selected?'selected':''}}" data-value="{{item.name}}" bindtap="togglePlace"><text class="chip-dot">{{item.selected?'✓':'+'}}</text><text>{{item.name}}</text></view>
+    </view>
+  </view>
+
+  <view class="journal-card">
+    <view class="journal-card-head"><view class="journal-step">03</view><view><view class="journal-card-title">当时是什么心情？</view><view class="journal-card-note">AI 会顺着你的情绪来写</view></view></view>
+    <view class="mood-row"><view wx:for="{{moodOptions}}" wx:key="*this" class="mood-chip {{selectedMood===item?'selected':''}}" data-value="{{item}}" bindtap="selectMood">{{item}}</view></view>
+    <view class="journal-subtitle">和谁一起</view>
+    <view class="mood-row"><view wx:for="{{companionOptions}}" wx:key="*this" class="mood-chip {{selectedCompanion===item?'selected':''}}" data-value="{{item}}" bindtap="selectCompanion">{{item}}</view></view>
+    <textarea class="journal-note" value="{{note}}" maxlength="120" auto-height placeholder="写一句最想记住的话（可选）：比如“今天的风很大，但心里很安静。”" bindinput="inputNote"></textarea>
+  </view>
+
+  <button class="journal-generate" loading="{{generating}}" disabled="{{generating}}" bindtap="generateJournal"><text>{{generating?'AI 正在写你的旅记…':'让 AI 写成旅记'}}</text><text class="journal-generate-arrow">→</text></button>
+  <view class="journal-generate-hint">由 AI 自由撰写，不套攻略模板；每个人的盐城都可以不一样。</view>
+  <view wx:if="{{error}}" class="journal-error">{{error}}</view>
+
+  <view wx:if="{{result}}" class="journal-result">
+    <view class="result-stamp">盐城</view>
+    <view class="result-kicker">{{sourceLabel}} · {{today}}</view>
+    <view class="result-title">{{result.title}}</view>
+    <view class="result-tags"><text wx:for="{{result.tags}}" wx:key="*this"># {{item}}</text></view>
+    <view class="result-body"><view wx:for="{{paragraphs}}" wx:key="index" class="result-paragraph">{{item}}</view></view>
+    <view class="result-blessing"><view class="blessing-label">✦ 盐城给你的祝福</view><view class="blessing-copy">{{result.blessing}}</view></view>
+    <view class="result-actions"><button class="result-primary" bindtap="saveJournal" disabled="{{saved}}">{{saved?'已收进手账 ✓':'保存到手账'}}</button><button class="result-secondary" bindtap="regenerate">换一种感觉</button><button class="result-secondary" bindtap="copyJournal">复制文字</button></view>
+    <view class="result-foot">保存后在「我的 · 旅行手账」里还能找到它。</view>
+  </view>
+
+  <view class="journal-route-card" bindtap="goTrip"><view><view class="journal-route-kicker">NEXT STOP</view><view class="journal-route-title">还想再去盐城走走？</view></view><text>让 AI 排一条新路线 →</text></view>
+  <view class="journal-policy">AI 生成的旅记属于你的个人旅行记录；实景照片版权归原作者与原发布机构所有，本页面仅用于非商业竞赛展示。</view>
+</view>

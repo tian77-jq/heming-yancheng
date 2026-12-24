@@ -1,0 +1,65 @@
+<view class="culture-page {{isRtl?'rtl':''}}" dir="{{isRtl?'rtl':'ltr'}}">
+  <view class="culture-hero">
+    <image class="culture-hero-image" src="/assets/thumbs/banners/ningxia-hero-v1.jpg" mode="aspectFill" lazy-load></image>
+    <view class="culture-hero-mask"></view>
+    <view class="culture-hero-copy">
+      <view class="culture-kicker">YANCHENG · 四色风物</view>
+      <view class="culture-title">盐，写进了一座城的名字</view>
+      <view class="culture-sub">海盐、湿地、铁军与海洋。选一种颜色，让 AI 把它排进你的盐城路线。</view>
+      <view class="culture-hero-credit">图源：新华社记者 季春鹏 摄（实景图）</view>
+    </view>
+    <view class="culture-hero-mark">盐</view>
+  </view>
+
+  <view class="culture-stats">
+    <view><text>4</text><small>文化线索</small></view>
+    <view><text>14</text><small>高德点位</small></view>
+    <view><text>AI</text><small>行程规划</small></view>
+  </view>
+
+  <view class="culture-section-head"><view><view class="culture-section-kicker">FOUR COLOURS, FOUR WAYS TO GO</view><view class="culture-section-title">选一种颜色，打开盐城</view><view class="culture-section-note">点「排进路线」，生成一条主题一日游</view></view></view>
+  <view class="culture-card-list">
+    <view class="culture-card culture-card-{{item.id}}" wx:for="{{cultureCards}}" wx:key="id">
+      <view class="culture-card-media">
+        <image class="culture-card-image" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <view class="culture-card-mask"></view>
+        <view class="culture-card-kicker">{{item.kicker}}</view>
+        <view class="culture-credit-chip">{{item.credit}}</view>
+      </view>
+      <view class="culture-card-main">
+        <view class="culture-card-title">{{item.title}}</view>
+        <view class="culture-card-anchor">{{item.name}}</view>
+        <view class="culture-card-copy">{{item.copy}}</view>
+        <view class="culture-card-actions">
+          <button class="culture-route" data-id="{{item.id}}" bindtap="planCulture">排进路线 →</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="culture-plan-card">
+    <view class="culture-plan-kicker">AI ROUTE · 盐城行程</view>
+    <view class="culture-plan-title"><view>不想做攻略？</view><view>把时间交给 AI。</view></view>
+    <view class="culture-plan-copy">说清天数、同行人和节奏，AI 会结合高德坐标，把景点、车程与吃饭排成一条能出发的路线。</view>
+    <button class="culture-plan-btn" bindtap="startPlan">让 AI 排一条盐城路线 <text>→</text></button>
+  </view>
+
+  <view class="culture-section-head"><view><view class="culture-section-kicker">YANCHENG FIELD NOTES</view><view class="culture-section-title">盐城风物图谱</view><view class="culture-section-note">实景图 + 图源标注 · 点开看详情</view></view></view>
+  <view class="culture-gallery">
+    <view class="culture-gallery-card" wx:for="{{gallery}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="openItem">
+      <view class="culture-gallery-media"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="culture-gallery-type">{{item.type==='food'?'味道':'风景'}}</view></view>
+      <view class="culture-gallery-main">
+        <view class="culture-gallery-name">{{item.name}}</view>
+        <view class="culture-gallery-intro">{{item.intro}}</view>
+        <view class="culture-gallery-credit">图源：{{item.credit}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="culture-question-card">
+    <view class="culture-question-title">不知道从哪排起？试试这些</view>
+    <view class="culture-question" wx:for="{{questions}}" wx:key="*this" data-prompt="{{item}}" bindtap="openAsk"><text class="question-dot">✦</text><text class="question-text">{{item}}</text><text class="question-arrow">→</text></view>
+  </view>
+
+  <view class="culture-note">{{note}}</view>
+</view>

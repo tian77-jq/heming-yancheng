@@ -1,0 +1,76 @@
+<view class="home-page {{isRtl?'rtl':''}} {{isEnglish?'en':''}}" dir="{{isRtl?'rtl':'ltr'}}" data-motion="{{motionToken}}" data-motion-mode="{{motionMode}}">
+  <view class="home-hero ningxia-hero {{heroEntering ? 'hero-entering' : ''}}">
+    <image class="hero-landscape" src="/assets/thumbs/banners/ningxia-hero-v1.jpg" mode="aspectFill" bindload="onHeroLoad" binderror="onHeroError" aria-label="东台条子泥湿地实景日出"></image>
+    <view class="home-hero-shade"></view>
+    <view class="home-hero-top">
+      <view class="brand-mark"><text class="brand-seal">鹤</text><text>鹤鸣盐城</text></view>
+      <view class="brand-en">AI TRAVEL COMPANION</view>
+    </view>
+    <view class="home-hero-copy">
+      <view class="hero-eyebrow">YANCHENG · 盐城</view>
+      <view class="hero-title"><view>把盐城</view><view>讲成一首<text>鹤鸣</text>。</view></view>
+      <view class="hero-subtitle"><view>AI 行程规划 · 旅行手记</view><view>从黄海湿地的第一缕日出出发。</view></view>
+      <view class="hero-actions">
+        <button class="hero-primary" bindtap="newTrip">让 AI 排一条路线<text>→</text></button>
+        <button class="hero-secondary" bindtap="openJournal">写一篇盐城旅记</button>
+      </view>
+    </view>
+    <view class="home-hero-bottom"><view class="hero-caption">{{ui.caption}}</view><view class="hero-credit">{{ui.credit}}</view></view>
+    <view wx:if="{{heroImageFailed}}" class="hero-fallback">{{ui.fallback}}</view>
+  </view>
+
+  <view class="ai-bento">
+    <view class="bento-head">
+      <view><view class="section-kicker">ONE TRIP · TWO AI MOMENTS</view><view class="bento-title">让 AI 陪你走完一趟盐城</view></view>
+      <view class="bento-note">不是搜索框，是懂你的旅行搭子</view>
+    </view>
+    <view class="ai-entry-grid">
+      <view wx:for="{{entries}}" wx:key="id" class="ai-entry ai-entry-{{item.id}}" data-url="{{item.url}}" data-prompt="{{item.prompt}}" bindtap="openEntry">
+        <view class="ai-entry-icon">{{item.icon}}</view>
+        <view class="ai-entry-main"><view class="ai-entry-title">{{item.title}}</view><view class="ai-entry-copy">{{item.copy}}</view></view>
+        <view class="ai-entry-arrow">↗</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-section">
+    <view class="section-head"><view><view class="section-kicker">FOUR COLOURS OF YANCHENG</view><view class="section-title">一座城，四种颜色</view></view><view class="section-more" bindtap="openColors">看盐·风物 →</view></view>
+    <scroll-view scroll-x class="color-scroll">
+      <view class="color-card color-{{item.id}}" wx:for="{{colors}}" wx:key="id" data-id="{{item.id}}" bindtap="openColor">
+        <image src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <view class="color-mask"></view>
+        <view class="color-copy"><view class="color-kicker">{{item.kicker}}</view><view class="color-name">{{item.name}}</view><view class="color-word">{{item.copy}}</view></view>
+        <view class="color-credit">{{item.credit}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="persona-section">
+    <view class="section-head"><view><view class="section-kicker">THREE LOCAL COMPANIONS</view><view class="section-title">三位灵伴，三种看盐城的视角</view></view></view>
+    <view class="persona-list">
+      <view wx:for="{{personas}}" wx:key="id" class="persona-card" data-prompt="{{item.prompt}}" bindtap="openPersona">
+        <image class="persona-image" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <view class="persona-info"><view class="persona-name">{{item.name}}<text>{{item.role}}</text></view><view class="persona-copy">{{item.copy}}</view><view class="persona-ask">用这个视角排路线 <text>→</text></view></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="journal-teaser" bindtap="openJournal">
+    <view class="journal-teaser-copy">
+      <view class="section-kicker">AI TRAVEL JOURNAL</view>
+      <view class="journal-title"><view>走过的地方，</view><view>让 AI 帮你写成旅记。</view></view>
+      <view class="journal-copy">选几张照片，写一句心情，收获一段属于你的盐城文字与祝福。</view>
+      <view class="journal-cta">写一篇我的盐城旅记 <text>→</text></view>
+    </view>
+    <view class="journal-stamp"><text>鹤</text><text>鸣</text></view>
+  </view>
+
+  <view class="home-section story-section">
+    <view class="section-head"><view><view class="section-kicker">STORIES BY YANCHENG</view><view class="section-title">先听一个盐城故事</view></view><view class="section-more">{{ui.scrollHint}}</view></view>
+    <scroll-view scroll-x class="story-scroll">
+      <view class="story-card" wx:for="{{stories}}" wx:key="storyId" data-id="{{item.storyId}}" bindtap="openStory"><view class="story-theme">{{item.theme}}</view><view class="story-title">{{item.title}}</view><view class="story-arrow">{{ui.ask}} →</view></view>
+    </scroll-view>
+  </view>
+
+  <view class="home-note">{{ui.note}}</view>
+</view>

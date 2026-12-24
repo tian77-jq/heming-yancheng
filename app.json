@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ai-trip/index",
+    "pages/ai-create/index",
+    "pages/trip/index",
+    "pages/ip/index",
+    "pages/recommend/index",
+    "pages/language/index",
+    "pages/shop/index",
+    "pages/admin/index"
+  ],
+  "subPackages": [
+    {"root":"feature","pages":["ip/detail","recommend/result","shop/detail","photo/index","memory/index","survey/index","attraction/detail","food/detail","cultural/index","create/index","create/config","create/result","digital-avatar/index","immersive/index","checkin/index","route-map/index","host-demo/index","host-return/index","trip-export/index","journal/index"]}
+  ],
+  "window": {
+    "navigationBarTitleText": "鹤鸣盐城",
+    "navigationBarBackgroundColor": "#F2F7F4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#EEF5F1",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#64807C",
+    "selectedColor": "#0D5A52",
+    "backgroundColor": "#F3F8F4",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath":"pages/index/index","text":"鹤·首页"},
+      {"pagePath":"pages/ip/index","text":"盐·发现"},
+      {"pagePath":"pages/shop/index","text":"盐·风物"},
+      {"pagePath":"pages/admin/index","text":"我的"}
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

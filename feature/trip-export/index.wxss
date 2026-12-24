@@ -1,0 +1,44 @@
+.export-page{min-height:100vh;padding:28rpx 26rpx 70rpx;box-sizing:border-box;background:linear-gradient(180deg,#eaf5f4 0%,#f7f4ea 45%,#f1ece0 100%);color:#20383f}
+.export-hero{padding:34rpx 30rpx;border-radius:30rpx;background:linear-gradient(135deg,#0f4c5c,#1f6d75 62%,#3f8b82);color:#f7fbf8;box-shadow:0 16rpx 34rpx rgba(15,76,92,.18)}
+.export-kicker{font-size:21rpx;letter-spacing:3rpx;color:#bfe3df}
+.export-title{margin:12rpx 0 8rpx;font-size:46rpx;font-weight:800}
+.export-sub{font-size:23rpx;line-height:1.65;color:rgba(247,251,248,.86)}
+.export-card{margin-top:22rpx;padding:26rpx 24rpx;border-radius:26rpx;background:rgba(255,255,255,.9);border:1rpx solid rgba(24,83,94,.1);box-shadow:0 10rpx 24rpx rgba(32,56,63,.06)}
+.export-label{font-size:23rpx;font-weight:800;color:#155e75;letter-spacing:1rpx}
+.export-summary{margin-top:12rpx;font-size:30rpx;line-height:1.6;font-weight:700;color:#20383f}
+.export-meta{display:flex;flex-wrap:wrap;gap:12rpx;margin-top:14rpx;color:#6d7d7f;font-size:22rpx}
+.export-meta text{padding:6rpx 12rpx;border-radius:999rpx;background:#edf5f3}
+.export-actions{display:flex;flex-wrap:wrap;gap:14rpx;margin-top:22rpx}
+.export-page button{height:auto;min-height:74rpx;line-height:1.3;border-radius:18rpx;font-size:25rpx;margin:0}
+.export-page button:after{border:0}
+.export-primary{flex:1 1 46%;background:#155e75;color:#fff;font-weight:800;padding:18rpx 20rpx}
+.export-secondary{flex:1 1 40%;background:#2f7d75;color:#fff;font-weight:800;padding:18rpx 20rpx}
+.export-ghost{flex:1 1 26%;background:#eff6f4;color:#155e75;border:1rpx solid rgba(21,94,117,.16);padding:16rpx 18rpx}
+.export-hint{margin-top:14rpx;font-size:21rpx;line-height:1.55;color:#788a8b}
+.export-day{margin-top:22rpx;padding:24rpx;border-radius:26rpx;background:rgba(255,255,255,.86);border:1rpx solid rgba(24,83,94,.1)}
+.export-day-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14rpx;border-bottom:2rpx solid #e9f0ec;font-size:29rpx;font-weight:800;color:#155e75}
+.export-day-head text:last-child{font-size:21rpx;font-weight:600;color:#7d8f90}
+.export-day-theme{margin-top:14rpx;padding:10rpx 14rpx;border-left:6rpx solid #c9975b;border-radius:0 14rpx 14rpx 0;background:#fbf3e4;color:#72502e;font-family:"Songti SC","STSong","SimSun",serif;font-size:25rpx;font-weight:800;line-height:1.5}
+.export-stop{padding:20rpx 0;border-bottom:1rpx dashed #e0ebe7}
+.export-stop:last-child{border-bottom:0;padding-bottom:0}
+.export-stop-head{display:flex;flex-wrap:wrap;align-items:center;gap:10rpx 12rpx}
+.export-time{font-size:22rpx;color:#2f7d75;font-weight:800}
+.export-name{font-size:28rpx;font-weight:800;color:#20383f}
+.export-type{padding:4rpx 10rpx;border-radius:999rpx;background:#f0e6d6;color:#8b5a2b;font-size:19rpx}
+.export-reason{margin-top:10rpx;font-size:24rpx;line-height:1.65;color:#53686b}
+.export-duration{margin-top:6rpx;font-size:21rpx;color:#76898a}
+.export-amap{display:flex;flex-wrap:wrap;align-items:center;gap:8rpx 14rpx;margin-top:14rpx;padding:14rpx 16rpx;border-radius:18rpx;background:#edf7f5;border:1rpx solid rgba(21,94,117,.14);font-size:21rpx;color:#285e68;line-height:1.5}
+.export-amap text:first-child{font-weight:800;color:#155e75}
+.export-amap-link{margin-left:auto;font-weight:800;color:#155e75}
+.export-credit{margin-top:10rpx;font-size:19rpx;line-height:1.5;color:#8b7d6d}
+.export-note-card{margin-top:24rpx}
+.export-note{margin-top:12rpx;font-size:23rpx;line-height:1.7;color:#5e7174}
+.export-credits{margin-top:16rpx;padding-top:14rpx;border-top:1rpx dashed #dfe8e2}
+.export-credit-title{font-size:22rpx;font-weight:800;color:#5a7074}
+.export-credit-line{font-size:20rpx;line-height:1.55;color:#7f8e8e;margin-top:6rpx}
+.export-back{width:100%;margin-top:24rpx !important}
+.export-error{padding:80rpx 40rpx;text-align:center}
+.export-error-title{font-size:34rpx;font-weight:800;color:#155e75}
+.export-error-copy{margin:16rpx 0 30rpx;font-size:24rpx;line-height:1.65;color:#718385}
+.poster-canvas{position:fixed;left:-10000px;top:0;z-index:-1}
+.export-page .en,.export-page .rtl{text-align:left}

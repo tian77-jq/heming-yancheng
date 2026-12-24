@@ -1,0 +1,44 @@
+[
+  {
+    "id": "helan-mountain",
+    "name": "丹顶鹤湿地",
+    "location": "盐城东台",
+    "description": "看丹顶鹤与黄海湿地滩涂，感受候鸟栖息的生态。",
+    "bestTime": "秋冬观鸟",
+    "tags": [
+      "湿地",
+      "生态"
+    ],
+    "images": [
+      "/assets/thumbs/scenic-collab/yancheng_crane_wetland.jpg"
+    ]
+  },
+  {
+    "id": "helan-rock-painting",
+    "name": "海盐文化",
+    "location": "盐城市区",
+    "description": "走进中国海盐博物馆与盐镇水街，了解盐城因盐而兴的历史。",
+    "bestTime": "全年",
+    "tags": [
+      "海盐文化",
+      "博物馆"
+    ],
+    "images": [
+      "/assets/thumbs/scenic-collab/yancheng_salt_museum.jpg"
+    ]
+  },
+  {
+    "id": "shapotou",
+    "name": "条子泥",
+    "location": "东台",
+    "description": "世界自然遗产核心区，看潮间带滩涂与候鸟觅食。",
+    "bestTime": "春秋候鸟季",
+    "tags": [
+      "湿地",
+      "滩涂"
+    ],
+    "images": [
+      "/assets/thumbs/scenic-collab/yancheng_tiaozini.jpg"
+    ]
+  }
+]

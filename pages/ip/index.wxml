@@ -1,0 +1,52 @@
+<view class="discover-page {{isRtl?'rtl':''}} {{isEnglish?'en':''}}" dir="{{isRtl?'rtl':'ltr'}}">
+  <view class="discover-hero">
+    <image class="discover-hero-image" src="/assets/thumbs/scenic-collab/yancheng_coastal_road.jpg" mode="aspectFill" lazy-load></image>
+    <view class="discover-hero-mask"></view>
+    <view class="discover-hero-copy">
+      <view class="discover-hero-kicker">DISCOVER YANCHENG · 盐·发现</view>
+      <view class="discover-hero-title"><view>沿着海风，</view><view>发现盐城。</view></view>
+      <view class="discover-hero-sub">不是一份打卡清单，而是四种打开盐城的方式：湿地、城市、海盐与烟火气。</view>
+    </view>
+    <view class="discover-hero-credit">图源：盐城市大丰区人民政府（实景图）</view>
+  </view>
+
+  <view class="discover-worlds">
+    <view class="discover-block-head"><view><view class="discover-kicker">FOUR WAYS TO FEEL YANCHENG</view><view class="discover-title">今天，想从哪一面认识盐城？</view></view></view>
+    <view class="discover-world-grid">
+      <view wx:for="{{discoveryWorlds}}" wx:key="id" class="world-card world-{{item.id}} {{activeWorld.id===item.id?'active':''}}" data-id="{{item.id}}" bindtap="enterWorld">
+        <view class="world-top"><text class="world-icon">{{item.icon}}</text><text class="world-character">{{item.character}}</text></view>
+        <view class="world-label">{{item.label}}</view>
+        <view class="world-title">{{item.title}}</view>
+        <view class="world-copy">{{item.copy}}</view>
+      </view>
+    </view>
+    <view wx:if="{{activeWorld}}" class="world-action">
+      <view class="world-action-copy"><view class="world-action-title">{{activeWorld.title}}</view><view class="world-action-note">让 {{activeWorld.character}} 陪你把这个主题排进盐城路线</view></view>
+      <button data-prompt="{{activeWorld.aiPrompt}}" bindtap="askPet">排进路线 <text>→</text></button>
+    </view>
+  </view>
+
+  <view class="discover-section-head"><view><view class="discover-kicker">PLACES WORTH THE DETOUR</view><view class="discover-title">值得绕路去的地方</view></view><view class="discover-more">左右滑动 →</view></view>
+  <scroll-view scroll-x class="scenic-scroll">
+    <view class="scenic-card" wx:for="{{scenicCollabs}}" wx:key="id" data-id="{{item.id}}" bindtap="openScenic">
+      <view class="scenic-media"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="scenic-tag">{{item.tag}}</view><view class="scenic-credit">{{item.imageCredit}}</view></view>
+      <view class="scenic-main"><view class="scenic-name">{{item.scenicName}}</view><view class="scenic-sub">{{item.subtitle}}</view></view>
+    </view>
+  </scroll-view>
+
+  <view class="discover-section-head"><view><view class="discover-kicker">A BITE OF YANCHENG</view><view class="discover-title">在盐城，吃一顿</view></view><view class="discover-more">点「加入路线」攒进行程</view></view>
+  <view class="food-grid">
+    <view class="food-card" wx:for="{{foodCollabs}}" wx:key="id">
+      <view class="food-media"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="food-credit">{{item.imageCredit}}</view></view>
+      <view class="food-main"><view class="food-name">{{item.title}}</view><view class="food-sub">{{item.subtitle}}</view><button class="{{addedFoodIds[item.title]?'is-added':''}}" data-food="{{item.title}}" catchtap="addFood">{{addedFoodIds[item.title]?'已加入':'＋ 加入路线'}}</button></view>
+    </view>
+  </view>
+
+  <view class="discover-route-card" bindtap="startTrip">
+    <view class="route-card-kicker">AI ROUTE BUILDER</view>
+    <view class="route-card-title"><view>把刚刚心动的地方，</view><view>排成一条可以出发的路线。</view></view>
+    <view class="route-card-footer"><text>告诉 AI 你的天数与同行人</text><text>去排路线 →</text></view>
+  </view>
+
+  <view class="discover-footer">实景图均标注来源，仅用于非商业竞赛展示；版权归原作者与原发布机构所有。</view>
+</view>

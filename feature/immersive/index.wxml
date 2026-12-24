@@ -1,0 +1,114 @@
+<view class="immersive-page {{isRtl ? 'rtl' : ''}}">
+  <view class="topbar" style="padding-top:{{statusBarHeight}}px;padding-right:{{rightInset}}px">
+    <view class="round-btn" bindtap="goBack">‹</view>
+    <view class="brand">
+      <text class="brand-kicker">{{ui.brandKicker}}</text>
+      <text class="brand-title">{{ui.brandTitle}}</text>
+    </view>
+    <view class="compass">
+      <text class="compass-dot">◆</text>
+      <text class="compass-num">{{heading}}°</text>
+      <text class="compass-mode">{{autoStatus === 'auto' ? ui.auto : ui.manual}}</text>
+    </view>
+  </view>
+
+  <view class="stage" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd">
+    <canvas wx:if="{{!fallbackMode}}" id="vrCanvas" type="webgl" class="vr-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>
+    <image wx:else class="fallback-image" src="{{activeScene.src}}" mode="aspectFill" style="left:{{fallbackX}}%;"></image>
+    <view wx:if="{{fallbackMode}}" class="fallback-note">{{ui.fallback}}</view>
+  </view>
+
+  <scroll-view class="deck" scroll-y="true" scroll-into-view="{{scrollTarget}}" enhanced="true" show-scrollbar="false">
+    <view class="deck-inner">
+      <view class="intro">
+        <text class="intro-kicker">{{ui.introKicker}}</text>
+        <text class="intro-title">{{ui.introTitle}}</text>
+        <text class="intro-copy">{{ui.introCopy}}</text>
+      </view>
+
+      <scroll-view scroll-x class="chip-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="chip-row">
+        <view wx:for="{{hotspots}}" wx:key="id" class="world-chip {{activeHotspot && activeHotspot.id === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectHotspot">
+          <view class="chip-thumb-wrap">
+            <image class="chip-thumb" src="{{item.src}}" mode="aspectFill"></image>
+            <text class="chip-short">{{item.short}}</text>
+          </view>
+          <text class="chip-title">{{item.title}}</text>
+          <text class="chip-kicker">{{item.kicker}}</text>
+        </view>
+      </view>
+      </scroll-view>
+
+      <view wx:if="{{!activeHotspot}}" class="dock-panel">
+        <view class="gesture-hint">
+          <text>{{ui.drag}}</text>
+          <text>{{ui.zoom}}</text>
+          <text>{{ui.tap}}</text>
+        </view>
+        <button class="start-btn" bindtap="startPlanning">
+          <text class="start-btn-text">{{ui.startPlan}}</text>
+          <text class="start-arrow">→</text>
+        </button>
+        <view class="route-link" bindtap="openRouteMap">
+          <text>{{ui.mapEntry}}</text>
+        </view>
+        <view class="art-note">{{ui.artNote}}</view>
+      </view>
+
+      <view wx:if="{{activeHotspot}}" id="detailPanel" class="detail-panel">
+        <view class="sheet-head">
+          <view class="sheet-head-copy">
+            <text class="sheet-kicker">{{activeHotspot.kicker}}</text>
+            <text class="sheet-title">{{activeHotspot.title}}</text>
+          </view>
+          <view class="sheet-close" bindtap="closeHotspot">×</view>
+        </view>
+        <text class="sheet-copy">{{activeHotspot.copy}}</text>
+        <view class="sheet-source">
+          <text class="source-tag">依据</text>
+          <text class="source-text">{{activeHotspot.source}}</text>
+        </view>
+        <view class="photo-credit">
+          <text class="credit-tag">{{ui.photoLabel}}</text>
+          <text class="credit-text">{{activeHotspot.photoCredit}}</text>
+        </view>
+        <view class="sheet-question">
+          <text class="question-tag">问</text>
+          <text class="question-text">{{activeHotspot.questionLabel}}</text>
+        </view>
+        <view class="sheet-actions">
+          <button class="action-btn ghost-btn" bindtap="askPet">{{ui.ask}}</button>
+          <button class="action-btn ghost-btn {{addedIds[activeHotspot.id] ? 'is-added' : ''}}" bindtap="addToTrip">{{addedIds[activeHotspot.id] ? ui.added + ' · ' + ui.remove : ui.add}}</button>
+        </view>
+        <button class="action-btn camera-btn" bindtap="openCheckinFromScene">📷 {{ui.checkin}}</button>
+        <button class="action-btn primary-btn" bindtap="planWithHotspot">{{ui.planHere}}</button>
+
+        <view wx:if="{{mapInfo}}" class="geo-card">
+          <view class="geo-head">
+            <text class="geo-title">{{ui.geoTitle}} · {{mapInfo.name}}</text>
+            <text class="geo-dist">{{mapInfo.distanceKm}} km · {{mapInfo.durationMin}} min</text>
+          </view>
+          <text class="geo-note">{{ui.geoNote}} · {{ui.geoDataNote}}</text>
+          <view class="geo-actions">
+            <button class="geo-btn geo-btn-main" catchtap="openMap">{{ui.geoOpen}}</button>
+            <button class="geo-btn" catchtap="copyAmap">{{ui.geoCopy}}</button>
+          </view>
+          <view class="geo-route-link" catchtap="openRouteMap">{{ui.mapEntry}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{addedCount}}" class="selection-bar">
+        <view class="selection-copy">
+          <text class="selection-title">{{ui.selectedPrefix}} · {{addedCount}} {{ui.selectedUnit}}</text>
+          <text class="selection-note">{{ui.selectionNote}}</text>
+        </view>
+        <view class="selection-actions">
+          <text class="selection-clear" bindtap="clearSelection">{{ui.clearSelection}}</text>
+          <button class="selection-plan" bindtap="planWithSelection">{{ui.planSelection}}</button>
+        </view>
+      </view>
+
+      <view class="boundary-note">{{ui.boundary}} · {{ui.integrity}}</view>
+    </view>
+  </scroll-view>
+</view>
