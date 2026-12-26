@@ -22,7 +22,7 @@
 - 3 页复赛模型调用记录与运行成本说明 PDF（定稿）：
   <https://aka.doubaocdn.com/s/BVNAS1s5hW>
 - 完整提交包 ZIP（46 文件：15 页说明、3 页成本说明、两段录屏、关键截图与字段快照）：
-  <https://aka.doubaocdn.com/s/gWrHMuZF8C>
+  <https://aka.doubaocdn.com/s/F20e6naKpC>
 
 ## v0.16.0 核心功能
 
