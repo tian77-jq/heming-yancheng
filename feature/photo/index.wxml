@@ -14,7 +14,7 @@
     <view class="tags"><text wx:for="{{result.culturalTags}}" wx:key="*this">{{item}}</text></view>
     <view wx:if="{{explanation}}" class="agent-box"><view class="agent-head"><text>{{explanation.agent.avatar}}</text><view><view>{{explanation.agent.name}} · {{explanation.agent.role}}</view><text>{{explanation.agent.focus}}</text></view></view><view class="agent-copy">{{explanation.content}}</view></view>
     <view class="mode-grid"><button wx:for="{{modes}}" wx:key="id" data-mode="{{item.id}}" bindtap="changeMode">{{item.label}}</button></view>
-    <view class="official-note">{{explanation.safetyNote}}</view><button class="trip-btn" bindtap="goTrip">加入我的 AI 行程</button>
+    <view class="official-note">{{explanation.safetyNote}}</view><button class="trip-btn" bindtap="choose">再认一张</button>
   </view>
 
   <view class="knowledge-section"><view class="section-title">也可以直接从知识库问萌宠</view><view class="knowledge-grid"><view class="knowledge-card" wx:for="{{topics}}" wx:key="id" data-id="{{item.id}}" bindtap="selectTopic"><image src="{{item.image}}" mode="aspectFit" lazy-load></image><view>{{item.displayName}}</view></view></view></view>

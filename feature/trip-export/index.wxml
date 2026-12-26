@@ -22,9 +22,10 @@
     <view wx:if="{{day.theme}}" class="export-day-theme">{{day.theme}}</view>
     <view class="export-stop" wx:for="{{day.items}}" wx:key="name" wx:for-item="it">
       <view class="export-stop-head"><text class="export-time">{{it.time}}</text><text class="export-name">{{it.name}}</text><text class="export-type">{{it.typeLabel}}</text></view>
+      <image wx:if="{{it.image}}" class="export-stop-img" src="{{it.image}}" mode="aspectFill"></image>
       <view wx:if="{{it.reason}}" class="export-reason">{{it.reason}}</view>
       <view wx:if="{{it.duration}}" class="export-duration">停留：{{it.duration}}</view>
-      <view wx:if="{{it.amap}}" class="export-amap" data-lat="{{it.amap.latitude}}" data-lng="{{it.amap.longitude}}" data-name="{{it.amap.short}}" data-uri="{{it.amap.uri}}" catchtap="openAmap"><text>◎ {{it.amap.short}}</text><text>{{ui.amapTitle}} {{it.amap.latitude}},{{it.amap.longitude}}</text><text>距盐城站约 {{it.amap.fromStation.distanceKm}} km / {{it.amap.fromStation.durationMin}} 分钟（静态）</text><text class="export-amap-link">{{ui.amapOpen}} →</text></view>
+      <view wx:if="{{it.amap}}" class="export-amap" data-lat="{{it.amap.latitude}}" data-lng="{{it.amap.longitude}}" data-search="{{it.amap.searchOnly?'1':'0'}}" data-name="{{it.amap.short}}" data-uri="{{it.amap.uri}}" catchtap="openAmap"><text>◎ {{it.amap.short}}</text><block wx:if="{{it.amap.searchOnly}}"><text>{{it.type==='food'?'高德找店':'高德搜索'}} · {{it.amap.city||'盐城'}}</text><text>{{it.amap.note}}</text><text class="export-amap-link">{{it.type==='food'?'高德找店':'高德搜索'}} →</text></block><block wx:else><text>{{ui.amapTitle}} {{it.amap.latitude}},{{it.amap.longitude}}</text><text>距盐城站约 {{it.amap.fromStation.distanceKm}} km / {{it.amap.fromStation.durationMin}} 分钟（静态）</text><text class="export-amap-link">{{ui.amapOpen}} →</text></block></view>
       <view wx:if="{{it.credit}}" class="export-credit">图源：{{it.credit}}</view>
     </view>
   </view>

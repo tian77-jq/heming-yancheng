@@ -1,5 +1,5 @@
 const cloudAI=require('../../utils/cloud-ai')
-const journal=require('../../utils/travel-journal')
+const journal=require('./travel-journal')
 
 const MOODS=['治愈','开阔','恋恋不舍','充满能量','安静']
 const COMPANIONS=['一个人','和爱人','和家人','和朋友']
@@ -26,7 +26,7 @@ function tripContextPlaces(){
 function placeViews(selected){const selectedSet=new Set(selected||[]);return PLACES.map(name=>({name,selected:selectedSet.has(name)}))}
 Page({
   data:{
-    imagePaths:[],moodOptions:MOODS,companionOptions:COMPANIONS,placeOptions:PLACES,placeViews:placeViews([]),
+    imagePaths:[],photoCount:0,canAddPhoto:true,moodOptions:MOODS,companionOptions:COMPANIONS,placeOptions:PLACES,placeViews:placeViews([]),
     selectedMood:'治愈',selectedCompanion:'一个人',selectedPlaces:[],note:'',
     generating:false,result:null,paragraphs:[],saved:false,sourceLabel:'',error:'',from:'home',today:todayLabel()
   },
@@ -41,10 +41,11 @@ Page({
     wx.chooseMedia({count:remain,mediaType:['image'],sourceType:['album','camera'],sizeType:['compressed'],success:res=>{
       const added=(res.tempFiles||[]).map(file=>file.tempFilePath).filter(Boolean)
       if(!added.length)return
-      this.setData({imagePaths:this.data.imagePaths.concat(added).slice(0,3),saved:false})
+      const next=this.data.imagePaths.concat(added).slice(0,3)
+      this.setData({imagePaths:next,photoCount:next.length,canAddPhoto:next.length<3,saved:false})
     },fail:error=>{if(!/cancel/i.test(error&&error.errMsg||''))wx.showToast({title:'暂时无法选择照片',icon:'none'})}})
   },
-  removePhoto(e){const index=Number(e.currentTarget.dataset.index);if(!Number.isInteger(index))return;const imagePaths=this.data.imagePaths.slice();imagePaths.splice(index,1);this.setData({imagePaths,saved:false})},
+  removePhoto(e){const index=Number(e.currentTarget.dataset.index);if(!Number.isInteger(index))return;const imagePaths=this.data.imagePaths.slice();imagePaths.splice(index,1);this.setData({imagePaths,photoCount:imagePaths.length,canAddPhoto:imagePaths.length<3,saved:false})},
   selectMood(e){this.setData({selectedMood:e.currentTarget.dataset.value,saved:false})},
   selectCompanion(e){this.setData({selectedCompanion:e.currentTarget.dataset.value,saved:false})},
   togglePlace(e){

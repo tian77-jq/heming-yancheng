@@ -27,6 +27,57 @@
     <view class="my-card-actions"><button class="my-primary" bindtap="openTrip"><text>{{hasTrip?'继续看我的行程':'让 AI 排一条路线'}}</text><text class="my-primary-arrow">→</text></button></view>
   </view>
 
+  <view class="my-card my-hub-card">
+    <view class="my-card-head"><view><view class="my-card-kicker">MY YANCHENG HUB</view><view class="my-card-title my-hub-title">我的盐城收纳盒</view></view><text class="my-card-tag my-card-tag-crane">跨页聚合</text></view>
+    <view class="my-hub-grid">
+      <view class="my-hub-cell" bindtap="openTripCart"><text>{{cartCount}}</text><small>行程清单</small></view>
+      <view class="my-hub-cell" bindtap="openFootprints"><text>{{checkinCount}}</text><small>打卡足迹</small></view>
+      <view class="my-hub-cell" bindtap="openFavorites"><text>{{favoriteCount}}</text><small>我的收藏</small></view>
+      <view class="my-hub-cell" bindtap="openJournal"><text>{{journalCount}}</text><small>旅行手账</small></view>
+    </view>
+    <view class="my-hub-note">风物页点收藏、详情页点打卡、任何页面加入行程清单，最后都会收在这里。</view>
+  </view>
+
+  <view class="my-card my-cart-card" id="cartCard">
+    <view class="my-card-head"><view><view class="my-card-kicker">TRIP WISHLIST</view><view class="my-card-title my-hub-title">我的行程清单</view></view><text class="my-card-tag">{{selectedCount}}/{{cartCount}} 已选</text></view>
+    <block wx:if="{{cartItems.length}}">
+      <view class="my-cart-row {{item.selected === false ? 'off' : ''}}" wx:for="{{cartItems}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="openItem">
+        <image class="my-cart-thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="my-cart-main"><view class="my-cart-name">{{item.name}}</view><view class="my-cart-meta">{{item.type==='food'?'盐城味道':'景点 / 街区'}} · {{item.selected===false?'暂不纳入':'已勾选'}}</view></view>
+        <text class="my-cart-arrow">→</text>
+      </view>
+      <view class="my-cart-actions"><text class="my-cart-hint">不急着排，先去行程页挑选、定天数，再让 AI 统一排。</text><button class="my-mini-btn" bindtap="openTripCart">去行程页挑选并规划 →</button></view>
+    </block>
+    <block wx:else>
+      <view class="my-empty-copy">还没有加入任何地方。去风物页把想去的景点、现代街区和想尝的味道先收进来，最后再统一排路线。</view>
+      <button class="my-mini-btn" bindtap="openWishlist">去盐·风物逛逛 →</button>
+    </block>
+  </view>
+
+  <view class="my-card my-footprint-card" id="footprintCard">
+    <view class="my-card-head"><view><view class="my-card-kicker">CHECK-IN FOOTPRINTS</view><view class="my-card-title my-hub-title">打卡足迹</view></view><text class="my-card-tag">{{checkinCount}} 处去过</text></view>
+    <scroll-view wx:if="{{footprints.length}}" class="my-foot-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="my-foot-item" wx:for="{{footprints}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="openItem">
+        <image class="my-foot-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="my-foot-name">{{item.name}}</view>
+        <view class="my-foot-meta">{{item.type==='food'?'打卡味道':'拍照打卡'}} · {{item.count}} 次</view>
+      </view>
+    </scroll-view>
+    <view wx:else class="my-empty-copy">还没有打卡记录。到景点详情页点「拍照打卡」，或在美食详情页点「打卡这道味道」，这里会自动记下来。</view>
+  </view>
+
+  <view class="my-card my-fav-card" id="favoritesCard">
+    <view class="my-card-head"><view><view class="my-card-kicker">MY FAVORITES</view><view class="my-card-title my-hub-title">我的收藏</view></view><text class="my-card-tag">{{favoriteCount}} 个地方</text></view>
+    <scroll-view wx:if="{{favorites.length}}" class="my-foot-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="my-foot-item" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="openItem">
+        <image class="my-foot-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="my-foot-name">{{item.name}}</view>
+        <view class="my-foot-meta">{{item.type==='food'?'盐城味道':'景点 / 街区'}} · 点开再看</view>
+      </view>
+    </scroll-view>
+    <view wx:else class="my-empty-copy">还没有收藏。在景点或美食详情页点「♡ 收藏」，喜欢的盐城就会留在这里。</view>
+  </view>
+
   <view class="my-section-head">
     <view><view class="my-section-kicker">TRIP FIRST AID</view><view class="my-section-title">盐城行程，最难的决定先解决</view></view>
     <text class="my-section-note">点一条，AI 直接排</text>

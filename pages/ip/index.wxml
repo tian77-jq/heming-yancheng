@@ -1,51 +1,94 @@
-<view class="discover-page {{isRtl?'rtl':''}} {{isEnglish?'en':''}}" dir="{{isRtl?'rtl':'ltr'}}">
+<view class="discover-page {{isRtl?'rtl':''}} {{isEnglish?'en':''}}" dir="{{isRtl?'rtl':'ltr'}}" data-motion="{{motionToken}}">
   <view class="discover-hero">
     <image class="discover-hero-image" src="/assets/thumbs/scenic-collab/yancheng_coastal_road.jpg" mode="aspectFill" lazy-load></image>
     <view class="discover-hero-mask"></view>
     <view class="discover-hero-copy">
-      <view class="discover-hero-kicker">DISCOVER YANCHENG · 盐·发现</view>
-      <view class="discover-hero-title"><view>沿着海风，</view><view>发现盐城。</view></view>
-      <view class="discover-hero-sub">不是一份打卡清单，而是四种打开盐城的方式：湿地、城市、海盐与烟火气。</view>
+      <view class="discover-hero-kicker">SEE · KNOW · YANCHENG</view>
+      <view class="discover-hero-title"><view>认一认，</view><view>眼前的盐城。</view></view>
+      <view class="discover-hero-sub">拍下眼前的风景、建筑或展项。AI 先核对盐城知识库，再告诉你它是谁、有什么故事。</view>
     </view>
     <view class="discover-hero-credit">图源：盐城市大丰区人民政府（实景图）</view>
   </view>
 
-  <view class="discover-worlds">
-    <view class="discover-block-head"><view><view class="discover-kicker">FOUR WAYS TO FEEL YANCHENG</view><view class="discover-title">今天，想从哪一面认识盐城？</view></view></view>
-    <view class="discover-world-grid">
-      <view wx:for="{{discoveryWorlds}}" wx:key="id" class="world-card world-{{item.id}} {{activeWorld.id===item.id?'active':''}}" data-id="{{item.id}}" bindtap="enterWorld">
-        <view class="world-top"><text class="world-icon">{{item.icon}}</text><text class="world-character">{{item.character}}</text></view>
-        <view class="world-label">{{item.label}}</view>
-        <view class="world-title">{{item.title}}</view>
-        <view class="world-copy">{{item.copy}}</view>
+  <view class="capture-card {{imagePath?'has-image':''}} {{recognizing?'is-busy':''}}" bindtap="choose">
+    <view wx:if="{{imagePath}}" class="capture-preview">
+      <image src="{{imagePath}}" mode="aspectFill"></image>
+      <view wx:if="{{!recognizing}}" class="preview-rescan">换一张</view>
+    </view>
+    <view wx:else class="capture-empty">
+      <view class="capture-icon">◎</view>
+      <view class="capture-title">拍一张，或从相册选一张</view>
+      <view class="capture-note">主体越清楚，认得越准 · 支持 {{recognizableCount.spots}} 处盐城景点实景识别</view>
+      <view class="capture-btn">开始识别 <text>→</text></view>
+    </view>
+    <view wx:if="{{recognizing}}" class="recognizing"><view class="spinner">✦</view><view>正在核对盐城知识库…</view></view>
+  </view>
+  <view class="capture-privacy">照片只用于本次识别 · 只认有把握的盐城景物，认不准会直接说</view>
+
+  <view wx:if="{{error}}" class="error-card">
+    <view>{{error}}</view>
+    <button wx:if="{{imagePath}}" bindtap="recognize">重新识别</button>
+  </view>
+
+  <view wx:if="{{hasResult && result.unknown}}" class="unknown-card">
+    <view class="unknown-icon">?</view>
+    <view class="unknown-title">这张还没认准</view>
+    <view class="unknown-copy">不猜、不乱认。可以拍全建筑、景区标志或更清晰的主体，也可以从下面的图鉴里认一个。</view>
+    <button class="unknown-btn" bindtap="choose">再试一张</button>
+  </view>
+
+  <view wx:elif="{{hasResult && result}}" class="result-card">
+    <view class="result-top">
+      <view class="result-heading">
+        <view class="result-label">{{result.manual?'图鉴讲解':'AI 识别结果'}}</view>
+        <view class="result-name">{{result.name}}</view>
       </view>
+      <view wx:if="{{result.confidenceLabel}}" class="confidence-badge"><text>可信度</text>{{result.confidenceLabel}}</view>
     </view>
-    <view wx:if="{{activeWorld}}" class="world-action">
-      <view class="world-action-copy"><view class="world-action-title">{{activeWorld.title}}</view><view class="world-action-note">让 {{activeWorld.character}} 陪你把这个主题排进盐城路线</view></view>
-      <button data-prompt="{{activeWorld.aiPrompt}}" bindtap="askPet">排进路线 <text>→</text></button>
+    <view wx:if="{{result.image}}" class="result-cover">
+      <image src="{{result.image}}" mode="aspectFill"></image>
+      <view class="result-cover-type">{{result.type==='food'?'盐城味道':'盐城风景'}}</view>
     </view>
+    <view wx:if="{{result.description}}" class="vision-desc">画面线索：{{result.description}}</view>
+    <view wx:if="{{result.tags && result.tags.length}}" class="result-tags"><text wx:for="{{result.tags}}" wx:key="*this">{{item}}</text></view>
+    <view class="explain-card">
+      <view class="explain-head">
+        <view class="explain-avatar">{{explanation && explanation.agent ? explanation.agent.avatar : '✦'}}</view>
+        <view class="explain-agent">
+          <view class="explain-name">{{explanation && explanation.agent ? explanation.agent.name : '盐小灵'}} · {{explanation && explanation.agent ? explanation.agent.role : '盐城灵伴'}}</view>
+          <view class="explain-focus">{{explanation && explanation.agent ? explanation.agent.focus : '正在准备讲解'}}</view>
+        </view>
+      </view>
+      <view wx:if="{{explanationLoading}}" class="explain-loading"><view class="loading-dots">···</view>正在想怎么讲给你听</view>
+      <view wx:elif="{{explanation}}" class="explain-copy">{{explanation.content}}</view>
+      <view wx:if="{{explainError}}" class="explain-error"><text>{{explainError}}</text><button bindtap="retryExplain">重新讲解</button></view>
+    </view>
+    <view class="mode-grid">
+      <button wx:for="{{modes}}" wx:key="id" data-mode="{{item.id}}" disabled="{{explanationLoading}}" class="{{activeMode===item.id?'active':''}}" bindtap="changeMode">{{item.label}}</button>
+    </view>
+    <view class="result-actions">
+      <button class="again-btn" bindtap="choose">再认一张</button>
+      <button wx:if="{{result.id}}" class="detail-btn" bindtap="openDetail">看完整风物卡</button>
+    </view>
+    <view class="official-note">只在有把握时给出结果；现场开放与实时信息请以官方最新公告为准。</view>
   </view>
 
-  <view class="discover-section-head"><view><view class="discover-kicker">PLACES WORTH THE DETOUR</view><view class="discover-title">值得绕路去的地方</view></view><view class="discover-more">左右滑动 →</view></view>
-  <scroll-view scroll-x class="scenic-scroll">
-    <view class="scenic-card" wx:for="{{scenicCollabs}}" wx:key="id" data-id="{{item.id}}" bindtap="openScenic">
-      <view class="scenic-media"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="scenic-tag">{{item.tag}}</view><view class="scenic-credit">{{item.imageCredit}}</view></view>
-      <view class="scenic-main"><view class="scenic-name">{{item.scenicName}}</view><view class="scenic-sub">{{item.subtitle}}</view></view>
+  <view class="topic-head">
+    <view>
+      <view class="section-kicker">NO PHOTO? START HERE</view>
+      <view class="section-title">没有照片，也可以认一个盐城景点</view>
     </view>
-  </scroll-view>
-
-  <view class="discover-section-head"><view><view class="discover-kicker">A BITE OF YANCHENG</view><view class="discover-title">在盐城，吃一顿</view></view><view class="discover-more">点「加入路线」攒进行程</view></view>
-  <view class="food-grid">
-    <view class="food-card" wx:for="{{foodCollabs}}" wx:key="id">
-      <view class="food-media"><image src="{{item.image}}" mode="aspectFill" lazy-load></image><view class="food-credit">{{item.imageCredit}}</view></view>
-      <view class="food-main"><view class="food-name">{{item.title}}</view><view class="food-sub">{{item.subtitle}}</view><button class="{{addedFoodIds[item.title]?'is-added':''}}" data-food="{{item.title}}" catchtap="addFood">{{addedFoodIds[item.title]?'已加入':'＋ 加入路线'}}</button></view>
-    </view>
+    <view class="topic-head-note">点开听讲解</view>
   </view>
-
-  <view class="discover-route-card" bindtap="startTrip">
-    <view class="route-card-kicker">AI ROUTE BUILDER</view>
-    <view class="route-card-title"><view>把刚刚心动的地方，</view><view>排成一条可以出发的路线。</view></view>
-    <view class="route-card-footer"><text>告诉 AI 你的天数与同行人</text><text>去排路线 →</text></view>
+  <view class="topic-grid">
+    <view class="topic-card" wx:for="{{topics}}" wx:key="id" data-id="{{item.id}}" bindtap="selectTopic">
+      <view class="topic-media">
+        <image src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <view class="topic-type">{{item.typeLabel}}</view>
+        <view class="topic-credit">{{item.credit}}</view>
+      </view>
+      <view class="topic-name">{{item.name}}</view>
+    </view>
   </view>
 
   <view class="discover-footer">实景图均标注来源，仅用于非商业竞赛展示；版权归原作者与原发布机构所有。</view>

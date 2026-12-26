@@ -18,7 +18,7 @@ async function handle(input,options={}){
   const entities=parseTouristEntities(semantic.text)
   const entryMode=options.entryMode==='guide'?'guide':options.entryMode==='plan'?'plan':'auto'
   console.log('[CONVERSATION_GATEWAY]',JSON.stringify({inputLength:text.length,source:options.source||'unknown',entryMode,entities:{destinations:entities.destinationIds||[],cities:entities.cities||[],days:entities.days||null,originCity:entities.originCity||null}}))
-  const routed=await orchestrator.respond(semantic.text,options.responseLocale,options.existingPlan||null,options.conversationState||null,entryMode,{hostContext:options.hostContext||null,responseLocale:options.responseLocale,originalQuestion:text,landmarkIds:semantic.landmarkIds})
+  const routed=await orchestrator.respond(semantic.text,options.responseLocale,options.existingPlan||null,options.conversationState||null,entryMode,{hostContext:options.hostContext||null,responseLocale:options.responseLocale,originalQuestion:text,landmarkIds:semantic.landmarkIds,cityLensPreset:options.cityLensPreset||null,lensItemId:options.lensItemId||null,lensItemType:options.lensItemType||null})
   const answer=routed&&routed.result&&typeof routed.result.answer==='string'?routed.result.answer:''
   if(routed && routed.result){
     // The orchestrator resolves the character before prompting the model.

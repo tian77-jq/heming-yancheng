@@ -1,3 +1,22 @@
+<template name="manualPicker">
+  <view wx:if="{{manualOpen}}" id="manualPicker" class="manual-card">
+    <view class="manual-head">
+      <view>
+        <view class="manual-kicker">MANUAL CHECK-IN</view>
+        <view class="manual-title">选一个你实际所在的景点</view>
+      </view>
+      <text class="manual-close" bindtap="toggleManual">收起</text>
+    </view>
+    <view class="manual-note">点选后立刻记录打卡；讲解来自本地景点资料，不冒充 AI 识别。</view>
+    <view class="manual-list">
+      <view class="manual-item {{item.id === guide.id ? 'current' : ''}}" wx:for="{{manualGuides}}" wx:key="id" data-id="{{item.id}}" bindtap="pickManual">
+        <text>{{item.name}}</text>
+        <text class="manual-current" wx:if="{{item.id === guide.id}}">当前页</text>
+      </view>
+    </view>
+  </view>
+</template>
+
 <view class="checkin-page" wx:if="{{guide}}">
   <view class="hero">
     <image class="hero-img" src="{{guide.image}}" mode="aspectFill"></image>
@@ -18,12 +37,16 @@
     <view class="intro-card">
       <view class="intro-label"><text class="pulse-dot"></text>AI 打卡讲解员</view>
       <view class="intro-text">{{guide.hook}}</view>
-      <view class="intro-meta">DeepSeek V4.1 Flash 视觉理解 · 拍照识别 · 结合本地资料讲解</view>
+      <view class="intro-meta">多模态视觉理解 · 拍照识别 · 结合本地资料讲解</view>
     </view>
 
     <view wx:if="{{status === 'idle'}}" class="shoot-card">
+      <view class="shoot-top">
+        <text class="shoot-kicker">PHOTO CHECK-IN</text>
+        <text class="shoot-chip">照片只用于本次识别</text>
+      </view>
       <view class="shoot-title">拍一张，让 AI 讲讲你眼前的盐城</view>
-      <view class="shoot-desc">对着建筑、展项、动物或标牌拍一张。照片只用于本次识别讲解，不会保存到小程序，也不做公开分享。</view>
+      <view class="shoot-desc">对着建筑、展项、动物或标牌拍一张。就算没认出来，也可以手动选景点，照样完成打卡。</view>
       <button class="shoot-btn" bindtap="choosePhoto">
         <text class="shoot-icon">◉</text>
         <view class="shoot-btn-copy">
@@ -32,6 +55,11 @@
         </view>
         <text class="shoot-arrow">→</text>
       </button>
+      <view class="shoot-manual-link" bindtap="toggleManual">
+        <text class="shoot-manual-tip">没认出来，或者不想拍？</text>
+        <text class="shoot-manual-action">{{manualOpen ? '收起景点列表 ↑' : '手动选景点打卡 →'}}</text>
+      </view>
+      <template is="manualPicker" data="{{manualGuides: manualGuides, guide: guide, manualOpen: manualOpen}}"/>
       <view class="sample-row" wx:if="{{samples.length}}">
         <text class="sample-label">没有实景？点一张示例图先体验</text>
         <view class="sample-list">
@@ -57,26 +85,28 @@
     </view>
 
     <block wx:if="{{status === 'done' && result}}">
-      <view id="checkinResult" class="result-card">
+      <view id="checkinResult" class="result-card {{result.recognized ? 'is-ok' : 'is-warn'}}">
         <view class="result-head">
-          <image class="result-thumb" src="{{photoPath}}" mode="aspectFill"></image>
+          <image class="result-thumb" wx:if="{{photoPath}}" src="{{photoPath}}" mode="aspectFill"></image>
+          <view class="result-thumb result-thumb-empty" wx:else>◉</view>
           <view class="result-head-copy">
             <view class="result-tags">
-              <text class="recognized {{result.recognized ? 'ok' : 'warn'}}">{{result.recognized ? 'AI 识别完成' : '按当前景点讲解'}}</text>
-              <text class="confidence">{{result.confidence === 'high' ? '高置信' : (result.confidence === 'low' ? '低置信' : '中置信')}}</text>
+              <text class="recognized {{result.recognized ? 'ok' : 'warn'}}">{{result.confidence === 'manual' ? '已手动确认' : (result.recognized ? 'AI 识别完成' : '这次先不硬猜')}}</text>
+              <text class="confidence" wx:if="{{result.recognized && result.confidence !== 'manual'}}">{{result.confidence === 'high' ? '高置信' : '中置信'}}</text>
             </view>
-            <view class="result-name">{{result.attractionName}}</view>
-            <view class="result-sub">第 {{checkinCount}} 次打卡 · {{lastSource === 'cloud' ? '云端模型生成' : '本地资料兜底'}}</view>
+            <view class="result-name">{{result.recognized ? result.attractionName : '没对上景点，没关系'}}</view>
+            <view class="result-sub" wx:if="{{result.recognized}}">第 {{checkinCount}} 次打卡 · {{result.confidence === 'manual' ? '手动确认景点' : (lastSource === 'cloud' ? '云端模型识别' : '本地识别')}}</view>
+            <view class="result-sub" wx:else>{{lastSource === 'cloud' ? '云端看过照片但没对上景点 · 没给你记错打卡' : '识别服务这次没连上 · 没给你记错打卡'}}</view>
           </view>
         </view>
-        <view class="seen-block">
+        <view class="seen-block" wx:if="{{result.seen && result.seen.length}}">
           <text class="seen-label">照片里看到了</text>
           <view class="seen-chips">
             <text class="seen-chip" wx:for="{{result.seen}}" wx:key="*this">{{item}}</text>
           </view>
         </view>
         <view class="result-intro">{{result.intro}}</view>
-        <view class="hl-block" wx:if="{{result.highlights && result.highlights.length}}">
+        <view class="hl-block" wx:if="{{result.recognized && result.highlights && result.highlights.length}}">
           <view class="block-label">接着看这几处</view>
           <view class="hl-item" wx:for="{{result.highlights}}" wx:key="*this">
             <text class="hl-num">{{index + 1}}</text>
@@ -89,10 +119,13 @@
         </view>
         <view class="result-actions">
           <button class="mini-btn" bindtap="retryPhoto">再拍一张</button>
-          <button class="mini-btn primary" wx:if="{{scene}}" bindtap="openImmersive">沉浸式漫游</button>
-          <button class="mini-btn" bindtap="openMap">高德导航</button>
+          <button class="mini-btn {{result.recognized ? '' : 'primary'}}" wx:if="{{!result.recognized}}" bindtap="toggleManual">{{manualOpen ? '收起景点列表' : '手动选景点打卡'}}</button>
+          <button class="mini-btn primary" wx:if="{{result.recognized && scene}}" bindtap="openImmersive">沉浸式漫游</button>
+          <button class="mini-btn" wx:if="{{result.recognized}}" bindtap="openMap">高德导航</button>
         </view>
       </view>
+
+      <template is="manualPicker" data="{{manualGuides: manualGuides, guide: guide, manualOpen: manualOpen}}"/>
 
       <view class="chat-card" id="chatBox">
         <view class="chat-head">
@@ -127,7 +160,8 @@
 
     <view wx:if="{{status === 'done'}}" class="retry-row">
       <button class="ghost-btn" bindtap="retryPhoto">换一张照片再认一次</button>
-      <button class="ghost-btn" bindtap="goPlan">把{{guide.shortName || guide.name}}排进行程</button>
+      <button class="ghost-btn" bindtap="goPlan">{{inCart ? '✓ 已在行程清单' : '＋ 加入行程清单'}}</button>
+      <button class="ghost-btn" wx:if="{{inCart}}" bindtap="goTripCart">去行程页统一规划 →</button>
     </view>
 
     <view class="inside-head">

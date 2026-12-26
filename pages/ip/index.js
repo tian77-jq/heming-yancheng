@@ -1,28 +1,177 @@
 const tracker=require('../../utils/tracker')
 const navigation=require('../../utils/navigation')
-const tripCart=require('../../utils/trip-cart')
-const {scenicCollabs,foodCollabs}=require('../../utils/data')
+const i18n=require('../../utils/i18n-runtime')
 const themeContract=require('../../design-tokens/theme-contract')
 const motionTokens=require('../../design-tokens/motion-tokens')
 const sceneEntry=require('../../utils/scene-entry-controller')
-const i18n=require('../../utils/i18n-runtime')
-const culturalFacts=require('../../knowledge/cultural-facts')
-const culturalFoundations=require('../../knowledge/cultural-foundations')
-const culturalDossiers=culturalFacts.forUI()
-const foundationChapters=culturalFoundations.getChaptersForUI()
-const foundationDeepDives=culturalFoundations.getDeepDivesForUI()
-const foundationRefs=culturalFoundations.getReferencesForUI()
-const LOOP_STEPS=[
-  {no:'01',zh:'AI问答与行程',en:'AI Q&A + trip',descZh:'说一句偏好，生成可调整路线',descEn:'One preference, one editable route'},
-  {no:'02',zh:'文化证据讲解',en:'Evidence-first guide',descZh:'先讲物种与出处，再讲设计寓意',descEn:'Species and sources before metaphor'},
-  {no:'03',zh:'记忆保存与分享',en:'Memory + share',descZh:'把问答和路线留成旅行纪念',descEn:'Turn Q&A and routes into keepsakes'},
-  {no:'04',zh:'IP联名与风物',en:'IP + local culture',descZh:'景区联名、风物共创、试点合作',descEn:'Scenic collabs, local culture co-creation, pilots'}
+const aiOrchestrator=require('../../utils/ai-orchestrator')
+const visionAgent=require('../../utils/vision-agent')
+const {attractions,foods}=require('../../knowledge/index')
+const agents=require('../../knowledge/index').agents||[]
+const VISION_MODES=[
+  {id:'brief',label:'30秒听懂'},
+  {id:'deep',label:'深度听故事'},
+  {id:'child',label:'讲给小朋友'},
+  {id:'scene',label:'现场看什么'}
 ]
-function loopStepsFor(locale){const en=String(locale||'').startsWith('en');return LOOP_STEPS.map(item=>({no:item.no,name:en?item.en:item.zh,desc:en?item.descEn:item.descZh}))}
-const discoveryWorlds=[
-  {id:'mountain',key:'mountain',title:'丹顶鹤湿地 · 生态与海盐文化',copy:'从黄海湿地看丹顶鹤、麋鹿与候鸟迁徙',character:'丹顶鹤',icon:'⌁',prompt:'让丹顶鹤讲讲丹顶鹤湿地',aiPrompt:'让丹顶鹤讲讲丹顶鹤湿地'},
-  {id:'city',key:'city',title:'城 · 盐城市区的今天',copy:'从博物馆、老城与夜色认识当代盐城',character:'麋鹿',icon:'▦',prompt:'帮我认识盐城市区',aiPrompt:'帮我认识盐城市区的城市文化'},
-  {id:'story',key:'story',title:'故事 · 海盐与串场河',copy:'沿着中国海盐博物馆、海盐文化和串场河读盐城的时间线',character:'勺嘴鹬',icon:'◇',prompt:'讲讲中国海盐博物馆',aiPrompt:'让勺嘴鹬带我读懂中国海盐博物馆'},
-  {id:'food',key:'food',title:'味道 · 盐城烟火',copy:'从东台鱼汤面、盐城八大碗到建湖藕粉圆',character:'麋鹿',icon:'◒',prompt:'问问盐城味道',aiPrompt:'我在盐城应该吃什么'}
-]
-Page({data:{ipRoles:[],scenicCollabs,foodCollabs,addedFoodIds:{},culturalDossiers,foundationChapters,foundationDeepDives,foundationRefs,researchOpen:false,loopSteps:loopStepsFor('zh-CN'),discoveryWorlds,activeWorld:discoveryWorlds[0],sceneToken:themeContract.resolve('RIVER'),motionToken:motionTokens.grammar.RIVER,motionMode:'FULL',locale:'zh-CN',isRtl:false},onShow(){i18n.bindPage(this,this.applyLocale);sceneEntry.activate(this,'RIVER');this.refreshAddedFoods();tracker.trackEvent('page_view',{page:'discover'})},onUnload(){if(this.__localeUnsubscribe)this.__localeUnsubscribe()},refreshAddedFoods(){const ids={};tripCart.read().forEach(item=>{if(item.type==='food')ids[item.name]=true});this.setData({addedFoodIds:ids});return ids},toggleResearch(){this.setData({researchOpen:!this.data.researchOpen});tracker.trackEvent('research_dossier_toggle',{open:!this.data.researchOpen})},applyLocale(locale){const old=this.data.activeWorld&&this.data.activeWorld.id;const worlds=discoveryWorlds.map(item=>Object.assign({},item,{title:i18n.t(`discover.worlds.${item.key}`,locale),copy:i18n.t(`discover.worldCopies.${item.key}`,locale),label:i18n.t(`discover.worldLabels.${item.key}`,locale),prompt:i18n.t(`discover.worldPrompts.${item.key}`,locale),character:i18n.t(`persona.${item.character==='丹顶鹤'?'yanyang':item.character==='勺嘴鹬'?'luotuo':'shahu'}.name`,locale)}));const active=worlds.find(item=>item.id===old)||worlds[0];this.setData({locale,isEnglish:locale==='en-US',isRtl:i18n.isRtl(locale),discoveryWorlds:worlds,activeWorld:active,loopSteps:loopStepsFor(locale),ui:{identity:i18n.t('discover.identity',locale),eyebrow:i18n.t('discover.eyebrow',locale),landscapeTagline:i18n.t('discover.landscapeTagline',locale),title:i18n.t('discover.title',locale),subtitle:i18n.t('discover.subtitle',locale),start:i18n.t('discover.start',locale),startNote:i18n.t('discover.startNote',locale),picks:i18n.t('discover.picks',locale),picksNote:i18n.t('discover.picksNote',locale),taste:i18n.t('discover.taste',locale),tasteNote:i18n.t('discover.tasteNote',locale),more:i18n.t('discover.more',locale),add:i18n.t('discover.add',locale),added:i18n.t('tripUi.added',locale),ask:i18n.t('discover.ask',locale),routeTitle:i18n.t('discover.routeTitle',locale),routeCopy:i18n.t('discover.routeCopy',locale),routeAction:i18n.t('discover.routeAction',locale)}})},enterWorld(e){const id=e.currentTarget.dataset.id;const world=this.data.discoveryWorlds.find(item=>item.id===id)||this.data.discoveryWorlds[0];this.setData({activeWorld:world});tracker.trackEvent('discovery_world_enter',{world:id,character:world.character})},openScenic(e){const id=e.currentTarget.dataset.id;const item=scenicCollabs.find(x=>x.id===id);tracker.trackEvent('view_scenic_collab',{page:'discover',scenicId:id});if(item&&item.source==='word')return wx.previewImage({current:item.image,urls:[item.image]});navigation.navigate('/feature/attraction/detail?id='+id)},openFood(e){navigation.navigate('/feature/food/detail?id='+e.currentTarget.dataset.id)},askPet(e){const world=this.data.activeWorld||{};const prompt=`以「${world.title||'盐城风物'}」为主题，${world.copy||'结合盐城地域特色'}。请帮我规划一条盐城一日游路线`;navigation.openTrip({mode:'plan',prompt,source:'discover-world'})},addFood(e){const name=e.currentTarget.dataset.food;const result=tripCart.toggle({id:'food-'+name,type:'food',name,source:'discover'});this.refreshAddedFoods();const locale=i18n.getCurrentLocale();const text=result.added?(locale==='en-US'?'Added to your planning list':locale==='ar'?'أضيف إلى قائمة التخطيط':'已加入待规划清单'):(locale==='en-US'?'Removed from your list':locale==='ar'?'أزيل من القائمة':'已从清单移除');if(wx.showToast)wx.showToast({title:text,icon:'none'})},startTrip(){navigation.openTrip({prompt:'第一次来盐城，两天时间，想体验景区与美食',source:'discover-route'})}})
+const MODE_PROMPTS={
+  brief:'请用30秒听懂的方式讲清它是什么、为什么值得认一认',
+  deep:'请深度讲解它的历史文化、看点与容易被忽略的细节',
+  child:'请用给小朋友讲故事的方式讲清它，语言要亲切简单',
+  scene:'请讲清现场应该看什么、怎么观察，聚焦眼前的景物本身'
+}
+const TOPIC_IDS=['xixia-tombs','helan-mountain','shapotou','shahu','66-highway','lanshan-park']
+function zh(item){return (item&&item.name&&(item.name['zh-CN']||item.name['en-US']))||''}
+function entityType(item){return attractions.indexOf(item)>=0?'attraction':'food'}
+function tagsFor(item){if(!item)return [];if(Array.isArray(item.tags)&&item.tags.length)return item.tags.slice(0,4);return [item.taste,item.city].filter(Boolean).slice(0,3)}
+function buildTopics(locale){
+  return TOPIC_IDS.map(id=>attractions.concat(foods).find(item=>item.id===id)).filter(Boolean).map(item=>({
+    id:item.id,
+    name:item.name[locale]||zh(item),
+    image:item.image,
+    credit:item.imageCredit||'',
+    type:entityType(item),
+    typeLabel:entityType(item)==='food'?'盐城味道':'盐城风景'
+  }))
+}
+function defaultAgent(){return {avatar:'✦',name:'盐小灵',role:'盐城灵伴',focus:'照片识别与风物讲解'}}
+Page({
+  data:{
+    locale:'zh-CN',
+    isEnglish:false,
+    isRtl:false,
+    themeToken:themeContract.resolve('RIVER'),
+    motionToken:motionTokens.grammar.RIVER,
+    imagePath:'',
+    recognizing:false,
+    error:'',
+    result:null,
+    hasResult:false,
+    explanation:null,
+    explanationLoading:false,
+    explainError:'',
+    activeMode:'brief',
+    modes:VISION_MODES,
+    topics:buildTopics('zh-CN'),
+    recognizableCount:{spots:attractions.length,foods:foods.length},
+    agents
+  },
+  onShow(){
+    i18n.bindPage(this,this.applyLocale)
+    sceneEntry.activate(this,'RIVER')
+    tracker.trackEvent('page_view',{page:'discover-vision'})
+  },
+  onUnload(){
+    this.destroyed=true
+    if(this.__localeUnsubscribe)this.__localeUnsubscribe()
+    if(this.uploadPromise&&this.uploadPromise.cancel)this.uploadPromise.cancel()
+  },
+  applyLocale(locale){
+    this.setData({locale,isEnglish:locale==='en-US',isRtl:i18n.isRtl(locale),topics:buildTopics(locale)})
+  },
+  choose(){
+    if(this.data.recognizing)return
+    wx.chooseMedia({
+      count:1,
+      mediaType:['image'],
+      sourceType:['camera','album'],
+      sizeType:['compressed'],
+      success:res=>{
+        const file=res.tempFiles&&res.tempFiles[0]
+        if(!file||!file.tempFilePath){this.setData({error:'这张照片没有读出来，请重新拍一张或换一张试试。'});return}
+        this.setData({imagePath:file.tempFilePath,error:'',result:null,hasResult:false,explanation:null,explainError:'',activeMode:'brief'})
+        this.recognize()
+      },
+      fail:error=>{
+        if(!/cancel/i.test(error&&error.errMsg||''))this.setData({error:'暂时打不开相机或相册，请稍后再试。'})
+      }
+    })
+  },
+  recognize(){
+    if(!this.data.imagePath||this.data.recognizing)return
+    this.setData({recognizing:true,error:'',result:null,hasResult:false,explanation:null,explainError:''})
+    tracker.trackEvent('vision_recognize_start',{page:'discover'})
+    const uploadPromise=visionAgent.recognize(this.data.imagePath,this.data.locale)
+    this.uploadPromise=uploadPromise
+    uploadPromise.then(result=>{
+      if(this.destroyed)return
+      if(result.status==='UNKNOWN'){
+        this.setData({recognizing:false,result:{unknown:true},hasResult:true,error:'',explanation:null})
+        tracker.trackEvent('vision_recognize_unknown',{page:'discover',reason:result.reason})
+        return
+      }
+      const known=visionAgent.entityById(result.knowledgeId)
+      if(!known)throw new Error('UNKNOWN_SCENE')
+      const confidenceValue=result.confidence>1?result.confidence:result.confidence*100
+      const normalized=Object.assign({},result,{
+        id:known.id,
+        type:entityType(known),
+        name:known.name[this.data.locale]||zh(known),
+        image:known.image,
+        tags:tagsFor(known),
+        confidenceLabel:`${Math.round(confidenceValue)}%`,
+        description:result.description||''
+      })
+      this.setData({recognizing:false,result:normalized,hasResult:true,error:'',explanation:null,explainError:'',activeMode:'brief'})
+      tracker.trackEvent('vision_recognize_success',{page:'discover',itemId:known.id,source:'vision'})
+      this.explainResult('brief')
+    }).catch(error=>{
+      if(this.destroyed)return
+      this.setData({recognizing:false,error:visionAgent.friendlyError(error),hasResult:false,result:null})
+      tracker.trackEvent('vision_recognize_failure',{page:'discover',reason:error&&error.message||'unknown'})
+    })
+  },
+  selectTopic(e){
+    const id=e.currentTarget.dataset.id
+    const known=attractions.concat(foods).find(item=>item.id===id)
+    if(!known)return
+    const result={
+      id:known.id,
+      type:entityType(known),
+      name:known.name[this.data.locale]||zh(known),
+      image:known.image,
+      tags:tagsFor(known),
+      manual:true,
+      confidence:null,
+      description:''
+    }
+    this.setData({imagePath:'',result,hasResult:true,error:'',explanation:null,explainError:'',activeMode:'brief'})
+    tracker.trackEvent('vision_topic_select',{page:'discover',itemId:known.id})
+    this.explainResult('brief')
+  },
+  explainResult(mode){
+    const result=this.data.result
+    if(!result||!result.id)return
+    const nextMode=mode||this.data.activeMode||'brief'
+    const prompt=`${MODE_PROMPTS[nextMode]||MODE_PROMPTS.brief}「${result.name}」。`
+    this.setData({explanationLoading:true,explainError:'',activeMode:nextMode})
+    aiOrchestrator.askPet(prompt,this.data.locale,result.id).then(pet=>{
+      if(this.destroyed)return
+      this.setData({
+        explanationLoading:false,
+        explanation:{agent:(pet&&pet.agent)||defaultAgent(),content:(pet&&pet.answer)||'',safetyNote:'现场开放与实时信息请以官方最新公告为准。',source:pet&&pet.source},
+        explainError:''
+      })
+    }).catch(error=>{
+      if(this.destroyed)return
+      this.setData({explanationLoading:false,explainError:'讲解暂时没接上，可以点一下再试。'})
+      tracker.trackEvent('vision_explain_failure',{page:'discover',itemId:result.id,reason:error&&error.message||'unknown'})
+    })
+  },
+  changeMode(e){
+    const mode=e.currentTarget.dataset.mode
+    if(!mode||mode===this.data.activeMode||this.data.explanationLoading)return
+    tracker.trackEvent('vision_explain_mode',{page:'discover',itemId:this.data.result&&this.data.result.id,mode})
+    this.explainResult(mode)
+  },
+  retryExplain(){this.explainResult(this.data.activeMode||'brief')},
+  openDetail(){
+    const result=this.data.result
+    if(!result||!result.id)return
+    const base=result.type==='food'?'/feature/food/detail?id=':'/feature/attraction/detail?id='
+    navigation.navigate(base+result.id)
+  },
+  onShareAppMessage(){
+    return {title:this.data.result&&this.data.result.name?`我在鹤鸣盐城认出了${this.data.result.name}`:'拍一拍，认出眼前的盐城',path:'/pages/ip/index'}
+  }
+})

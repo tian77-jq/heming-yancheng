@@ -1,1 +1,82 @@
-<view class="page" wx:if="{{item}}"><image class="cover" src="{{item.image}}" mode="aspectFill"></image><view class="photo-credit">图源：{{item.imageCredit}} · 仅用于非商业竞赛展示</view><view class="title">{{item.name['zh-CN']}}</view><view class="pill-row"><text class="tag">{{item.city}}</text><text class="tag">{{item.taste}}</text></view><view class="card section"><view class="section-title">风味与文化</view><view class="muted">{{item.intro}}</view><view class="label">文化场景</view><view class="muted">{{item.culture}}</view><view class="label">适合谁</view><view class="muted">{{item.suitableFor}}</view></view><view class="card agent-card"><view class="section-title">{{agent.avatar}} {{agent.name}} · {{agent.role}}</view><view class="muted">问我这道味道如何放进你的盐城旅程。</view></view><button class="btn btn-full" bindtap="ask">把这道味道排进行程</button><button class="btn btn-secondary btn-full" bindtap="add">加入我的美食路线</button><button class="btn btn-secondary btn-full" bindtap="addTrip">加入 AI 行程</button><button class="btn btn-secondary btn-full" bindtap="goHome">返回首页</button></view>
+<view class="food-page" wx:if="{{item}}">
+  <view class="hero">
+    <image class="cover" src="{{gallery[activePhoto].url}}" mode="aspectFill" bindtap="previewPhoto"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-count">{{activePhoto + 1}} / {{gallery.length}} 张实景</view>
+    <view class="hero-copy">
+      <view class="hero-kicker">YANCHENG · LOCAL TASTE</view>
+      <view class="title">{{item.name['zh-CN']}}</view>
+      <view class="pill-row"><text class="tag light">{{item.city}}</text><text class="tag light">{{item.taste}}</text></view>
+    </view>
+  </view>
+
+  <scroll-view class="thumb-strip" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view class="thumb-item {{index === activePhoto ? 'active' : ''}}" wx:for="{{gallery}}" wx:key="url" data-index="{{index}}" bindtap="selectPhoto">
+      <image class="thumb-img" src="{{item.url}}" mode="aspectFill"></image>
+    </view>
+  </scroll-view>
+  <view class="photo-credit">图源：{{activeCredit}} · 仅用于非商业竞赛展示；点大图可放大查看</view>
+
+  <view class="quick-actions">
+    <button class="quick-btn {{liked ? 'on' : ''}}" bindtap="toggleFavorite">{{liked ? '♥ 已收藏' : '♡ 收藏'}}</button>
+    <button class="quick-btn {{checkinCount ? 'on' : ''}}" bindtap="foodCheckin">{{checkinCount ? '✓ 已打卡 ' + checkinCount : '◉ 打卡这道味道'}}</button>
+    <button class="quick-btn {{inCart ? 'on' : ''}}" bindtap="addToCart">{{inCart ? '✓ 已在行程清单' : '＋ 加入行程清单'}}</button>
+  </view>
+
+  <view class="content">
+    <view class="card gallery-note">
+      <view class="section-kicker">REAL SCENES · {{gallery.length}} 张实景</view>
+      <view class="section-title">先看多角度实景，再决定吃哪一口</view>
+      <view class="muted">上方可左右切换或点缩略图看不同角度；每张图都标注来源，不用一张图敷衍。</view>
+    </view>
+
+    <view class="card section">
+      <view class="section-kicker">FLAVOUR & STORY</view>
+      <view class="section-title">风味与文化</view>
+      <view class="muted">{{item.intro}}</view>
+      <view class="label">文化场景</view>
+      <view class="muted">{{item.culture}}</view>
+      <view class="label">怎么吃更舒服</view>
+      <view class="muted">{{item.suitableFor}}</view>
+      <view class="label">资料与图片</view>
+      <view class="muted small">{{item.source}}</view>
+    </view>
+
+    <view class="card ask-card">
+      <view class="ask-head">
+        <view class="agent-avatar">{{agent.avatar}}</view>
+        <view class="agent-copy">
+          <view class="section-title">{{agent.name}} · 盐城味道 AI 讲解</view>
+          <view class="muted">问这道味道怎么点、什么口味、顺路去哪吃，都可以直接问。</view>
+        </view>
+      </view>
+      <view class="ask-suggestions" wx:if="{{!chatMessages.length}}">
+        <view class="ask-chip" wx:for="{{suggestions}}" wx:key="*this" data-q="{{item}}" bindtap="tapSuggestion">{{item}}</view>
+      </view>
+      <scroll-view class="chat-list" scroll-y wx:if="{{chatMessages.length}}">
+        <view class="chat-msg {{item.role}}" wx:for="{{chatMessages}}" wx:key="id">
+          <view class="chat-role">{{item.role === 'ai' ? agent.name : '我'}}</view>
+          <view class="chat-bubble">{{item.text}}</view>
+        </view>
+        <view class="chat-msg ai" wx:if="{{chatLoading}}">
+          <view class="chat-role">{{agent.name}}</view>
+          <view class="chat-bubble loading">正在翻资料回答…</view>
+        </view>
+      </scroll-view>
+      <view class="ask-row">
+        <input class="ask-input" placeholder="问讲解员：这道菜辣吗？在哪吃最地道？" value="{{chatInput}}" bindinput="onAskInput" confirm-type="send" bindconfirm="submitAsk" />
+        <button class="ask-send" bindtap="submitAsk" disabled="{{chatLoading}}">{{chatLoading ? '…' : '问 AI'}}</button>
+      </view>
+      <view class="ask-note">AI 依据盐城公开美食资料回答；商家营业时间与口味以现场为准。</view>
+    </view>
+
+    <view class="cart-card">
+      <view class="cart-title">{{inCart ? '✓ 已加入行程清单' : '先加入行程清单，不急着排路线'}}</view>
+      <view class="cart-desc">可以继续逛风物页和发现页，把想吃的、想去的都加进来；最后到行程页统一挑选、定天数，再让 AI 把路线顺起来。</view>
+      <button class="btn btn-full" wx:if="{{!inCart}}" bindtap="addToCart">加入行程清单</button>
+      <button class="btn btn-full" wx:if="{{inCart}}" bindtap="goTripCart">去行程页查看清单并规划 →</button>
+      <button class="btn btn-secondary btn-full" bindtap="goShop">去风物页看更多盐城味道</button>
+      <button class="btn btn-secondary btn-full" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

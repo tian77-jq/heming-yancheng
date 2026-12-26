@@ -53,7 +53,15 @@ const ATTRACTION_ALIASES={
   'tiange-lake':['大丰麋鹿国家级自然保护区','麋鹿保护区','中华麋鹿园','麋鹿'],
   shahu:['大纵湖'],
   'yellow-river-canyon':['串场河','盐城串场河'],
-  'xige-winery':['大丰荷兰花海','荷兰花海']
+  'xige-winery':['大丰荷兰花海','荷兰花海'],
+  'green-lowcarbon-park':['绿色低碳科创园','低碳科创园','盐城绿色低碳科创园','绿色低碳园区'],
+  'digital-vision-base':['数字视听产业基地','盐城数谷','数字视听基地'],
+  'yancheng-digital-park':['盐城大数据产业园','大数据产业园','数梦小镇'],
+  'yancheng-eco-tech-city':['盐城环保科技城','环保科技城','环科城'],
+  'low-altitude-center':['低空飞行服务中心','盐城低空飞行服务中心','低空经济产业园'],
+  'tongwei-solar-yancheng':['通威太阳能','通威盐城基地','通威智慧工厂'],
+  'yueda-kia-factory':['悦达起亚','悦达起亚工厂','起亚智能工厂'],
+  'yancheng-science-museum':['盐城市科技馆','盐城科技馆','科技馆']
 }
 const FOOD_ALIASES={
   'hand-grabbed-lamb':['盐城八大碗','八大碗'],
@@ -93,6 +101,31 @@ function visitedAttractions(text=''){
     if(names.some(name=>name&&new RegExp(`(?:去过|玩过|到过|逛过|已经去过)[^，。！？；\\n]{0,24}${name}|${name}[^，。！？；\\n]{0,12}(?:去过|玩过|到过|逛过)`).test(value)))visited.push(item.id)
   })
   return [...new Set(visited)]
+}
+
+// “不去/删掉/换成…”里被否定的景点是硬排除项，不能被 requestedAttractions 当成想去的点。
+function negatedAttractions(text=''){
+  const value=String(text||'')
+  const hit=[]
+  attractions.forEach(item=>{
+    if(item.id==='helan-rock-painting')return
+    const names=[String(item.name&&item.name['zh-CN']||'')].concat(ATTRACTION_ALIASES[item.id]||[]).filter(Boolean)
+    const matched=names.some(name=>{
+      let from=0
+      while(true){
+        const index=value.indexOf(name,from)
+        if(index<0)return false
+        const prefix=value.slice(Math.max(0,index-12),index)
+        const suffix=value.slice(index+name.length,index+name.length+10)
+        if(/(?:不去|不要|不想去|别去|不安排|不去看|不想看|不用去|删掉|删除|去掉|取消|移除|跳过|绕开|别再)[^，。！？；、\n]{0,6}$/.test(prefix))return true
+        if(/^(?:不去了|不去|不去掉|删掉|删除|去掉|取消|不安排|跳过)/.test(suffix))return true
+        if(/^(?:换成|改成|改为|换为|替换成|替换为)/.test(suffix)&&/(?:把|将)[^，。！？；、\n]{0,10}$/.test(prefix))return true
+        from=index+name.length
+      }
+    })
+    if(matched)hit.push(item.id)
+  })
+  return [...new Set(hit)]
 }
 
 function requestedFoods(text=''){
@@ -137,7 +170,10 @@ function requestedTimeSlots(text='',requestedStops=[]){
 
 function parseConstraints(text='', locale='zh-CN'){
   const value=String(text).trim()
-  const dayMatch=value.match(/(\d+)\s*(天|日|day|days|يوم)/i)
+  // “第一天/第二天”是已有行程的序数日，不是本次出行的天数；先剔除再判断时长，
+  // 否则“第一天太赶了”会被误读成“只玩 1 天”，把调整后的整条行程压成一天。
+  const dayScan=value.replace(/第[一二三四五六七八九十\d]+天(?:上午|下午|晚上|中午|早上)?/g,'')
+  const dayMatch=dayScan.match(/(\d+)\s*(天|日|day|days|يوم)/i)
   const budgetMatch=value.match(/(?:预算|budget|ميزانية)[^\d]{0,6}(\d+)/i) || value.match(/(\d+)\s*元/)
   const peopleMatch=value.match(/(\d+)\s*(人|位|people|persons)/i)
   const chinesePeopleMatch=value.match(/([一二两三四五六七八九十])\s*(?:个人|位|人)/)
@@ -146,13 +182,13 @@ function parseConstraints(text='', locale='zh-CN'){
   const familyMatch=value.match(/一家\s*([一二两三四五六七八九十\d]+)\s*口/)
   const groupMatch=value.match(/(?:我们|咱们|一行|同行)?\s*([一二两三四五六七八九十\d]+)\s*(?:个|名)?\s*(?:人|大学生|学生|初中生|高中生|小学生|同学|游客)/)
   const ageMatch=value.match(/(\d+)\s*(岁|year|years|سنة)/i)
-  const chineseDays=/一周|一星期/.test(value)?7:/周末/.test(value)?2:/五天/.test(value)?5:/四天/.test(value)?4:/三天/.test(value)?3:/两天|二日/.test(value)?2:/一天|一日游|一日|当天来回/.test(value)?1:null
-  const wordDays=/\b(five|four|three|two|one)\s+days?\b/i.exec(value)
+  const chineseDays=/一周|一星期/.test(dayScan)?7:/周末/.test(dayScan)?2:/五天|五日/.test(dayScan)?5:/四天|四日/.test(dayScan)?4:/三天|三日/.test(dayScan)?3:/两天|二日|两日|两夜/.test(dayScan)?2:/一天|一日游|一日|当天来回/.test(dayScan)?1:null
+  const wordDays=/\b(five|four|three|two|one)\s+days?\b/i.exec(dayScan)
   const wordDayMap={one:1,two:2,three:3,four:4,five:5}
-  const arabicDays=/(خمسة|أربعة|ثلاثة|يومان|يومين|يوم واحد)/.exec(value)
+  const arabicDays=/(خمسة|أربعة|ثلاثة|يومان|يومين|يوم واحد)/.exec(dayScan)
   const arabicDayMap={'خمسة':5,'أربعة':4,'ثلاثة':3,'يومان':2,'يومين':2,'يوم واحد':1}
   const parsedEntities=parseTouristEntities(value)
-  const excludedStops=visitedAttractions(value)
+  const excludedStops=[...new Set(visitedAttractions(value).concat(negatedAttractions(value)))]
   const stops=[...new Set(requestedAttractions(value).concat(parsedEntities.destinationIds||[]))].filter(id=>!excludedStops.includes(id))
   // “丹顶鹤、麋鹿、条子泥怎么取舍 / 三个里挑两个 / 只选一个”是在让 AI 做减法：
   // 这些名字是候选，不是必须全部排进行程的硬约束；否则云端模型按车程取舍后会被本地校验误拒。
@@ -166,7 +202,8 @@ function parseConstraints(text='', locale='zh-CN'){
   if(halfDay)days=1
   // 只点名一个景区且没有说几天时，默认围绕该景区完成一日体验，
   // 不再擅自拼接第二座跨城景区。
-  if(!dayMatch&&!chineseDays&&!wordDays&&!arabicDays&&hardStops.length===1)days=1
+  const adjustmentContext=/第[一二三四五六七八九十\d]+天|换成|改成|改为|调整|删掉|去掉|少排/.test(value)
+  if(!dayMatch&&!chineseDays&&!wordDays&&!arabicDays&&hardStops.length===1&&!adjustmentContext)days=1
   const cityMentions=[
     {city:'盐城市区',words:['盐城市区','串场河','盐镇水街','中国海盐博物馆','新四军纪念馆','盐城市博物馆','大纵湖']},
     {city:'东台',words:['东台','条子泥','黄海湿地']},
@@ -238,7 +275,11 @@ function chooseRoute(c, adjustment=''){
   const easy=c.pace==='relaxed'||c.withElderly||/少走|老人|老年人|降低|less|easy/i.test(adjustment)
   const child=c.withChildren||/亲子|孩子|child|family/i.test(adjustment)
   let defaults=[]
-  if(c.experiences&&c.experiences.includes('entertainment'))defaults=c.city==='东台'?['shapotou','jinsha-island']:['shapotou','zhenbeibao','shahu']
+  if(c.cityLensPreset==='future')defaults=['green-lowcarbon-park','low-altitude-center','tongwei-solar-yancheng','yancheng-digital-park','digital-vision-base','shapotou','helan-mountain']
+  else if(c.cityLensPreset==='city')defaults=['yancheng-eco-tech-city','yancheng-digital-park','digital-vision-base','tongwei-solar-yancheng','yueda-kia-factory','xinlongli','european-street']
+  else if(c.cityLensPreset==='history')defaults=['xixia-tombs','ningxia-museum','zhenbeibao','shuidonggou','anfeng-ancient-town','zhuxi-ancient-town']
+  else if(c.cityLensPreset==='life')defaults=['nongmin-street','zhuxi-ancient-town','european-street','dayangwan','lanshan-park','zhulin-hotel']
+  else if(c.experiences&&c.experiences.includes('entertainment'))defaults=c.city==='东台'?['shapotou','jinsha-island']:['shapotou','zhenbeibao','shahu']
   else if(c.experiences&&c.experiences.includes('road_trip'))defaults=['66-highway','tengger-desert','shapotou','shahu']
   else if(c.experiences&&c.experiences.includes('desert'))defaults=['shapotou','tengger-desert','jinsha-island','tiange-lake']
   else if(c.experiences&&c.experiences.includes('water_wetland'))defaults=['shahu','tiange-lake','yellow-river-canyon','jinsha-island']
@@ -298,6 +339,11 @@ function reasonFor(attraction,c,locale){
   if(c.experiences&&c.experiences.includes('desert')&&['shapotou','tengger-desert','jinsha-island','tiange-lake'].includes(attraction.id))return `${name}对应盐城的湿地/滩涂体验，不把它替换成泛泛的城市景点；项目强度按体力现场调整。`
   if(c.experiences&&c.experiences.includes('water_wetland')&&['shahu','tiange-lake','yellow-river-canyon','jinsha-island'].includes(attraction.id))return `${name}回应你对湖泊、湿地或串场河水景的兴趣，适合放慢节奏观察水域生态。`
   if(c.experiences&&c.experiences.includes('sunset_night')&&['lanshan-park','yellow-river-canyon'].includes(attraction.id))return `${name}适合安排在傍晚，回应你想看落日/夜景的明确表达；日落时间和开放情况请以当天官方信息为准。`
+  const MODERN_INDUSTRY=['green-lowcarbon-park','digital-vision-base','yancheng-digital-park','yancheng-eco-tech-city','low-altitude-center','tongwei-solar-yancheng','yueda-kia-factory','yancheng-science-museum']
+  if(c.cityLensPreset==='future'&&MODERN_INDUSTRY.includes(attraction.id))return `${name}是盐城“未来与生态”的实景课堂：看绿色低碳、新能源、低空经济或数字经济怎样落到城市里；开放与预约以官方当日安排为准。`
+  if(c.cityLensPreset==='city'&&MODERN_INDUSTRY.includes(attraction.id))return `${name}把盐城的产业现场摆到你面前，能看到环保科技、智能制造或数字产业怎样运转；是否需要预约以官方当日安排为准。`
+  if(c.cityLensPreset==='life'&&['nongmin-street','zhuxi-ancient-town','european-street','dayangwan','lanshan-park','zhulin-hotel'].includes(attraction.id))return `${name}适合慢走、吃本地味道和拍照，把盐城的烟火气留在行程里。`
+  if(c.cityLensPreset==='history'&&['xixia-tombs','ningxia-museum','zhenbeibao','shuidonggou','anfeng-ancient-town','zhuxi-ancient-town'].includes(attraction.id))return `${name}接着“历史人文”这条线，把海盐、铁军或古镇记忆讲具体。`
   if(c.experiences&&c.experiences.includes('food_wine')&&attraction.id==='xige-winery')return `${name}把盐城黄海湿地地方物产作为地方产业文化体验，不把“美食”泛化成普通餐馆推荐。`
   if((c.withElderly||c.pace==='relaxed')&&attraction.suitableFor&&attraction.suitableFor.includes('老人'))return `${name}以室内参观为主，适合父母同行；当天减少其他点位，给休息留出余量。`
   if(c.withElderly||c.pace==='relaxed')return `把${name}作为当天主体验，不赶场，游览后留出充分休息时间。`
@@ -434,7 +480,7 @@ function planTrip(input, options={}){
       const extraFood=chooseFood(c,dayIndex,adjustment,3)
       items.push(foodItem('16:30',extraFood))
     }
-    const lanshan=dayIndex===0&&c.city==='盐城市区'&&!explicitDaytimeLanshan&&!explicitEveningStop?attractions.find(item=>item.id==='lanshan-park'):null
+    const lanshan=dayIndex===0&&c.city==='盐城市区'&&!explicitDaytimeLanshan&&!explicitEveningStop&&!(c.pace==='relaxed'||c.withElderly)?attractions.find(item=>item.id==='lanshan-park'):null
     if(explicitEveningStop){
       const transit=transitItem(explicitEveningStop,c,locale,originCity);transit.time='17:30';items.push(transit)
       items.push(attractionItem(explicitEveningStop,'18:30',locale,c))
@@ -475,10 +521,15 @@ function adjustTrip(previousPlan, instruction){
     dayOverrides:Object.assign({},prev.dayOverrides||{})
   })
   // 修订指令里的硬约束必须写回上一版，而不是把整份行程重新随机生成。
-  const explicitDays=text.match(/(?:变成|改成|改为|增加到|加至|总共|一共)\s*(\d+)\s*天/)
-  if(explicitDays)constraints.days=Math.min(Math.max(Number(explicitDays[1]),1),7)
+  const cnDays={一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7}
+  const explicitDays=text.match(/(?:变成|改成|改为|增加到|加至|总共|一共)\s*([一二两三四五六七\d]+)\s*天/)
+  if(explicitDays)constraints.days=Math.min(Math.max(Number(explicitDays[1])||cnDays[explicitDays[1]]||constraints.days||1,1),7)
   else if(/再加一天|增加一天|多玩一天|延长一天|多住一天/.test(text))constraints.days=Math.min((constraints.days||1)+1,7)
   else if(/减少一天|少一天/.test(text))constraints.days=Math.max((constraints.days||1)-1,1)
+  // 修订必须站在上一版真实点位上做增删，不能因为旧 constraints 没记全就换一组景点。
+  const priorIds=(previousPlan.days||[]).flatMap(day=>(day.items||[]).filter(item=>item&&item.type==='attraction').map(item=>item.id)).filter(Boolean)
+  if((!constraints.requestedStops||!constraints.requestedStops.length)&&priorIds.length)constraints.requestedStops=[...new Set(priorIds)]
+  if(/少排一个|少一个点|减一个点|删一个点/.test(text)&&constraints.requestedStops.length>1)constraints.requestedStops.pop()
   const budgetSet=text.match(/预算(?:提到|提高到|增加到|改成|改为|涨到|加到|调整到)?[^\d]{0,4}(\d+)/)
   if(budgetSet)constraints.budget=Number(budgetSet[1])
   if(/紧凑|多安排景点|多打卡|尽可能多/.test(text))constraints.pace='high'

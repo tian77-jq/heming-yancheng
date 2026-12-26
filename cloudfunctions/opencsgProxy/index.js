@@ -8,7 +8,7 @@
  * 环境变量（只配在微信云开发/云函数控制台，不写入仓库）：
  *   OPENCSG_BASE_URL   社区模型网关地址，例如 https://opencsg.com/aigateway/v1
  *   OPENCSG_API_KEY    社区发放的项目密钥（绑定项目主账号后获取，只配在云函数环境变量）
- *   OPENCSG_MODEL      本次要调用的模型 ID，例如 deepseek-v4.1-flash-1214
+ *   OPENCSG_MODEL      本次要调用的模型 ID，例如 qwen3.8-flash
  *   OPENCSG_CHAT_PATH  可选，默认 /v1/chat/completions；若 Base 已以 /v1 结尾会自动去重为 /chat/completions
  *   OPENCSG_TIMEOUT_MS 可选，默认 30000
  *

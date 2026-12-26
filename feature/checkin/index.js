@@ -3,6 +3,8 @@ const knowledge = require('../../knowledge/index')
 const checkinAI = require('../../utils/checkin-ai')
 const amapContext = require('../../utils/amap-location-context')
 const navigation = require('../../utils/navigation')
+const guideFallback = require('../utils/guide-fallback')
+const tripCart = require('../../utils/trip-cart')
 
 const STORAGE_KEY = 'yc_checkins_v1'
 const SAMPLES = [
@@ -56,14 +58,17 @@ Page({
     chatInput: '',
     chatLoading: false,
     suggestions: [],
+    manualGuides: [],
+    manualOpen: false,
     checkinCount: 0,
-    lastSource: ''
+    lastSource: '',
+    inCart: false
   },
 
   onLoad(options) {
     const opts = options || {}
     const rawId = opts.id || opts.landmarkId || opts.mapKey || 'xixia-tombs'
-    let guide = checkin.getGuide(rawId) || checkin.resolveGuideByText(rawId) || checkin.getGuide('xixia-tombs')
+    let guide = checkin.getGuide(rawId) || guideFallback.forId(rawId) || checkin.resolveGuideByText(rawId) || checkin.getGuide('xixia-tombs')
     this._guide = guide
     this._applyGuide(guide)
   },
@@ -78,6 +83,7 @@ Page({
       return { id: item.id, label: (g && g.shortName) || item.label, path: item.path }
     })
     const record = readCheckins()[guide.id] || {}
+    const manualGuides = (checkin.guideList() || []).slice(0, 12).map(item => ({ id: item.id, name: item.shortName || item.name }))
     this._agent = agent
     if (wx.setNavigationBarTitle) wx.setNavigationBarTitle({ title: '打卡 · ' + (guide.shortName || guide.name) })
     this.setData({
@@ -87,7 +93,9 @@ Page({
       amap,
       samples,
       checkinCount: Number(record.count) || 0,
-      suggestions: unique(guide.askSuggestions, 4)
+      suggestions: unique(guide.askSuggestions, 4),
+      manualGuides,
+      inCart: tripCart.has({ id: guide.id, type: 'attraction' })
     })
   },
 
@@ -143,15 +151,21 @@ Page({
   },
 
   _applyResult(result, filePath) {
-    const guide = result.guide || this._guide
+    const recognized = Boolean(result && result.recognized === true && result.guide && result.guide.id)
+    const guide = recognized ? result.guide : this._guide
     this._guide = guide
     this._applyGuide(guide)
-    const count = writeCheckin(guide.id)
+    // 只有真正识别出景点才记一次打卡；没认出照片时绝不增加打卡次数。
+    const count = recognized ? writeCheckin(guide.id) : (Number((readCheckins()[guide.id] || {}).count) || 0)
     const agent = this._agent
-    const greeting = `我是${agent.name}，${guide.shortName || guide.name}的讲解搭档。这张照片我已经看过了——想接着问哪一处？`
-    const firstHighlight = result.highlights && result.highlights[0] ? String(result.highlights[0]).split(/[：:]/)[0].slice(0, 14) : ''
+    const greeting = recognized
+      ? `我是${agent.name}，${guide.shortName || guide.name}的讲解搭档。这张照片我已经看过了——想接着问哪一处？`
+      : `这张照片我没认成景点，就不乱猜了，也没给你记打卡。可以换一张对着建筑、展项、动物或景区标牌再拍；也可以先问我${guide.shortName || guide.name}怎么玩。`
+    const firstHighlight = recognized && result.highlights && result.highlights[0] ? String(result.highlights[0]).split(/[：:]/)[0].slice(0, 14) : ''
     const highlightPrompt = firstHighlight ? `讲讲“${firstHighlight}”` : ''
-    const suggestions = unique([highlightPrompt].concat(guide.askSuggestions || []), 4)
+    const suggestions = recognized
+      ? unique([highlightPrompt].concat(guide.askSuggestions || []), 4)
+      : unique(guide.askSuggestions || [], 4)
     this.setData({
       status: 'done',
       photoPath: filePath,
@@ -167,8 +181,55 @@ Page({
   },
 
   retryPhoto() {
-    this.setData({ status: 'idle', photoPath: '', result: null, error: '', chatOpen: false, chatMessages: [], chatInput: '', chatLoading: false, lastSource: '' })
+    this.setData({ status: 'idle', photoPath: '', result: null, error: '', chatOpen: false, chatMessages: [], chatInput: '', chatLoading: false, lastSource: '', manualOpen: false })
     this._applyGuide(this._guide)
+  },
+
+  toggleManual() {
+    if (this.data.status === 'recognizing') return
+    const opening = !this.data.manualOpen
+    this.setData({ manualOpen: opening })
+    if (opening) setTimeout(() => { wx.pageScrollTo({ selector: '#manualPicker', duration: 220, fail: () => {} }) }, 80)
+  },
+
+  pickManual(e) {
+    const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : ''
+    const guide = id ? checkin.getGuide(id) : null
+    if (!guide || this.data.status === 'recognizing') return
+    this._guide = guide
+    this._applyGuide(guide)
+    const agent = this._agent
+    const count = writeCheckin(guide.id)
+    const spots = guide.spots || []
+    const result = {
+      source: 'manual',
+      guide,
+      attractionId: guide.id,
+      attractionName: guide.name,
+      recognized: true,
+      confidence: 'manual',
+      confidenceScore: 1,
+      lowConfidenceCandidate: '',
+      seen: [],
+      intro: `你手动确认了「${guide.name}」，已记为第 ${count} 次打卡。这张照片没有经过 AI 识别，下面的讲解来自本地景点资料。`,
+      highlights: spots.slice(0, 3).map(spot => spot.name),
+      photoTip: (spots[0] && spots[0].photoTip) || '拍照时把建筑、展项、动物或景区标牌放在画面中间，光线充足、对焦清楚再拍。',
+      elapsedMs: 0,
+      reason: ''
+    }
+    this.setData({
+      status: 'done',
+      photoPath: this.data.photoPath || guide.image,
+      result,
+      error: '',
+      checkinCount: count,
+      manualOpen: false,
+      chatOpen: true,
+      chatMessages: [{ role: 'assistant', text: `已帮你记为${guide.shortName || guide.name}打卡。想先听哪一处？`, source: 'manual' }],
+      suggestions: unique(guide.askSuggestions || [], 4),
+      lastSource: 'manual'
+    })
+    setTimeout(() => { wx.pageScrollTo({ selector: '#checkinResult', duration: 260, fail: () => wx.pageScrollTo({ scrollTop: 540, duration: 260 }) }) }, 80)
   },
 
   onInput(e) {
@@ -251,8 +312,13 @@ Page({
   goPlan() {
     const guide = this.data.guide
     if (!guide) return
-    const prompt = `我想去${guide.name}，请把它排进我的盐城行程，并说说顺路还能去哪`
-    navigation.openTrip({ mode: 'plan', prompt, query: prompt, source: 'checkin', autoStart: true })
+    tripCart.add({ id: guide.id, type: 'attraction', name: guide.name, source: 'checkin', image: guide.image })
+    this.setData({ inCart: true })
+    wx.showToast({ title: '已加入行程清单，可继续打卡', icon: 'success' })
+  },
+
+  goTripCart() {
+    navigation.openTrip({ mode: 'plan', query: '', autoStart: false, source: 'checkin-cart' })
   },
 
   goBack() {

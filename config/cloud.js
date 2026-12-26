@@ -10,11 +10,11 @@ module.exports={
   // 小程序端不持有密钥，经微信云托管容器服务 ai-proxy 调用（wx.cloud.callContainer）；
   // 云托管环境绑定本小程序（heming-yancheng），密钥只在该服务环境变量里，不进代码仓库/前端。
   cloudRun:{enabled:true,envId:'heming-yancheng-d6fo0a0c9a490843',serviceName:'ai-proxy',path:'/chat',timeoutMs:30000},
-  communityModel:{enabled:true,transport:'cloudrun',functionName:'opencsgProxy',serviceName:'ai-proxy',containerEnvId:'heming-yancheng-d6fo0a0c9a490843',path:'/chat',model:'deepseek-v4.1-flash-1214',timeoutMs:30000},
+  communityModel:{enabled:true,transport:'cloudrun',functionName:'opencsgProxy',serviceName:'ai-proxy',containerEnvId:'heming-yancheng-d6fo0a0c9a490843',path:'/chat',model:'qwen3.8-flash',timeoutMs:30000},
   providerCapabilities:{
     cloudbase:{provider:'cloudbase',model:'hy3',text:true,toolCalling:true,imageInput:true,reasoning:true,contextLimit:'provider-managed'},
     'coding-plan':{provider:'coding-plan',model:'Deepseek-v4-flash',text:true,toolCalling:true,imageInput:true,reasoning:true,contextLimit:200000},
-    opencsg:{provider:'opencsg',model:'deepseek-v4.1-flash-1214',text:true,toolCalling:true,imageInput:true,reasoning:true,contextLimit:'model-card-managed',gateway:'https://opencsg.com/aigateway/v1'}
+    opencsg:{provider:'opencsg',model:'qwen3.8-flash',text:true,toolCalling:true,imageInput:true,reasoning:true,contextLimit:'model-card-managed',gateway:'https://opencsg.com/aigateway/v1'}
   },
   textModelRealId:'',
   textModelEndpoint:'CloudBase AI.createModel',

@@ -31,7 +31,7 @@ App({
     currentTrip: safeStorage('hm_currentTrip',null),
     currentQuery: safeStorage('hm_currentQuery',''),
     userPreferences: safeStorage('hm_userPreferences',{}),
-    buildId: '20261224-heming-yancheng-v0.10.0'
+    buildId: '20261225-heming-yancheng-v0.16.0'
   },
   onLaunch() {
     this.globalData.currentLocale=i18nRuntime.initialize(this)

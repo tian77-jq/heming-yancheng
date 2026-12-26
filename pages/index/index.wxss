@@ -105,6 +105,29 @@
 .story-arrow{margin-top:auto;padding-top:18rpx;font-size:21rpx;font-weight:700;color:#1b6470}
 .home-note{margin:38rpx 12rpx 0;text-align:center;font-size:19rpx;line-height:1.7;color:#9a8b79}
 
+/* 城市观察视角 */
+.lens-section{margin-top:38rpx;padding:26rpx 0 24rpx;border-radius:34rpx;background:linear-gradient(155deg,#0e3b47 0%,#185764 58%,#2f7777 100%);color:#fff8e9;box-shadow:0 16rpx 34rpx rgba(12,49,58,.2);overflow:hidden}
+.lens-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18rpx;padding:0 26rpx 18rpx}
+.lens-head .section-kicker{color:#efca94}
+.lens-title{margin-top:7rpx;font-family:"Songti SC","STSong","SimSun",serif;font-size:36rpx;font-weight:900;line-height:1.35}
+.lens-note{flex:none;max-width:270rpx;text-align:right;font-size:19rpx;line-height:1.55;color:rgba(255,248,233,.72)}
+.lens-scroll{white-space:nowrap;padding:0 26rpx 6rpx}
+.lens-card{display:inline-flex;flex-direction:column;vertical-align:top;width:258rpx;min-height:214rpx;margin-right:14rpx;padding:20rpx;border-radius:24rpx;background:rgba(255,250,240,.1);border:2rpx solid rgba(255,246,230,.16);box-sizing:border-box;white-space:normal;transition:all .18s ease}
+.lens-card.active{background:#f7e7c9;color:#123c46;border-color:#f7e7c9;box-shadow:0 10rpx 22rpx rgba(3,25,31,.26)}
+.lens-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12rpx}
+.lens-mark{display:inline-flex;align-items:center;justify-content:center;width:42rpx;height:42rpx;border-radius:12rpx;background:rgba(244,210,153,.2);color:#f5d39f;font-family:"Songti SC","STSong","SimSun",serif;font-size:25rpx;font-weight:900}
+.lens-card.active .lens-mark{background:#16515e;color:#f8e2b9}
+.lens-active{font-size:16rpx;padding:4rpx 10rpx;border-radius:999rpx;background:#16515e;color:#f8e2b9;font-weight:700}
+.lens-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:29rpx;font-weight:900;line-height:1.35}
+.lens-desc{margin-top:9rpx;font-size:20rpx;line-height:1.55;color:rgba(255,248,233,.76)}
+.lens-card.active .lens-desc{color:#48636a}
+.lens-weight-box{margin:14rpx 26rpx 0;padding:16rpx 18rpx 14rpx;border-radius:20rpx;background:rgba(3,27,33,.28)}
+.lens-weight-title{font-size:19rpx;font-weight:700;color:#f2d5a7;letter-spacing:.5rpx}
+.lens-weights{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:11rpx}
+.lens-weight{display:inline-flex;align-items:baseline;gap:6rpx;padding:6rpx 12rpx;border-radius:999rpx;background:rgba(255,248,234,.1);font-size:21rpx;font-weight:800;color:#fff8ea}
+.lens-weight-label{font-size:18rpx;font-weight:500;color:rgba(255,248,234,.7)}
+.lens-foot{margin-top:11rpx;font-size:17rpx;line-height:1.5;color:rgba(255,248,234,.55)}
+
 /* 小屏与 RTL */
 @media (max-width:360px){.home-hero{height:820rpx}.hero-title{font-size:64rpx}.color-card{width:286rpx;height:400rpx}.ai-bento{padding:22rpx}.bento-note{display:none}}
 .home-page.rtl{text-align:right}

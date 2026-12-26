@@ -22,8 +22,15 @@ function itemScope(item){
 }
 
 function queryScope(question){
-  const value=String(question||'')
+  let value=String(question||'')
   const cross=CROSS_REGION_TERMS.test(value)
+  // 出发地/抵达地/住宿地只是行程起点，不是本轮目的地范围；
+  // 例如“从盐城市区出发去盐城玩两天”不能把范围锁死在市区，否则会误拒大丰/东台/射阳景点。
+  value=value
+    .replace(/(?:从|由|自)?[^，。,.；;？?]{1,12}(?:出发|动身|启程)/g,' ')
+    .replace(/(?:从|由|自)[^，。,.；;？?]{1,12}(?:过来|来盐城|到盐城|抵达盐城|前往盐城)/g,' ')
+    .replace(/(?:抵达|到达|先到|住在|住宿在|住进|落脚在|住在)[^，。,.；;？?]{1,10}/g,' ')
+    .replace(/(?:从|由)[^，。,.；;？?]{1,8}(?:坐|乘|开车|自驾|高铁|火车|飞机)[^，。,.；;？?]{0,10}(?:到|去)/g,' ')
   const city=YANCHENG_CITIES.find(name=>value.includes(name))
   return cross?'CROSS_REGION':city?`CITY:${city}`:IN_SCOPE
 }

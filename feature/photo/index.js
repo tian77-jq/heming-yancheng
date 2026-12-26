@@ -1,5 +1,5 @@
 const tracker=require('../../utils/tracker')
-const visionAgent=require('../utils/vision-agent')
+const visionAgent=require('../../utils/vision-agent')
 const tripAgent=require('../../utils/trip-agent')
 const aiOrchestrator=require('../../utils/ai-orchestrator')
 const {attractions,agents}=require('../../knowledge/index')
@@ -25,7 +25,5 @@ Page({
   },
   selectTopic(e){const item=attractions.find(x=>x.id===e.currentTarget.dataset.id);if(!item)return;const result={id:item.id,name:item.name[this.data.locale]||item.name['zh-CN'],confidence:null,culturalTags:item.tags,agentId:item.agentId,image:item.image,manual:true};this.setData({result,hasResult:true,error:'',explanation:null});aiOrchestrator.askPet(`请用萌宠方式讲解${result.name}`,this.data.locale,item.id).then(pet=>{if(!this.destroyed)this.setData({explanation:{agent:pet.agent,content:pet.answer,safetyNote:'实时信息请以官方最新公告为准。',source:pet.source}})});tracker.trackEvent('knowledge_topic_select',{page:'photo',itemId:item.id})},
   changeMode(e){if(!this.data.result)return;const explanation=tripAgent.explainKnowledge(this.data.result.id,e.currentTarget.dataset.mode,this.data.locale);this.setData({explanation});tracker.trackEvent('agent_explain',{page:'photo',itemId:this.data.result.id,mode:e.currentTarget.dataset.mode,agentId:explanation.agent.id})},
-  goTrip(){navigation.openTrip({prompt:'请把'+this.data.result.name+'加入我的盐城行程'})},
-  onShareAppMessage(){return {title:this.data.hasResult?`鹤鸣盐城：${this.data.result.name}萌宠讲解`:'拍一拍，认识盐城',path:'/feature/photo/index'}}
+  onShareAppMessage(){return {title:this.data.hasResult?`鹤鸣盐城：${this.data.result.name}萌宠讲解`:'拍一拍，认识盐城',path:'/pages/ip/index'}}
 })
-const navigation=require('../../utils/navigation')

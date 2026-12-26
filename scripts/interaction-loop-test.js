@@ -86,7 +86,7 @@ assert(tripWxss.includes('.trip-cart-card') && tripWxss.includes('.trip-cart-x')
 assert(tripJs.includes('openMemoryStar') && tripWxml.includes('workspace.createState.saved') && tripWxml.includes('openMemoryStar'), 'saved memory links to the star atlas')
 assert(immersiveJs.includes('tripCart.toggle') && immersiveJs.includes('planWithSelection') && immersiveJs.includes('clearSelection'), 'VR page toggles, clears and plans from the cart')
 assert(immersiveWxml.includes('selection-bar') && immersiveWxml.includes('ui.planSelection'), 'VR page renders the persistent selection bar')
-assert(ipJs.includes('tripCart.toggle'), 'discovery page toggles food into the same cart')
+assert(!ipJs.includes('tripCart') && !ipJs.includes('openTrip') && ipJs.includes('visionAgent.recognize'), 'discovery page stays a pure photo-recognition page with no route planning')
 assert(featurePages.includes('host-demo/index') && featurePages.includes('host-return/index'), 'host demo stays registered in subpackage')
 assert(!appJson.pages.some(page => page.includes('host-')), 'host demo pages stay out of main package budget')
 

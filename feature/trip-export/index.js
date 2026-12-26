@@ -13,7 +13,11 @@ function wrapByChars(text,maxChars){
 }
 function creditOf(item){
   const id=item.knowledgeId||item.id
-  const source=attractions.find(x=>x.id===id)||foods.find(x=>x.id===id)
+  let source=attractions.find(x=>x.id===id)||foods.find(x=>x.id===id)
+  if(!source){
+    const name=String(item.name||'').replace(/[（(].*?[）)]/g,'')
+    source=attractions.concat(foods).find(x=>{const n=(x.name&&x.name['zh-CN'])||'';return n&&(n.indexOf(name)>=0||name.indexOf(n.replace(/[（(].*?[）)]/g,''))>=0)})
+  }
   if(!source)return ''
   return source.imageCredit||''
 }
@@ -39,8 +43,13 @@ function buildText(ctx){
       if(item.reason)lines.push('  理由：'+item.reason)
       if(item.duration)lines.push('  停留：'+item.duration)
       if(item.amap){
-        lines.push(`  高德坐标：${item.amap.latitude}, ${item.amap.longitude}（距盐城站约 ${item.amap.fromStation.distanceKm} km / ${item.amap.fromStation.durationMin} 分钟，静态）`)
-        lines.push(`  高德定位：${item.amap.uri||amap.amapMarkerUrl(item.amap.spotId)||''}`)
+        if(item.amap.searchOnly){
+          lines.push(`  高德找店：${item.amap.searchKeyword||item.amap.short}（${item.amap.city||'盐城'}）——搜索当地店铺，查看地址、营业与导航`)
+          lines.push(`  高德搜索：${item.amap.uri||''}`)
+        }else{
+          lines.push(`  高德坐标：${item.amap.latitude}, ${item.amap.longitude}（距盐城站约 ${item.amap.fromStation.distanceKm} km / ${item.amap.fromStation.durationMin} 分钟，静态）`)
+          lines.push(`  高德定位：${item.amap.uri||amap.amapMarkerUrl(item.amap.spotId)||''}`)
+        }
       }
       const credit=creditOf(item)
       if(credit)lines.push('  图源：'+credit)
@@ -76,7 +85,7 @@ function buildPosterLines(ctx,days,credits){
       push(`${item.time||'弹性'} · ${item.name||''}（${typeLabel}）`,25,'#243b42',4)
       if(item.reason)push(item.reason,20,'#5c6d70',2)
       if(item.duration)push(`停留：${item.duration}`,19,'#5c6d70',2)
-      if(item.amap)push(`高德坐标 ${item.amap.latitude}, ${item.amap.longitude} · 距盐城站约 ${item.amap.fromStation.distanceKm}km/${item.amap.fromStation.durationMin}分钟（静态）`,18,'#2f6f77',10)
+      if(item.amap)push(item.amap.searchOnly?`高德找店：${item.amap.short}（${item.amap.city||'盐城'}）· 搜索链接见导出文本`:`高德坐标 ${item.amap.latitude}, ${item.amap.longitude} · 距盐城站约 ${item.amap.fromStation.distanceKm}km/${item.amap.fromStation.durationMin}分钟（静态）`,18,'#2f6f77',10)
     })
   })
   if(credits.length)push('实景图源：'+credits.join('；'),17,'#6b7c7f',10)
@@ -164,10 +173,14 @@ Page({
   },
   openAmap(e){
     const data=e&&e.currentTarget&&e.currentTarget.dataset||{}
-    const latitude=Number(data.lat),longitude=Number(data.lng),uri=String(data.uri||'')
-    if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){wx.showToast({title:'该点位暂无高德坐标',icon:'none'});return}
+    const name=String(data.name||'盐城点位'),uri=String(data.uri||'')
+    const searchOnly=String(data.search||'')==='1'||data.lat===undefined||data.lat===''||data.lat===null||data.lng===undefined||data.lng===''||data.lng===null
+    const copySearch=()=>{if(!uri){wx.showToast({title:'该点位暂无高德链接',icon:'none'});return}wx.setClipboardData({data:uri,success:()=>{if(wx.showModal)wx.showModal({title:'去高德搜索「'+name+'」',content:'搜索链接已复制。打开高德地图，把链接粘贴到搜索框，就能查看地址、营业时间和导航。',showCancel:false,confirmText:'知道了'});else wx.showToast({title:'已复制高德找店链接',icon:'none'})}})}
+    if(searchOnly){copySearch();return}
+    const latitude=Number(data.lat),longitude=Number(data.lng)
+    if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){copySearch();return}
     const fallback=()=>{if(uri&&wx.setClipboardData){wx.setClipboardData({data:uri,success:()=>wx.showToast({title:this.data.ui.amapFallback,icon:'none'})})}}
-    wx.openLocation({latitude,longitude,name:String(data.name||'盐城点位'),address:'盐城 · 高德坐标（2026-12-23 静态）',scale:14,fail:fallback})
+    wx.openLocation({latitude,longitude,name,address:'盐城 · 高德坐标（2026-12-23 静态）',scale:14,fail:fallback})
   },
   goBack(){wx.navigateBack({fail:()=>wx.switchTab({url:'/pages/index/index'})})},
   onShareAppMessage(){return {title:'鹤鸣盐城 · AI 行程卡',path:'/pages/trip/index'}}

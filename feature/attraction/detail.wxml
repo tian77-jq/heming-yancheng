@@ -1,16 +1,35 @@
 <view class="page" wx:if="{{item}}">
   <view class="hero">
-    <image class="cover" src="{{item.image}}" mode="aspectFill"></image>
+    <image class="cover" src="{{gallery[activePhoto].url}}" mode="aspectFill" bindtap="previewPhoto"></image>
     <view class="hero-mask"></view>
+    <view class="hero-count">{{activePhoto + 1}} / {{gallery.length}} 张实景</view>
     <view class="hero-copy">
       <view class="hero-kicker">YANCHENG · DESTINATION</view>
       <view class="title">{{item.name['zh-CN']}}</view>
       <view class="pill-row"><text class="tag light">{{item.city}}</text><text class="tag light" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text></view>
     </view>
   </view>
-  <view class="photo-credit">图源：{{item.imageCredit}} · 仅用于非商业竞赛展示</view>
+
+  <scroll-view class="thumb-strip" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view class="thumb-item {{index === activePhoto ? 'active' : ''}}" wx:for="{{gallery}}" wx:key="url" data-index="{{index}}" bindtap="selectPhoto">
+      <image class="thumb-img" src="{{item.url}}" mode="aspectFill"></image>
+    </view>
+  </scroll-view>
+  <view class="photo-credit">图源：{{activeCredit}} · 仅用于非商业竞赛展示；点大图可放大查看</view>
+
+  <view class="quick-actions">
+    <button class="quick-btn {{liked ? 'on' : ''}}" bindtap="toggleFavorite">{{liked ? '♥ 已收藏' : '♡ 收藏'}}</button>
+    <button class="quick-btn {{inCart ? 'on' : ''}}" bindtap="addToCart">{{inCart ? '✓ 已在行程清单' : '＋ 加入行程清单'}}</button>
+    <button class="quick-btn" bindtap="openCheckin">◉ 拍照打卡</button>
+  </view>
 
   <view class="content">
+    <view class="card gallery-note">
+      <view class="section-kicker">REAL SCENES · {{gallery.length}} 张实景</view>
+      <view class="section-title">先看多角度实景，再决定怎么逛</view>
+      <view class="muted">上方可左右切换或点缩略图看不同角度；每张图都标注来源，不做 3D 假景。</view>
+    </view>
+
     <view wx:if="{{guide}}" class="checkin-card">
       <view class="checkin-kicker"><text class="dot"></text>到了现场 · 拍照打卡</view>
       <view class="checkin-title">拍一张，让 AI 讲讲你眼前的{{guide.shortName || item.name['zh-CN']}}</view>
@@ -49,18 +68,44 @@
       <view class="muted">{{item.suitableText}}</view>
       <view class="label">行程提示</view>
       <view class="muted">{{item.tips}}</view>
+      <view class="label">资料与图片</view>
+      <view class="muted small">{{item.source}}</view>
     </view>
 
-    <view class="card agent-card">
-      <view class="agent-avatar">{{agent.avatar}}</view>
-      <view class="agent-copy">
-        <view class="section-title">{{agent.name}} · {{agent.role}}</view>
-        <view class="muted">我可以继续为你讲解这个目的地的故事、看点和行程建议。</view>
+    <view class="card ask-card">
+      <view class="ask-head">
+        <view class="agent-avatar">{{agent.avatar}}</view>
+        <view class="agent-copy">
+          <view class="section-title">{{agent.name}} · 现场 AI 讲解</view>
+          <view class="muted">问看点、故事、拍照机位或带老人孩子怎么走，都可以直接问。</view>
+        </view>
       </view>
+      <view class="ask-suggestions" wx:if="{{!chatMessages.length}}">
+        <view class="ask-chip" wx:for="{{suggestions}}" wx:key="*this" data-q="{{item}}" bindtap="tapSuggestion">{{item}}</view>
+      </view>
+      <scroll-view class="chat-list" scroll-y wx:if="{{chatMessages.length}}">
+        <view class="chat-msg {{item.role}}" wx:for="{{chatMessages}}" wx:key="id">
+          <view class="chat-role">{{item.role === 'ai' ? agent.name : '我'}}</view>
+          <view class="chat-bubble">{{item.text}}</view>
+        </view>
+        <view class="chat-msg ai" wx:if="{{chatLoading}}">
+          <view class="chat-role">{{agent.name}}</view>
+          <view class="chat-bubble loading">正在翻资料回答…</view>
+        </view>
+      </scroll-view>
+      <view class="ask-row">
+        <input class="ask-input" placeholder="问讲解员：几点开门？带老人怎么走？" value="{{chatInput}}" bindinput="onAskInput" confirm-type="send" bindconfirm="submitAsk" />
+        <button class="ask-send" bindtap="submitAsk" disabled="{{chatLoading}}">{{chatLoading ? '…' : '问 AI'}}</button>
+      </view>
+      <view class="ask-note">AI 依据场馆/目的地公开资料回答；票价、开放、演出与潮汐等实时信息以官方当日公告为准。</view>
     </view>
 
-    <button class="btn btn-full" bindtap="ask">把这里排进 AI 行程</button>
-    <button class="btn btn-secondary btn-full" bindtap="add">加入当前行程</button>
-    <button class="btn btn-secondary btn-full" bindtap="goHome">返回首页</button>
+    <view class="cart-card">
+      <view class="cart-title">{{inCart ? '✓ 已加入行程清单' : '先加入行程清单，不急着排路线'}}</view>
+      <view class="cart-desc">可以继续逛风物页、发现页，把想去的景点和想尝的味道都加进来；最后在行程页统一挑选、定天数，再让 AI 排。</view>
+      <button class="btn btn-full" wx:if="{{!inCart}}" bindtap="addToCart">加入行程清单</button>
+      <button class="btn btn-full" wx:if="{{inCart}}" bindtap="goTripCart">去行程页查看清单并规划 →</button>
+      <button class="btn btn-secondary btn-full" bindtap="goHome">返回首页</button>
+    </view>
   </view>
 </view>

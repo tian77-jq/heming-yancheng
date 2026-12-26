@@ -11,7 +11,7 @@
       <view class="hero-title"><view>把盐城</view><view>讲成一首<text>鹤鸣</text>。</view></view>
       <view class="hero-subtitle"><view>AI 行程规划 · 旅行手记</view><view>从黄海湿地的第一缕日出出发。</view></view>
       <view class="hero-actions">
-        <button class="hero-primary" bindtap="newTrip">让 AI 排一条路线<text>→</text></button>
+        <button class="hero-primary" bindtap="newTrip">先逛风物，再排路线<text>→</text></button>
         <button class="hero-secondary" bindtap="openJournal">写一篇盐城旅记</button>
       </view>
     </view>
@@ -30,6 +30,25 @@
         <view class="ai-entry-main"><view class="ai-entry-title">{{item.title}}</view><view class="ai-entry-copy">{{item.copy}}</view></view>
         <view class="ai-entry-arrow">↗</view>
       </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!locale || locale==='zh-CN'}}" class="lens-section">
+    <view class="lens-head">
+      <view><view class="section-kicker">YOUR LENS · AI 按你的兴趣讲</view><view class="lens-title">你想怎么看盐城？</view></view>
+      <view class="lens-note">选一个视角，之后每次行程讲解、景点拍照讲解都会按这个侧重点展开。</view>
+    </view>
+    <scroll-view scroll-x class="lens-scroll" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{lensPresets}}" wx:key="id" class="lens-card {{item.active?'active':''}}" data-id="{{item.id}}" bindtap="selectLens">
+        <view class="lens-card-top"><text class="lens-mark">{{item.mark}}</text><text wx:if="{{item.active}}" class="lens-active">当前视角</text></view>
+        <view class="lens-name">{{item.label}}</view>
+        <view class="lens-desc">{{item.desc}}</view>
+      </view>
+    </scroll-view>
+    <view class="lens-weight-box">
+      <view class="lens-weight-title">系统已按你的选择自动配权</view>
+      <view class="lens-weights"><text wx:for="{{lensWeights}}" wx:key="id" class="lens-weight"><text class="lens-weight-label">{{item.label}}</text>{{item.percent}}%</text></view>
+      <view class="lens-foot">权重是给 AI 的讲述侧重，正文仍由云端 AI 现场生成，不会套固定答案。</view>
     </view>
   </view>
 

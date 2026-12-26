@@ -9,7 +9,7 @@ cases.forEach(([value,scene],index)=>{
   const item=resolveSegment({id:value,name:value},index)
   if(!item.landmarkId||!item.sceneId||!item.sceneAsset)failures.push(`${value}: unresolved`)
   if(item.sceneAsset&&item.sceneAsset.scene!==scene)failures.push(`${value}: expected ${scene}, got ${item.sceneAsset.scene}`)
-  if(item.region!=='NINGXIA')failures.push(`${value}: wrong region`)
+  if(item.region!=='YANCHENG')failures.push(`${value}: wrong region`)
 })
 if(failures.length){console.error(JSON.stringify({pass:false,failures},null,2));process.exit(1)}
 console.log(JSON.stringify({pass:true,cases:cases.length,exactLandmarkCount:cases.length}))

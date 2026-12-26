@@ -245,6 +245,10 @@
       {
         "value": "vision-agent/README.md",
         "type": "file"
+      },
+      {
+        "value": "legacy_retired",
+        "type": "folder"
       }
     ],
     "include": []

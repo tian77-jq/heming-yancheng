@@ -25,16 +25,41 @@
       <text class="locale-chip {{locale===item.id?'active':''}}" wx:for="{{locales}}" wx:key="id" data-locale="{{item.id}}" bindtap="changeLocale">{{item.label}}</text>
     </view>
 
+    <view wx:if="{{locale==='zh-CN'}}" class="trip-lens-bar">
+      <view class="trip-lens-head"><text class="trip-lens-title">行程视角</text><text class="trip-lens-current">{{lensPresetLabel}}</text><text class="trip-lens-hint">AI 会按视角选点、排路线、讲深讲透</text></view>
+      <scroll-view scroll-x class="trip-lens-scroll" enhanced show-scrollbar="{{false}}">
+        <text class="trip-lens-chip {{item.id===lensPresetId?'active':''}}" wx:for="{{lensPresets}}" wx:key="id" data-id="{{item.id}}" bindtap="selectLens">{{item.mark}} · {{item.label}}</text>
+      </scroll-view>
+    </view>
+
     <view class="composer-card">
       <view class="composer-head"><view class="composer-title">{{isGuideMode?'想问什么？':'想去几天？和谁一起？'}}</view><view class="composer-hint">{{isGuideMode?'自由问，AI 直接答':'例如：两天，带父母，不想太累'}}</view></view>
       <textarea class="composer-input {{isRtl?'rtl-text':''}}" value="{{prompt}}" maxlength="240" auto-height placeholder="{{isGuideMode?localeText.askPlaceholder:localeText.placeholder}}" bindinput="inputPrompt"></textarea>
       <view class="composer-foot"><button class="generate-btn" data-prompt="{{prompt}}" loading="{{loading}}" disabled="{{loading}}" bindtap="generate"><text>{{isGuideMode?'让 AI 讲解':'生成我的行程'}}</text><text class="generate-arrow">→</text></button></view>
     </view>
 
+    <view wx:if="{{!hasPlan && !loading && !petAnswer && !addedItems.length && locale==='zh-CN'}}" class="browse-first-card">
+      <view class="browse-first-kicker">先挑再排 · BROWSE FIRST</view>
+      <view class="browse-first-title">先把想去的景点和美食加进清单</view>
+      <view class="browse-first-copy">看过实景、选好味道，再让 AI 按清单排路线。它会为已选点位匹配车程、停留时间和用餐时段，图片也会跟着行程出现。</view>
+      <button class="browse-first-btn" bindtap="goBrowse">去盐·风物挑一挑 →</button>
+    </view>
+
     <view wx:if="{{addedItems.length && workspace.activePanel==='trip' && !loading}}" class="trip-cart-card">
-      <view class="trip-cart-head"><text class="trip-cart-title">{{localeText.selectedTitle}} · {{addedItems.length}}</text><text class="trip-cart-clear" bindtap="clearAddedItems">{{localeText.selectedClear}}</text></view>
-      <scroll-view scroll-x="true" class="trip-cart-scroll"><view class="trip-cart-chip" wx:for="{{addedItems}}" wx:key="id"><text>{{item.name}}</text><text class="trip-cart-x" data-id="{{item.id}}" data-type="{{item.type}}" catchtap="removeAddedItem">×</text></view></scroll-view>
-      <view class="trip-cart-foot"><text class="trip-cart-hint">{{localeText.selectedHint}}</text><button class="trip-cart-plan" bindtap="planSelected">{{localeText.selectedPlan}} →</button></view>
+      <view class="trip-cart-head">
+        <view><text class="trip-cart-title">{{localeText.selectedTitle}} · {{addedItems.length}}</text><text class="trip-cart-sub">已勾选 {{selectedCount}} 处，点一下可排除/恢复</text></view>
+        <text class="trip-cart-clear" bindtap="clearAddedItems">{{localeText.selectedClear}}</text>
+      </view>
+      <view class="trip-cart-list">
+        <view class="trip-cart-row {{item.selected === false ? 'off' : ''}}" wx:for="{{addedItems}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="toggleCartItem">
+          <image class="trip-cart-thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="trip-cart-heart"><view class="trip-cart-name">{{item.name}}</view><view class="trip-cart-meta">{{item.type==='food'?'盐城味道':'景点 / 街区'}} · {{item.selected===false?'不纳入本次':'纳入本次'}}</view></view>
+          <view class="trip-cart-check {{item.selected!==false?'on':''}}">{{item.selected!==false?'✓':'＋'}}</view>
+          <text class="trip-cart-x" data-id="{{item.id}}" data-type="{{item.type}}" catchtap="removeAddedItem">×</text>
+        </view>
+      </view>
+      <view class="trip-cart-days"><text class="trip-cart-days-label">这次玩几天？</text><text class="trip-cart-day {{item===cartDays?'active':''}}" wx:for="{{cartDayOptions}}" wx:key="*this" data-days="{{item}}" bindtap="chooseCartDays">{{item}}</text></view>
+      <view class="trip-cart-foot"><text class="trip-cart-hint">AI 会按你勾选的 {{selectedCount}} 处地点匹配车程、停留时间与吃饭，优先排进 {{cartDays}} 行程，图片随路线出现。</text><button class="trip-cart-plan" bindtap="planSelected">{{localeText.selectedPlan}} →</button></view>
     </view>
 
     <view wx:if="{{!hasPlan && !loading && !petAnswer && locale==='zh-CN'}}" class="route-gallery">
@@ -75,7 +100,7 @@
     <view wx:if="{{regionalOptions.length && !loading}}" class="option-card"><view class="option-title">{{localeText.regionTitle}}</view><view class="option-copy">{{localeText.verifiedOnly}}</view><view class="option-row"><text wx:for="{{regionalOptions}}" wx:key="id" data-prompt="{{item.prompt}}" bindtap="chooseRegional">{{item.label}}</text></view></view>
 
     <view wx:if="{{petAnswer && !loading}}" id="petAnswerCard" class="pet-answer-card">
-      <view class="answer-head"><view class="source-badge">{{petAnswer.source==='cloud'?localeText.sourceHunyuan:localeText.sourceKnowledge}}</view><view class="answer-ai-mark">AI 讲解</view></view>
+      <view class="answer-head"><view class="source-badge">{{petAnswer.source==='cloud'?localeText.sourceHunyuan:localeText.sourceKnowledge}}</view><view class="answer-head-right"><view wx:if="{{petAnswer.executionScore !== undefined}}" class="execution-badge">执行度 {{petAnswer.executionScore}}</view><view class="answer-ai-mark">AI 讲解</view></view></view>
       <view wx:if="{{petAnswer.characterProfile}}" class="avatar-hero state-{{petAnswer.avatarState||'IDLE'}}"><image src="{{petAnswer.characterProfile.image}}" mode="aspectFill"></image><view class="avatar-identity"><view class="pet-answer-title">{{petAnswer.characterProfile.name}} · {{petAnswer.characterProfile.role}}</view><view class="avatar-status-chip">◉ 字幕讲解模式</view></view></view>
       <view wx:if="{{petAnswer.speakText}}" class="speak-heading">{{petAnswer.characterProfile.name}}说</view>
       <view wx:if="{{petAnswer.speakText}}" class="speak-copy">{{petAnswer.speakText}}</view>
@@ -83,6 +108,7 @@
       <view wx:if="{{showFullAnswer}}" class="pet-answer-copy">{{petAnswer.answerText || petAnswer.answer}}</view>
       <view wx:if="{{petAnswer.sources && petAnswer.sources.length}}" class="answer-sources"><view class="answer-sources-title">可核对来源</view><view wx:for="{{petAnswer.sources}}" wx:key="url" class="answer-source-item">{{item.publisher}}{{item.date?' · '+item.date:''}}｜{{item.title}}</view></view>
       <view class="avatar-actions"><button bindtap="speakAnswer">{{petAnswer.avatarState==='SPEAKING'?'■ 停止':'▶ 听讲解'}}</button></view>
+      <view wx:if="{{petAnswer.mapActions && petAnswer.mapActions.length}}" class="answer-map-actions"><button wx:for="{{petAnswer.mapActions}}" wx:key="url" data-index="{{index}}" bindtap="openAnswerMap">{{item.label}} →</button></view>
       <view class="ai-label">{{localeText.aiContent}}</view>
       <image wx:if="{{petAnswer.visual && petAnswer.visual.image}}" class="answer-visual" src="{{petAnswer.visual.image}}" mode="aspectFill"></image>
       <view wx:if="{{petAnswer.visual}}" class="vision-source {{petAnswer.visual.source}}">{{petAnswer.visual.label}}</view>
@@ -121,7 +147,7 @@
       <view class="summary-card">
         <view class="summary-label">{{localeText.itinerary}}</view>
         <view class="summary-title">{{plan.summary}}</view>
-        <view class="summary-badges"><view class="source-badge">{{plan.aiSource==='cloud'?localeText.sourceHunyuan:plan.aiSourceLabel}}</view><button class="avatar-plan-btn" bindtap="speakPlan"><text>♪</text><text>{{localeText.listenPlan}}</text></button></view>
+        <view class="summary-badges"><view class="source-badge">{{plan.aiSource==='cloud'?localeText.sourceHunyuan:plan.aiSourceLabel}}</view><view wx:if="{{plan.feasibility && plan.feasibility.executionScore !== undefined}}" class="execution-badge">执行度 {{plan.feasibility.executionScore}}分 · {{plan.feasibility.executionGrade}}</view><button class="avatar-plan-btn" bindtap="speakPlan"><text>♪</text><text>{{localeText.listenPlan}}</text></button></view>
         <view class="constraint-row"><text>{{plan.constraints.days}} {{localeText.day}}</text><text>{{plan.cityLabel}}</text><text>{{plan.constraints.pace==='relaxed'?localeText.relaxedPace:localeText.balancedPace}}</text><text wx:if="{{plan.constraints.budget}}">{{localeText.budget}} {{plan.constraints.budget}}</text></view>
         <view class="plan-export-row"><button class="export-btn" bindtap="openExport">{{localeText.exportPlan}} <text>→</text></button><text class="export-hint">{{localeText.exportHint}}</text></view>
         <view wx:if="{{planAvatar}}" class="plan-avatar-caption"><image src="{{planAvatar.characterProfile.image}}" mode="aspectFill"></image><view>{{planAvatar.speakText}}<view class="avatar-status">{{localeText.aiContent}}</view></view><button class="ghost" bindtap="stopPlan">{{localeText.stop}}</button></view>
@@ -149,8 +175,8 @@
                 <view class="item-memory-body"><text class="item-memory-hook">{{planItem.memory.hook}}</text><text class="item-memory-line">{{planItem.memory.line}}</text></view>
               </view>
               <view class="item-reason">{{planItem.reason}}</view>
-              <view class="item-meta"><text>{{planItem.duration}}</text><text wx:if="{{planItem.memory}}" class="item-memory-btn" data-id="{{planItem.id}}" data-memory="1" catchtap="explainMemory">✦ 三句话记住</text><text class="item-tap">点开听 AI 讲解 →</text></view>
-              <view wx:if="{{planItem.amap}}" class="item-amap" data-lat="{{planItem.amap.latitude}}" data-lng="{{planItem.amap.longitude}}" data-name="{{planItem.amap.short}}" data-uri="{{planItem.amap.uri}}" catchtap="openAmapLocation"><view class="item-amap-main"><text class="item-amap-pin">◎ {{planItem.amap.short}}</text><text class="item-amap-meta">距盐城站约 {{planItem.amap.fromStation.distanceKm}} km / {{planItem.amap.fromStation.durationMin}} 分钟（静态参考）</text></view><text class="item-amap-link">{{localeText.amapOpen}} →</text></view>
+              <view class="item-meta"><text>{{planItem.duration}}</text><text wx:if="{{planItem.memory}}" class="item-memory-btn" data-id="{{planItem.id}}" data-memory="1" catchtap="explainMemory">✦ 三句话记住</text><text class="item-tap">点开看 AI 讲解 →</text></view>
+              <view wx:if="{{planItem.amap}}" class="item-amap" data-lat="{{planItem.amap.latitude}}" data-lng="{{planItem.amap.longitude}}" data-search="{{planItem.amap.searchOnly?'1':'0'}}" data-name="{{planItem.amap.short}}" data-uri="{{planItem.amap.uri}}" catchtap="openAmapLocation"><view class="item-amap-main"><text class="item-amap-pin">◎ {{planItem.amap.short}}</text><text wx:if="{{planItem.amap.searchOnly}}" class="item-amap-meta">{{planItem.amap.note}}</text><text wx:else class="item-amap-meta">距盐城站约 {{planItem.amap.fromStation.distanceKm}} km / {{planItem.amap.fromStation.durationMin}} 分钟（静态参考）</text></view><text class="item-amap-link">{{planItem.amap.searchOnly?(planItem.type==='food'?'高德找店':'高德搜索'):localeText.amapOpen}} →</text></view>
             </view>
           </view>
         </view>

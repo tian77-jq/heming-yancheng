@@ -609,6 +609,17 @@ const foods = [
   }
 ]
 
+// 2026-12-25 扩充：现代文旅、美食街与更多在地味道；为已有条目补多角度实景图。
+const expansion = require('./expansion')
+expansion.extraAttractions.forEach(item => { if (!attractions.some(x => x.id === item.id)) attractions.push(item) })
+expansion.extraFoods.forEach(item => { if (!foods.some(x => x.id === item.id)) foods.push(item) })
+attractions.concat(foods).forEach(item => {
+  const patch = expansion.existingAttractionPatches[item.id] || expansion.existingFoodPatches[item.id]
+  if (patch) Object.assign(item, patch)
+  const photos = expansion.existingAttractionPhotos[item.id] || expansion.existingFoodPhotos[item.id] || item.photos || []
+  item.photos = Array.isArray(photos) ? photos : []
+})
+
 const cultureAttractionIds=["xixia-tombs","helan-rock-painting","zhenbeibao","shuidonggou","ningxia-museum","lanshan-park"]
 attractions.forEach(item=>{if(cultureAttractionIds.indexOf(item.id)>=0)item.agentId='camel'})
 

@@ -9,14 +9,14 @@ const cases=[
   {input:'第一次来盐城，规划一下',intent:'TRIP_PLANNING_NEEDS_DURATION',days:null},
   {input:'第一次来盐城玩两天',intent:'TRIP_PLANNING',days:2,city:null},
   {input:'盐城市区晚上去哪玩',intent:'NIGHT_TRAVEL'},
-  {input:'少走一点',intent:'ADJUST_TRIP'},
+  {input:'少走一点',intent:'ADJUST_TRIP',hasPlan:true},
   {input:'盐城八大碗有什么值得了解和注意的',intent:'FOOD_QA'},
   {input:'北方民族大学牛不牛逼',intent:'GENERAL_DISCOVERY'},
   {input:'北京大学厉不厉害',intent:'OUT_OF_DOMAIN'},
 ]
 
 const results=cases.map(item=>{
-  const routing=responseModeRouter(item.input,false)
+  const routing=responseModeRouter(item.input,!!item.hasPlan)
   const constraints=parseConstraints(item.input)
   if(item.intent==='TRIP_PLANNING'&&item.city===null){
     assert.strictEqual(routing.intent,'TRIP_PLANNING',item.input)

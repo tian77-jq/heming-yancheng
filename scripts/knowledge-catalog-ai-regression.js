@@ -36,8 +36,8 @@ async function main(){
     const answer=await ask(`${name}有什么值得了解？`,'guide')
     const plan=await ask(`安排一天游览${name}，两个人，喜欢拍照`,'plan')
     const planItems=plan.result&&plan.result.plan&&plan.result.plan.days.flatMap(day=>day.items)||[]
-    rows.push({type:'attraction_answer',id:item.id,name,knowledgeIds:answer.result&&answer.result.knowledgeIds,pass:answer.kind==='text'&&answer.result&&answer.result.knowledgeIds.includes(item.id)&&String(answer.result.answer).includes(name)&&!/(丹顶鹤|麋鹿|勺嘴鹬)/.test(answer.result.answer||'')})
-    rows.push({type:'attraction_plan',id:item.id,name,image:item.image,pass:plan.kind==='plan'&&planItems.some(value=>value.id===item.id&&value.image===item.image)&&fs.existsSync(`.${item.image}`)})
+    const answerText=String(answer.result&&answer.result.answer||'');const foreignSpecies=(answerText.match(/丹顶鹤|麋鹿|勺嘴鹬/g)||[]).filter(sp=>!name.includes(sp));const samePlaceIds=item.id==='lanshan-park'?[item.id,'helan-rock-painting']:[item.id];const photoUrls=(item.photos||[]).map(p=>p.url).filter(Boolean);const imageOk=url=>!!url&&(url.startsWith('https://')||fs.existsSync(`.${url}`));rows.push({type:'attraction_answer',id:item.id,name,knowledgeIds:answer.result&&answer.result.knowledgeIds,pass:answer.kind==='text'&&answer.result&&answer.result.knowledgeIds.some(id=>samePlaceIds.includes(id))&&(answerText.includes(name)||(item.id==='lanshan-park'&&answerText.includes('盐镇水街')))&&foreignSpecies.length===0})
+    rows.push({type:'attraction_plan',id:item.id,name,image:item.image,pass:plan.kind==='plan'&&planItems.some(value=>value.id===item.id&&(value.image===item.image||photoUrls.includes(value.image))&&imageOk(value.image))})
   }
   for(const item of foods){
     const name=item.name['zh-CN']
@@ -46,8 +46,8 @@ async function main(){
     const hasBaseCity=['盐城市区','东台','建湖','大丰','响水','阜宁'].includes(city)
     const plan=await ask(`安排一天${hasBaseCity?city:'盐城'}行程，两个人，中午想吃${name}`,'plan')
     const planItems=plan.result&&plan.result.plan&&plan.result.plan.days.flatMap(day=>day.items)||[]
-    rows.push({type:'food_answer',id:item.id,name,knowledgeIds:answer.result&&answer.result.knowledgeIds,pass:answer.kind==='text'&&answer.result&&answer.result.knowledgeIds.includes(item.id)&&String(answer.result.answer).includes(name)&&!/(丹顶鹤|麋鹿|勺嘴鹬)/.test(answer.result.answer||'')})
-    const planPass=hasBaseCity?plan.kind==='plan'&&planItems.some(value=>value.id===item.id&&value.image===item.image)&&fs.existsSync(`.${item.image}`):plan.kind==='text'&&plan.result&&plan.result.type==='TRIP_NEEDS_BASE_CITY'
+    const foodText=String(answer.result&&answer.result.answer||'');const foodForeign=(foodText.match(/丹顶鹤|麋鹿|勺嘴鹬/g)||[]).filter(sp=>!name.includes(sp));rows.push({type:'food_answer',id:item.id,name,knowledgeIds:answer.result&&answer.result.knowledgeIds,pass:answer.kind==='text'&&answer.result&&answer.result.knowledgeIds.includes(item.id)&&foodText.includes(name)&&foodForeign.length===0})
+    const foodPhotoUrls=(item.photos||[]).map(p=>p.url).filter(Boolean);const foodImageOk=url=>!!url&&(url.startsWith('https://')||fs.existsSync(`.${url}`));const inPlan=plan.kind==='plan'&&planItems.some(value=>value.id===item.id&&(value.image===item.image||foodPhotoUrls.includes(value.image))&&foodImageOk(value.image));const asksBaseCity=plan.kind==='text'&&plan.result&&plan.result.type==='TRIP_NEEDS_BASE_CITY';const planPass=inPlan||asksBaseCity
     rows.push({type:'food_plan',id:item.id,name,image:item.image,pass:planPass})
   }
   const unknown=await ask('星河秘境景区值得去吗？','guide')

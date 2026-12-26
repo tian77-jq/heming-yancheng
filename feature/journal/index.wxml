@@ -1,21 +1,38 @@
 <view class="journal-page">
   <view class="journal-hero">
-    <view class="journal-hero-mark">记</view>
-    <view class="journal-kicker">AI TRAVEL JOURNAL · 盐城旅记</view>
-    <view class="journal-title"><view>把盐城，</view><view>写成一段旅记。</view></view>
-    <view class="journal-sub">选几张路上的照片，写下当时的心情与同行的人。AI 会替你总结这趟旅程的心得，再送上一段盐城给你的祝福。</view>
-    <view class="journal-hero-meta"><text>{{today}}</text><text>鹤鸣盐城 · AI 旅行手账</text></view>
+    <image class="journal-hero-bg" src="/assets/thumbs/scenic-collab/yancheng_shuijie.jpg" mode="aspectFill"></image>
+    <view class="journal-hero-shade"></view>
+    <view class="journal-hero-inner">
+      <view class="journal-hero-top">
+        <view class="journal-kicker"><text class="journal-kicker-dot"></text>AI TRAVEL JOURNAL · 盐城旅记</view>
+        <view class="journal-stamp"><text>盐城</text><small>YANCHENG</small></view>
+      </view>
+      <view class="journal-title"><view>把盐城，</view><view>写成一段旅记。</view></view>
+      <view class="journal-sub">选几张路上的照片，写下当时的心情与同行的人。AI 会替你总结这趟旅程，再送上一段盐城给你的祝福。</view>
+      <view class="journal-hero-meta"><text class="journal-date">{{today}}</text><text>鹤鸣盐城 · AI 旅行手账</text></view>
+    </view>
   </view>
 
-  <view class="journal-card">
-    <view class="journal-card-head"><view class="journal-step">01</view><view><view class="journal-card-title">放入这趟旅行的照片</view><view class="journal-card-note">最多 3 张 · 照片只在本机用于记录与排版</view></view></view>
-    <view class="photo-grid">
+  <view class="journal-card journal-photo-card">
+    <view class="journal-card-head">
+      <view class="journal-step">01</view>
+      <view class="journal-card-head-copy"><view class="journal-card-title">放入这趟旅行的照片</view><view class="journal-card-note">最多 3 张 · 照片只在本机用于记录与排版</view></view>
+      <view class="photo-count-pill">{{photoCount}} / 3</view>
+    </view>
+    <view class="photo-tray {{photoCount ? 'has-photos' : 'is-empty'}}">
       <view class="photo-tile" wx:for="{{imagePaths}}" wx:key="*this" data-index="{{index}}" bindtap="removePhoto">
         <image src="{{item}}" mode="aspectFill"></image>
         <view class="photo-remove">×</view>
       </view>
-      <view wx:if="{{imagePaths.length<3}}" class="photo-add" bindtap="choosePhotos"><text>＋</text><view>添加照片</view><small>{{imagePaths.length}} / 3</small></view>
+      <view wx:if="{{canAddPhoto}}" class="photo-add {{photoCount === 0 ? 'photo-add-wide' : ''}}" bindtap="choosePhotos">
+        <view class="photo-add-icon">＋</view>
+        <view class="photo-add-copy">
+          <text class="photo-add-title">{{photoCount === 0 ? '添加第一张旅行照片' : '添加照片'}}</text>
+          <text class="photo-add-sub">{{photoCount === 0 ? '拍下眼前的盐城，或从相册选 · 最多 3 张' : '最多 3 张'}}</text>
+        </view>
+      </view>
     </view>
+    <view class="photo-foot" wx:if="{{photoCount}}"><text>轻点照片可移除</text><text>已选 {{photoCount}} 张</text></view>
   </view>
 
   <view class="journal-card">
@@ -49,5 +66,5 @@
   </view>
 
   <view class="journal-route-card" bindtap="goTrip"><view><view class="journal-route-kicker">NEXT STOP</view><view class="journal-route-title">还想再去盐城走走？</view></view><text>让 AI 排一条新路线 →</text></view>
-  <view class="journal-policy">AI 生成的旅记属于你的个人旅行记录；实景照片版权归原作者与原发布机构所有，本页面仅用于非商业竞赛展示。</view>
+  <view class="journal-policy">AI 生成的旅记属于你的个人旅行记录；封面为盐镇水街实景，实景照片版权归原作者与原发布机构所有，本页面仅用于非商业竞赛展示。</view>
 </view>

@@ -8,6 +8,7 @@ const COLORS = {
   flower: { short: '彩', tag: '彩色花海' },
   night: { short: '夜', tag: '夜色灯火' },
   all: { short: '四色', tag: '四色盐城' },
+  future: { short: '新', tag: '未来产业' },
   taste: { short: '味', tag: '味觉记忆' }
 }
 
@@ -116,6 +117,132 @@ const MEMORY = {
     hook: '把水街留到傍晚，看灯亮起来',
     line: '红灯笼、石桥、画舫倒影，是盐城最容易被记住的夜景；免费逛，晚间错峰。',
     char: '夜'
+  },
+  'green-lowcarbon-park': {
+    keyword: '低碳沙盘',
+    color: 'future',
+    hook: '风、光、氢、储，一块沙盘看懂绿色未来',
+    line: '先看“风、光、氢、储、智、海、农”数字沙盘，再体验低碳步行者和碳足迹互动；参观以园区开放日或预约为准。',
+    char: '碳'
+  },
+  'digital-vision-base': {
+    keyword: '数字人',
+    color: 'future',
+    hook: '3分钟生成一个数字人，MR里走进画中',
+    line: '在盐城数谷看AI短视频车间、XR拍摄和MR艺术漫游；体验项目以基地当日预约和接待安排为准。',
+    char: '数'
+  },
+  'yancheng-digital-park': {
+    keyword: '算力',
+    color: 'future',
+    hook: '东数绿算，楼宇里藏着城市的大脑',
+    line: '看数梦小镇与研发楼群的天际线，知道大数据、人工智能和机器人产业在盐城哪里集聚；办公区不对外开放。',
+    char: '算'
+  },
+  'yancheng-eco-tech-city': {
+    keyword: '环保城',
+    color: 'future',
+    hook: '把烟气、污水和固废变成一门产业',
+    line: '盐城环保科技城聚焦烟气治理、水处理、土壤修复和固废资源化；先去园区公共区域或预约开放活动，不闯企业厂区。',
+    char: '环'
+  },
+  'low-altitude-center': {
+    keyword: '低空',
+    color: 'future',
+    hook: '无人机从展厅起飞，城市多了一双天眼',
+    line: '在盐城市低空飞行服务中心看调度大屏和应急/巡检/植保场景；模拟飞行和实操以预约及现场空域、天气安排为准。',
+    char: '飞'
+  },
+  'tongwei-solar-yancheng': {
+    keyword: '光伏',
+    color: 'future',
+    hook: '一块电池板，从5G工厂走向零碳',
+    line: '通威太阳能科技盐城基地用5G产线、AGV小车和AOI视觉检测生产光伏组件；厂区参观须通过官方开放日或科普研学预约。',
+    char: '光'
+  },
+  'yueda-kia-factory': {
+    keyword: '智造',
+    color: 'future',
+    hook: '机器人手臂起落，一辆车从钢板变成整车',
+    line: '悦达起亚盐城智能智造工厂的冲压、焊装、涂装、总装车间展示汽车智造流程；参观须经企业或研学团队预约，不自行进入厂区。',
+    char: '车'
+  },
+  'yancheng-science-museum': {
+    keyword: '科技馆',
+    color: 'future',
+    hook: '在“湿地与海洋”里，把候鸟和滩涂玩明白',
+    line: '盐城科技馆适合亲子研学和雨天室内备选；常设展厅、闭馆日和预约方式以科技馆官方公告为准。',
+    char: '科'
+  },
+  dayangwan: {
+    keyword: '登瀛阁',
+    color: 'flower',
+    hook: '登高看湾，春天再看一场樱花',
+    line: '大洋湾适合半日慢游：登瀛阁看水湾、春季看樱花，长乐水世界与唐渎里按季节和当日公告开放。',
+    char: '湾'
+  },
+  'european-street': {
+    keyword: '欧风街',
+    color: 'night',
+    hook: '钟楼、湖面和盐立方，把夜晚点亮',
+    line: '傍晚到聚龙湖畔的欧风花街，顺着水岸看钟楼和灯光，再连逛串场之眼；游船与店铺营业以当日为准。',
+    char: '街'
+  },
+  'zhuxi-ancient-town': {
+    keyword: '珠溪桥',
+    color: 'night',
+    hook: '青石板与水巷，古镇夜色慢慢走',
+    line: '珠溪古镇适合傍晚到夜里逛：珠溪桥、水巷和文昌阁亮灯后更有画面；演艺与展馆开放以景区公告为准。',
+    char: '镇'
+  },
+  'huanghai-forest': {
+    keyword: '水杉',
+    color: 'wetland',
+    hook: '坐小火车钻进黄海边的森林',
+    line: '黄海森林公园看水杉林、观鸟塔和湿地长廊；园内交通与项目开放以景区当日公告为准。',
+    char: '林'
+  },
+  xinlongli: {
+    keyword: '新弄里',
+    color: 'night',
+    hook: '老盐仓改成的街区，晚上最热闹',
+    line: '新弄里适合晚饭后逛：老建筑、餐饮和夜间灯光连成一片，店铺营业时间以现场为准。',
+    char: '弄'
+  },
+  'zhulin-hotel': {
+    keyword: '老盐栈',
+    color: 'night',
+    hook: '竹林大饭店里藏着一座民俗博物馆',
+    line: '竹林大饭店（盐城民俗博物馆）把老盐城生活场景装进一栋楼；参观与餐饮营业以现场公告为准。',
+    char: '俗'
+  },
+  'nongmin-street': {
+    keyword: '夜宵',
+    color: 'taste',
+    hook: '榆河路的灯一亮，盐城人的夜宵才开始',
+    line: '农民街夜市适合傍晚后去，边走边挑本地小吃；点餐前确认价格、分量和忌口。',
+    char: '宵'
+  },
+  'xixi-tianxianyuan': {
+    keyword: '天仙缘',
+    color: 'night',
+    hook: '董永七仙女的传说落在西溪夜色里',
+    line: '西溪天仙缘景区把海盐文化与爱情传说完在一起；演艺场次和夜游开放以景区公告为准。',
+    char: '缘'
+  },
+  'chuanchang-eye': {
+    keyword: '串场之眼',
+    color: 'night',
+    hook: '一座桥把老盐河和现代夜景缝在一起',
+    line: '串场之眼适合傍晚散步，看桥体灯光与河面倒影；亮灯时间以现场安排为准。',
+    char: '眼'
+  },
+  'anfeng-ancient-town': {
+    keyword: '安丰盐场',
+    color: 'salt',
+    hook: '七里长街，盐商故事还在青石板上',
+    line: '安丰古镇适合慢慢逛：明清古街、盐运记忆和市井生活连在一起，部分展馆单独开放。',
+    char: '丰'
   },
   'hand-grabbed-lamb': {
     keyword: '八大碗',
@@ -227,10 +354,11 @@ function buildMemoryLayer(plan) {
     }
   })
   const keywords = stops.map(stop => stop.keyword)
+  const lensLabel=plan.constraints&&plan.constraints.cityLensLabel||''
   const memory = {
     version: '2026.12-memory-v1',
     title: stops.length ? '记住 ' + stops.length + ' 个画面，就记住了这趟盐城' : '先记住盐城的四种颜色',
-    subtitle: '每个景点先压成一个画面；路上默念一遍口诀，再点开听 30 秒 AI 文化讲解。',
+    subtitle: lensLabel ? `按「${lensLabel}」把每个停留点压成一个画面；路上默念一遍口诀，再点开听 30 秒 AI 文化讲解。` : '每个景点先压成一个画面；路上默念一遍口诀，再点开听 30 秒 AI 文化讲解。',
     chant: buildChant(keywords),
     colors,
     stops,
