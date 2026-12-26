@@ -1,4 +1,4 @@
-// 2026-12-25 v0.13 现行 AI 路由回归（替代宁夏时期 51 条旧用例）
+// 2026-12-25 v0.13 现行 AI 路由回归（替代旧版 51 条旧用例）
 const assert = require('assert')
 const storage = new Map()
 global.wx = {

@@ -436,7 +436,7 @@ add('F04', 'edge', '去盐城玩99天，预算999999', async t => {
     '',
     '## 说明',
     '',
-    '本套件只验证《鹤鸣盐城》小程序 `utils/ai-orchestrator.js` 的规划、修订、知识问答、本地回退与边界处理，不调用云端模型。真实 OpenCSG 云端调用证据单独保存在 `opencsg-live-calls.json`。旧《贺兰有灵》SilverCup Python 多智能体 40/40 成绩不作为本项目证据。',
+    '本套件只验证《鹤鸣盐城》小程序 `utils/ai-orchestrator.js` 的规划、修订、知识问答、本地回退与边界处理，不调用云端模型。真实 OpenCSG 云端调用证据单独保存在 `opencsg-live-calls.json`。其他项目的历史 40/40 测试成绩不作为本项目证据。',
     '',
     '## 分类汇总',
     '',
