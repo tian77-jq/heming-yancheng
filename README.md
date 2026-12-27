@@ -21,10 +21,10 @@
   <https://aka.doubaocdn.com/s/e9R4fUcMi7>
 - 3 页复赛模型调用记录与运行成本说明 PDF（定稿）：
   <https://aka.doubaocdn.com/s/BVNAS1s5hW>
-- 完整提交包 GitHub Release 下载页（50 文件 ZIP + 15 页 PDF + 3 页成本说明 + 体验码，手机打开为正常下载页）：
-  https://github.com/tian77-jq/heming-yancheng/releases/tag/v0.16.0-submission-20261227
-  原直链备份：
-  <https://github.com/tian77-jq/heming-yancheng/releases/tag/v0.16.0-submission-20261227>
+- 作品材料下载页（页面内提供 50 文件 ZIP、15 页 PDF、3 页成本说明、5 分 24 秒演示视频、体验码与公开 Web 入口；手机/电脑打开均为正常网页）：
+  https://4mp0k97b3nu09.doubao.link/app/app_17mrxs3fz1p
+- 50 文件完整提交包直链：
+  <https://aka.doubaocdn.com/s/SKdGu6A12f>
 
 ## v0.16.0 核心功能
 
