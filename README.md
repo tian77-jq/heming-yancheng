@@ -93,6 +93,7 @@
 - `cloudfunctions/opencsgProxy/`：云托管 AI 代理源码（密钥走环境变量）
 - `assets/`、`data/`：实景图、缩略图与内容数据
 - `scripts/`：发布门禁与回归测试脚本
+- `adapters/`、`data/` 中少量早期通用框架与历史适配文件保留作发展记录；当前盐城体验主链路以 `pages/`、`feature/`、`knowledge/`、`web-demo/` 为准。
 
 ## 版本历史
 
