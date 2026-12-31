@@ -34,10 +34,10 @@
 
 - BP（9 页 PDF）：<https://aka.doubaocdn.com/s/vmIoXubFBK>
 - 路演提纲（12 页 PDF）：<https://aka.doubaocdn.com/s/ajROqQXfKD>
-- 演示视频（约 5 分钟，实际 4 分 35 秒，1920×1080）：<https://aka.doubaocdn.com/s/wpxjUlVTD9>
+- 完整实机录屏演示视频（9 分 48 秒，1920×952，云希男声）：<https://aka.doubaocdn.com/s/IjJQZAXDto>
 - 官网简介（TXT）：<https://aka.doubaocdn.com/s/qzWdzrCd5X>
 - OpenCSG 调用与测试证据包（3 页 PDF）：<https://aka.doubaocdn.com/s/wWpsmWnCYt>
-- 视频脚本（TXT）：<https://aka.doubaocdn.com/s/tt4Enkl3wU>
+- 视频脚本（TXT）：<https://aka.doubaocdn.com/s/PRBNXEYit6>
 
 ## 2026-12-31 匿名实机复测证据
 
@@ -63,3 +63,4 @@
 - 讲解语音为预生成 14 段 + 通用兜底，不做逐字实时语音合成。
 - 仅点亮足迹页实时调用高德逆地理/驾车；四色地图为静态瓦片，景点伴游为已核验路线快照。
 - 高德使用个人认证免费配额，未购买 5 万元商业授权。
+
