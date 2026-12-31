@@ -2,7 +2,7 @@
 
 > 当前材料版本：**v0.17.5 前十冲刺版**（2026-12-31）  
 > 参赛方向：开放引力 OPC 先锋挑战赛（盐城站）· 灵感成真 · AI 应用共创  
-> 当前官网已提交记录：**v0.17.5**（2026-12-31 13:26 更新）；官网公告通道暂未公布 50 强 / 30 强 / 获奖名单。
+> 当前官网已提交记录：**v0.17.5**（2026-12-31 15:17 更新）；官网公告通道暂未公布 50 强 / 30 强 / 获奖名单。
 
 ## 一句话定位
 
@@ -21,10 +21,11 @@
 
 ## v0.17.5 材料包（2026-12-31）
 
-- 9 页商业计划书 PDF：<https://aka.doubaocdn.com/s/LsjwqIUtmv>
+- 9 页商业计划书 PDF：<https://aka.doubaocdn.com/s/vmIoXubFBK>
 - 12 页路演提纲 PDF：<https://aka.doubaocdn.com/s/ajROqQXfKD>
 - 约 5 分钟演示视频（实际 4 分 35 秒，1920×1080）：<https://aka.doubaocdn.com/s/wpxjUlVTD9>
 - 官网简介 TXT：<https://aka.doubaocdn.com/s/qzWdzrCd5X>
+- OpenCSG 调用与测试证据包（3 页 PDF）：<https://aka.doubaocdn.com/s/wWpsmWnCYt>
 - 5 分钟视频脚本 TXT：<https://aka.doubaocdn.com/s/tt4Enkl3wU>
 
 > 以上材料与线上提交/官网简介口径保持一致；所有截图来自 2026-12-31 匿名实机复测，不使用 AI 生成示意图。
