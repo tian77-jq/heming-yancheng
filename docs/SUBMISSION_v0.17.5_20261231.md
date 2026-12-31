@@ -5,8 +5,8 @@
 - 赛事：开放引力 OPC 先锋挑战赛（盐城站）暨盐城市经济技术开发区全球「创新创业」大赛（盐城黑客松）
 - 官网：<https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a>
 - 唯一主赛道：灵感成真 · AI 应用共创
-- 当前状态（2026-12-31 核查）：已报名、官网作品状态已提交；已提交版本为 **v0.17.4**；官网公告通道暂未公布 50 强 / 30 强 / 获奖名单。
-- v0.17.5 为最终重提准备版，计划在 2027-01-04 至 01-06 正式提交窗口完成重提与链接复核。
+- 当前状态（2026-12-31 13:24 核查）：已报名、官网作品状态已提交；已提交版本为 **v0.17.5**；官网公告通道暂未公布 50 强 / 30 强 / 获奖名单。
+- v0.17.5 已于 2026-12-31 更新提交至官网；计划在 2027-01-04 至 01-06 再做一次链接复核。
 
 ## 官方赛程（以官网最新公告为准）
 
@@ -32,8 +32,8 @@
 
 ## v0.17.5 材料链接
 
-- BP（9 页 PDF）：<https://aka.doubaocdn.com/s/Cb2KbdLuFx>
-- 路演提纲（12 页 PDF）：<https://aka.doubaocdn.com/s/X6D79oDpu4>
+- BP（9 页 PDF）：<https://aka.doubaocdn.com/s/LsjwqIUtmv>
+- 路演提纲（12 页 PDF）：<https://aka.doubaocdn.com/s/ajROqQXfKD>
 - 演示视频（约 5 分钟，实际 4 分 35 秒，1920×1080）：<https://aka.doubaocdn.com/s/wpxjUlVTD9>
 - 官网简介（TXT）：<https://aka.doubaocdn.com/s/kY2yIvUGe8>
 - 视频脚本（TXT）：<https://aka.doubaocdn.com/s/tt4Enkl3wU>
